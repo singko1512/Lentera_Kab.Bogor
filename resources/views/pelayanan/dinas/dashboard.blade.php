@@ -154,7 +154,7 @@
                     <tr class="hover:bg-primary/5 transition-colors group cursor-pointer" onclick="window.location='{{ route('dinas.participants.show', $peserta->id) }}'">
                         <td class="py-3.5 px-6 font-semibold group-hover:text-primary transition-colors">{{ $peserta->user->name ?? ($peserta->user->nama ?? '-') }}</td>
                         <td class="py-3.5 px-6 text-on-surface-variant text-sm">{{ $peserta->user->email ?? '-' }}</td>
-                        <td class="py-3.5 px-6 text-on-surface-variant text-sm">{{ $peserta->rekrutmen->bidang->nama ?? ($peserta->bidang->name ?? '-') }}</td>
+                        <td class="py-3.5 px-6 text-on-surface-variant text-sm">{{ $peserta->bidang?->name ?? ($peserta->rekrutmen?->bidang?->name ?? ($peserta->rekrutmen?->bidang?->nama ?? '-')) }}</td>
                         <td class="py-3.5 px-6">
                             <span class="inline-flex items-center justify-start gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20">
                                 {{ ucfirst($peserta->status) }}

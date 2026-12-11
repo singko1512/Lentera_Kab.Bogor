@@ -155,6 +155,12 @@ class LayananController extends Controller
             return redirect()->back()->with('error', $errorMsg);
         }
 
+        $isKolektif = $request->jumlah_peserta && str_contains(strtolower($request->jumlah_peserta), 'kolektif');
+        $uploadRules = $this->getFileUploadRules();
+        if ($isKolektif) {
+            $uploadRules['file_daftar_peserta'] = 'required|file|mimes:xlsx,xls,csv,pdf|max:' . config('lentera.max_upload_size', 2048);
+        }
+
         $validationRules = array_merge([
             'tanggal_mulai' => 'nullable|date',
             'tanggal_selesai' => [
@@ -172,7 +178,7 @@ class LayananController extends Controller
                     }
                 },
             ],
-        ], $this->getFileUploadRules());
+        ], $uploadRules);
 
         $validationMessages = array_merge([
             'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
@@ -188,10 +194,18 @@ class LayananController extends Controller
             $targetDinas = null;
             $chosenRekrutmen = null;
 
-            // Hitung total peserta yang didaftarkan (1 jika Individu, atau minimal 2 jika Kelompok)
+            // Hitung total peserta yang didaftarkan (1 jika Individu, atau minimal 2 jika Kelompok, atau Kolektif)
             $isKelompok = $request->jumlah_peserta && str_contains($request->jumlah_peserta, 'Kelompok');
+            $isKolektif = $request->jumlah_peserta && str_contains(strtolower($request->jumlah_peserta), 'kolektif');
             $anggotaList = [];
             $anggotaUsers = collect();
+
+            if ($isKolektif && !$request->hasFile('file_daftar_peserta')) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Pendaftaran secara kolektif wajib mengunggah berkas formulir Excel pendaftaran kolektif yang telah diisi.'
+                ], 422);
+            }
 
             if ($request->has('anggota_user_ids') && is_array($request->anggota_user_ids)) {
                 $cleanUserIds = array_values(array_filter($request->anggota_user_ids));
@@ -301,7 +315,11 @@ class LayananController extends Controller
             // Handle Peserta Kelompok / Individu
             $atasNamaPerwakilan = trim($request->atas_nama);
 
-            if ($isKelompok && !empty($anggotaList)) {
+            if ($isKolektif) {
+                $permohonan->atas_nama = $atasNamaPerwakilan . ' (Kolektif)';
+                $catatanKolektif = "Jalur Pendaftaran: KOLEKTIF\nPenanggung Jawab / Koordinator: " . $atasNamaPerwakilan . "\nBerkas Data Peserta: Terlampir via Berkas Excel Formulir Pendaftaran Kolektif.";
+                $permohonan->catatan_pemohon = $permohonan->catatan_pemohon ? ($permohonan->catatan_pemohon . "\n\n" . $catatanKolektif) : $catatanKolektif;
+            } elseif ($isKelompok && !empty($anggotaList)) {
                 $semuaNama = array_merge([$atasNamaPerwakilan], $anggotaList);
                 $joinedNama = implode(', ', $semuaNama);
                 if (mb_strlen($joinedNama) > 250) {
@@ -337,7 +355,18 @@ class LayananController extends Controller
             }
             $permohonan->tanggal_mulai = $request->tanggal_mulai;
             $permohonan->tanggal_selesai = $request->tanggal_selesai;
-            $permohonan->keterangan = $request->keterangan;
+            $permohonan->nomor_surat_pengantar = $request->filled('nomor_surat_pengantar') ? trim($request->nomor_surat_pengantar) : null;
+            $permohonan->tanggal_surat_pengantar = $request->filled('tanggal_surat_pengantar') ? $request->tanggal_surat_pengantar : null;
+            $permohonan->perihal_surat_pengantar = $request->filled('perihal_surat_pengantar') ? trim($request->perihal_surat_pengantar) : null;
+            $permohonan->penandatangan_jabatan = $request->filled('penandatangan_jabatan') ? trim($request->penandatangan_jabatan) : null;
+            $permohonan->penandatangan_nama = $request->filled('penandatangan_nama') ? trim($request->penandatangan_nama) : null;
+            if ($request->filled('keterangan')) {
+                $userKet = trim($request->keterangan);
+                $permohonan->catatan_pemohon = $permohonan->catatan_pemohon 
+                    ? ($permohonan->catatan_pemohon . "\n\nKeterangan Tambahan:\n" . $userKet)
+                    : $userKet;
+            }
+            $permohonan->keterangan = null;
 
             // Handle File Uploads (All possible files)
             $fileFields = [
@@ -557,6 +586,11 @@ class LayananController extends Controller
 
             if ($request->filled('tanggal_mulai')) $permohonan->tanggal_mulai = $request->tanggal_mulai;
             if ($request->filled('tanggal_selesai')) $permohonan->tanggal_selesai = $request->tanggal_selesai;
+            if ($request->has('nomor_surat_pengantar')) $permohonan->nomor_surat_pengantar = $request->filled('nomor_surat_pengantar') ? trim($request->nomor_surat_pengantar) : null;
+            if ($request->has('tanggal_surat_pengantar')) $permohonan->tanggal_surat_pengantar = $request->filled('tanggal_surat_pengantar') ? $request->tanggal_surat_pengantar : null;
+            if ($request->has('perihal_surat_pengantar')) $permohonan->perihal_surat_pengantar = $request->filled('perihal_surat_pengantar') ? trim($request->perihal_surat_pengantar) : null;
+            if ($request->has('penandatangan_jabatan')) $permohonan->penandatangan_jabatan = $request->filled('penandatangan_jabatan') ? trim($request->penandatangan_jabatan) : null;
+            if ($request->has('penandatangan_nama')) $permohonan->penandatangan_nama = $request->filled('penandatangan_nama') ? trim($request->penandatangan_nama) : null;
 
             // Sinkronisasi tanggal pada MagangApplication jika ada
             \App\Models\MagangApplication::where('permohonan_layanan_id', $permohonan->id)->update([
@@ -754,23 +788,44 @@ class LayananController extends Controller
         return response()->file($fullPath);
     }
 
+    public function downloadTemplateKolektif()
+    {
+        $filePath = public_path('templates/format_pendaftaran_kolektif.xlsx');
+        if (!file_exists($filePath)) {
+            abort(404, 'Template berkas formulir pendaftaran kolektif tidak ditemukan.');
+        }
+
+        return response()->download($filePath, 'Format_Pendaftaran_Kolektif_Lentera_Terbaru.xlsx', [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Cache-Control' => 'no-cache, no-store, must-revalidate',
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
+        ]);
+    }
+
     private function getFileUploadRules(): array
     {
-        $maxSize = config('lentera.max_upload_size', 2048);
+        $maxIdentitySize = config('lentera.max_upload_size', 2048);
+        $maxDocumentSize = config('lentera.max_document_upload_size', 10240);
         return [
-            'file_ktp' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxSize,
-            'file_ktm' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxSize,
-            'file_id_card' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxSize,
-            'file_kartu_pelajar' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxSize,
-            'file_surat_permohonan' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_surat_pengantar' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_surat_lokasi' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_proposal' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_surat_kesbangpol_jabar' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_surat_kemendagri' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_surat_rekomendasi_lama' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_pendukung' => 'nullable|file|mimes:pdf|max:' . $maxSize,
-            'file_daftar_peserta' => 'nullable|file|mimes:pdf|max:' . $maxSize,
+            'file_ktp' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxIdentitySize,
+            'file_ktm' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxIdentitySize,
+            'file_id_card' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxIdentitySize,
+            'file_kartu_pelajar' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:' . $maxIdentitySize,
+            'file_surat_permohonan' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_surat_pengantar' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_surat_lokasi' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_proposal' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_surat_kesbangpol_jabar' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_surat_kemendagri' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_surat_rekomendasi_lama' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_pendukung' => 'nullable|file|mimes:pdf|max:' . $maxDocumentSize,
+            'file_daftar_peserta' => 'nullable|file|mimes:xlsx,xls,csv,pdf|max:' . $maxIdentitySize,
+            'nomor_surat_pengantar' => 'nullable|string|max:255',
+            'tanggal_surat_pengantar' => 'nullable|date',
+            'perihal_surat_pengantar' => 'nullable|string|max:255',
+            'penandatangan_jabatan' => 'nullable|string|max:255',
+            'penandatangan_nama' => 'nullable|string|max:255',
         ];
     }
 
@@ -798,7 +853,7 @@ class LayananController extends Controller
             'file_surat_kemendagri' => 'Surat Rekomendasi Kemendagri',
             'file_surat_rekomendasi_lama' => 'Surat Rekomendasi Lama',
             'file_pendukung' => 'Dokumen Pendukung',
-            'file_daftar_peserta' => 'Daftar Anggota/Peserta',
+            'file_daftar_peserta' => 'Berkas Formulir Excel Pendaftaran Kolektif',
         ];
     }
 }

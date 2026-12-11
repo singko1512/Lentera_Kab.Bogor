@@ -322,5 +322,72 @@ class UploadValidationTest extends TestCase
         $exeFiles = array_filter($storedFiles, fn($file) => str_ends_with(strtolower($file), '.exe'));
         $this->assertEmpty($exeFiles, 'File .exe tidak boleh tersimpan di storage.');
     }
+
+    public function test_download_template_kolektif_returns_excel_file(): void
+    {
+        $response = $this->get(route('layanan.download_template_kolektif'));
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Disposition');
+        $this->assertStringContainsString('Format_Pendaftaran_Kolektif_Lentera_Terbaru.xlsx', $response->headers->get('Content-Disposition'));
+    }
+
+    public function test_kolektif_requires_excel_file_upload(): void
+    {
+        Storage::fake('public');
+        $jenisLayanan = JenisLayanan::where('slug', 'penelitian_pt')->first() ?? JenisLayanan::first();
+
+        // Submit dengan jumlah_peserta Kolektif tanpa file_daftar_peserta
+        $response = $this->actingAs($this->studentUser)
+            ->postJson(route('layanan.submit'), [
+                'jenis_layanan_slug' => $jenisLayanan->slug,
+                'jumlah_peserta'     => 'Kolektif',
+                'atas_nama'          => $this->studentUser->name,
+                'asal_instansi'      => 'Universitas Test',
+                'judul_kegiatan'     => 'Riset Kolektif',
+                'tanggal_mulai'      => now()->toDateString(),
+                'tanggal_selesai'    => now()->addMonths(2)->toDateString(),
+            ]);
+
+        $response->assertStatus(422);
+    }
+
+    public function test_kolektif_with_valid_excel_file_succeeds(): void
+    {
+        Storage::fake('public');
+        $freshUser = User::factory()->create([
+            'role'              => 'peserta',
+            'status_akun'       => 'aktif',
+            'email_verified_at' => now(),
+        ]);
+
+        $jenisLayanan = JenisLayanan::where('slug', 'penelitian_pt')->first() ?? JenisLayanan::first();
+
+        $excelFile = UploadedFile::fake()->create(
+            'pendaftaran_kolektif.xlsx',
+            200,
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        );
+
+        $response = $this->actingAs($freshUser)
+            ->postJson(route('layanan.submit'), [
+                'jenis_layanan_slug'   => $jenisLayanan->slug,
+                'jumlah_peserta'       => 'Kolektif',
+                'dinas_id'             => $this->targetDinas->id,
+                'atas_nama'            => $freshUser->name,
+                'asal_instansi'        => 'Universitas Test',
+                'judul_kegiatan'       => 'Riset Kolektif Lengkap',
+                'tanggal_mulai'        => now()->toDateString(),
+                'tanggal_selesai'      => now()->addMonths(2)->toDateString(),
+                'file_daftar_peserta'  => $excelFile,
+            ]);
+
+        $this->assertEquals(200, $response->status());
+
+        // Pastikan permohonan tersimpan dengan status kolektif
+        $this->assertDatabaseHas('permohonan_layanans', [
+            'user_id' => $freshUser->id,
+            'atas_nama' => $freshUser->name . ' (Kolektif)',
+        ]);
+    }
 }
 

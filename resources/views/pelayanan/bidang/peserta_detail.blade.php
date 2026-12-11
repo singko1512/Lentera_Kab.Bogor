@@ -43,22 +43,22 @@
                             </div>
                         </div>
                         <h2 class="text-xl font-bold text-gray-900">{{ $peserta->user->name }}</h2>
-                        <p class="text-sm font-medium text-indigo-600 mb-4">{{ $peserta->permohonanLayanan->asal_institusi_pendidikan ?? 'Instansi' }}</p>
+                        <p class="text-sm font-medium text-indigo-600 mb-4">{{ $peserta->user->asal_instansi ?? ($peserta->permohonanLayanan->asal_institusi_pendidikan ?? ($peserta->permohonanLayanan->asal_instansi ?? 'Instansi')) }}</p>
                         
                         <div class="bg-gray-50 rounded-xl p-4 text-left space-y-3 mt-4 border border-gray-100">
                             <div>
                                 <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Posisi</p>
-                                <p class="text-sm font-semibold text-gray-800">{{ $peserta->rekrutmen->judul }}</p>
+                                <p class="text-sm font-semibold text-gray-800">{{ $peserta->rekrutmen?->judul ?? ($peserta->bidang?->name ?? 'Magang') }}</p>
                             </div>
                             <div class="w-full h-px bg-gray-200"></div>
                             <div class="flex justify-between">
                                 <div>
                                     <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Mulai</p>
-                                    <p class="text-sm font-semibold text-gray-800">{{ \Carbon\Carbon::parse($peserta->tanggal_mulai)->format('d M y') }}</p>
+                                    <p class="text-sm font-semibold text-gray-800">{{ $peserta->tanggal_mulai ? \Carbon\Carbon::parse($peserta->tanggal_mulai)->translatedFormat('d M Y') : '-' }}</p>
                                 </div>
                                 <div class="text-right">
                                     <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Selesai</p>
-                                    <p class="text-sm font-semibold text-gray-800">{{ \Carbon\Carbon::parse($peserta->tanggal_selesai)->format('d M y') }}</p>
+                                    <p class="text-sm font-semibold text-gray-800">{{ $peserta->tanggal_selesai ? \Carbon\Carbon::parse($peserta->tanggal_selesai)->translatedFormat('d M Y') : '-' }}</p>
                                 </div>
                             </div>
                         </div>

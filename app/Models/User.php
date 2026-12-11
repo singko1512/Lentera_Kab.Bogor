@@ -13,6 +13,17 @@ use App\Models\Dinas;
 use App\Models\Bidang;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property string $role
+ * @property string $name
+ * @property string $email
+ * @property string|null $program_studi
+ * @property string|null $asal_instansi
+ * @property string|null $nim
+ * @property int|null $dinas_id
+ * @property int|null $bidang_id
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -89,6 +100,52 @@ class User extends Authenticatable
         return (string) ($this->attributes['name'] ?? '');
     }
 
+    public function getTanggalMulaiMagangAttribute($value)
+    {
+        $raw = null;
+        if (!empty($value)) {
+            $raw = $value;
+        } else {
+            $magang = $this->magangApplications()->whereNotNull('tanggal_mulai')->latest()->first()
+                ?? $this->magangApplications()->latest()->first();
+            if ($magang && !empty($magang->tanggal_mulai)) {
+                $raw = $magang->tanggal_mulai;
+            } else {
+                $permohonan = $this->permohonanLayanans()->whereNotNull('tanggal_mulai')->latest()->first();
+                $raw = $permohonan?->tanggal_mulai;
+            }
+        }
+
+        if ($raw) {
+            return $raw instanceof \Carbon\CarbonInterface ? $raw : \Carbon\Carbon::parse($raw);
+        }
+
+        return null;
+    }
+
+    public function getTanggalSelesaiMagangAttribute($value)
+    {
+        $raw = null;
+        if (!empty($value)) {
+            $raw = $value;
+        } else {
+            $magang = $this->magangApplications()->whereNotNull('tanggal_selesai')->latest()->first()
+                ?? $this->magangApplications()->latest()->first();
+            if ($magang && !empty($magang->tanggal_selesai)) {
+                $raw = $magang->tanggal_selesai;
+            } else {
+                $permohonan = $this->permohonanLayanans()->whereNotNull('tanggal_selesai')->latest()->first();
+                $raw = $permohonan?->tanggal_selesai;
+            }
+        }
+
+        if ($raw) {
+            return $raw instanceof \Carbon\CarbonInterface ? $raw : \Carbon\Carbon::parse($raw);
+        }
+
+        return null;
+    }
+
     public function getIdentifierLabelAttribute(): string
     {
         $instansi = strtolower($this->asal_instansi ?? '');
@@ -159,6 +216,11 @@ class User extends Authenticatable
     public function permohonanLayanans()
     {
         return $this->hasMany(PermohonanLayanan::class);
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'superadmin';
     }
 
     public function isAdmin(): bool

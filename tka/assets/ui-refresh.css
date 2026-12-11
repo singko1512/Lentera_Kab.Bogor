@@ -1,0 +1,1027 @@
+:root {
+    --refresh-ink: #183044;
+    --refresh-muted: #5f7384;
+    --refresh-blue: #1c5f91;
+    --refresh-blue-dark: #12466f;
+    --refresh-line: #dce6ec;
+    --refresh-surface: #ffffff;
+    --refresh-canvas: #f3f7f8;
+}
+
+body.site-shell.user-portal,
+body.admin-shell,
+body.admin-login {
+    color: var(--refresh-ink);
+    background: var(--refresh-canvas);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.site-shell.user-portal,
+body.admin-shell {
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(216, 235, 243, .65), transparent 38rem),
+        var(--refresh-canvas);
+}
+
+body.site-shell.user-portal h1,
+body.site-shell.user-portal h2,
+body.site-shell.user-portal h3,
+body.site-shell.user-portal h4,
+body.site-shell.user-portal strong,
+body.site-shell.user-portal b,
+body.admin-shell h1,
+body.admin-shell h2,
+body.admin-shell h3,
+body.admin-shell h4,
+body.admin-shell strong,
+body.admin-shell b {
+    font-weight: 500;
+}
+
+.site-shell.user-portal .topbar,
+body.admin-shell .topbar {
+    min-height: 72px;
+    padding: 12px clamp(18px, 4vw, 56px);
+    color: #f4f8fa;
+    background: #173c55;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 8px 24px rgba(18, 53, 75, .12);
+}
+
+.site-shell.user-portal .topbar .brand strong,
+body.admin-shell .topbar .brand strong {
+    color: #f4f8fa;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: .04em;
+}
+
+.site-shell.user-portal .topbar .brand small,
+body.admin-shell .topbar .brand small {
+    color: #d0e0e9;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .brand-logo {
+    width: 42px;
+    height: 42px;
+    padding: 3px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.site-shell.user-portal .topbar-user,
+body.admin-shell .topbar-user {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .logout-link,
+body.admin-shell .logout-link {
+    color: #e2edf2;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .dashboard-wrap,
+body.admin-shell .dashboard-wrap {
+    width: min(100% - 40px, 1380px);
+    margin: 0 auto;
+    padding: 34px 0 60px;
+}
+
+.site-shell.user-portal .welcome-row,
+body.admin-shell .welcome-row {
+    margin: 4px 0 26px;
+}
+
+.site-shell.user-portal .welcome-row h1,
+body.admin-shell .welcome-row h1 {
+    color: #173c55;
+    font-size: clamp(32px, 3.2vw, 42px);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -.025em;
+}
+
+.site-shell.user-portal .welcome-row .muted,
+body.admin-shell .welcome-row .muted {
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .date-chip,
+body.admin-shell .date-chip {
+    padding: 11px 16px;
+    border: 1px solid var(--refresh-line);
+    border-radius: 999px;
+    background: #fff;
+    color: #40596c;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .eyebrow,
+body.admin-shell .eyebrow {
+    color: var(--refresh-blue);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .08em;
+}
+
+.site-shell.user-portal .stat-grid {
+    gap: 16px;
+}
+
+.site-shell.user-portal .stat-card,
+.site-shell.user-portal .section-block,
+.site-shell.user-portal .upload-panel,
+body.admin-shell .section-block,
+body.admin-shell .upload-panel,
+body.admin-shell .document-admin-card,
+body.admin-shell .application-detail-card {
+    border: 1px solid var(--refresh-line);
+    border-radius: 18px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 12px 30px rgba(28, 61, 80, .06);
+}
+
+.site-shell.user-portal .application-section {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.site-shell.user-portal .form-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    background: rgba(15, 39, 55, .52);
+}
+
+@supports (height: 100dvh) {
+    .site-shell.user-portal .form-modal {
+        height: 100dvh;
+    }
+}
+
+.site-shell.user-portal .stat-card {
+    min-height: 145px;
+    padding: 21px;
+    background: #fff;
+}
+
+.site-shell.user-portal .stat-card span,
+.site-shell.user-portal .stat-card small {
+    color: var(--refresh-muted);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .stat-card strong {
+    color: #173c55;
+    font-size: 42px;
+    font-weight: 500;
+}
+
+.site-shell.user-portal .stat-card.accent {
+    background: #1c6683;
+}
+
+.site-shell.user-portal .stat-card.accent span,
+.site-shell.user-portal .stat-card.accent small,
+.site-shell.user-portal .stat-card.accent strong {
+    color: #fff;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .section-block,
+.site-shell.user-portal .upload-panel {
+    padding: 24px;
+}
+
+.site-shell.user-portal .section-heading h2,
+body.admin-shell .section-heading h2,
+body.admin-shell .document-admin-head h1,
+body.admin-shell .application-detail-head h1 {
+    color: #173c55;
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+.site-shell.user-portal .document-row {
+    padding: 18px;
+    border: 1px solid #e6edf0;
+    border-radius: 14px;
+    background: #fbfcfc;
+}
+
+.site-shell.user-portal .file-info strong {
+    color: var(--refresh-ink);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.site-shell.user-portal .file-info span,
+.site-shell.user-portal .file-info small {
+    color: var(--refresh-muted);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal .badge,
+.site-shell.user-portal .count-label,
+body.admin-shell .document-status {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.site-shell.user-portal .application-grid {
+    gap: 18px;
+}
+
+.site-shell.user-portal .application-card {
+    border-radius: 18px;
+    background: #fff;
+    transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.site-shell.user-portal .application-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(28, 61, 80, .1);
+}
+
+.site-shell.user-portal .application-card h3 {
+    color: #173c55;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.site-shell.user-portal .application-card p {
+    color: var(--refresh-muted);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.site-shell.user-portal .button,
+.site-shell.user-portal button.button,
+body.admin-shell .button,
+body.admin-shell button.button {
+    min-height: 46px;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.site-shell.user-portal .button-primary,
+body.admin-shell .button-primary {
+    border-color: var(--refresh-blue);
+    background: var(--refresh-blue);
+}
+
+.site-shell.user-portal .button-primary:hover,
+body.admin-shell .button-primary:hover {
+    background: var(--refresh-blue-dark);
+}
+
+.site-shell.user-portal .profile-dialog {
+    border-radius: 20px;
+}
+
+.site-shell.user-portal .profile-dialog h2 {
+    font-weight: 500;
+}
+
+.site-shell.user-portal .profile-menu-dropdown {
+    min-width: 180px;
+    padding: 6px;
+    border: 1px solid var(--refresh-line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(24, 48, 68, .14);
+}
+
+.site-shell.user-portal .profile-menu-dropdown a,
+.site-shell.user-portal .profile-menu-dropdown .logout-link {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: #344f62;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.site-shell.user-portal .profile-menu-dropdown a:hover {
+    background: #f0f5f7;
+}
+
+.site-shell.user-portal .profile-menu-dropdown .logout-link {
+    color: #a33e3e;
+}
+
+.site-shell.user-portal .profile-form label,
+.site-shell.user-portal label {
+    color: #40596c;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal input,
+.site-shell.user-portal select,
+.site-shell.user-portal textarea,
+body.admin-shell input,
+body.admin-shell select,
+body.admin-shell textarea {
+    min-height: 48px;
+    border: 1px solid #cedce4;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--refresh-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.site-shell.user-portal textarea,
+body.admin-shell textarea {
+    min-height: 100px;
+}
+
+.site-shell.user-portal input:focus,
+.site-shell.user-portal select:focus,
+.site-shell.user-portal textarea:focus,
+body.admin-shell input:focus,
+body.admin-shell select:focus,
+body.admin-shell textarea:focus {
+    border-color: #4388ad;
+    box-shadow: 0 0 0 3px rgba(67,136,173,.14);
+    outline: none;
+}
+
+.site-shell.user-portal .new-form-page,
+.site-shell.user-portal .epo-page,
+.site-shell.user-portal .partner-page,
+.site-shell.user-portal .accommodation-form-page,
+.site-shell.user-portal .repair-page {
+    width: min(100% - 40px, 1120px);
+    margin: 0 auto;
+    padding: 34px 0 64px;
+}
+
+.site-shell.user-portal .new-form-top,
+.site-shell.user-portal .epo-head,
+.site-shell.user-portal .partner-head,
+.site-shell.user-portal .accommodation-form-head,
+.site-shell.user-portal .repair-head {
+    margin-bottom: 22px;
+}
+
+.site-shell.user-portal .new-form-top h1,
+.site-shell.user-portal .epo-head h1,
+.site-shell.user-portal .partner-head h1,
+.site-shell.user-portal .accommodation-form-head h1,
+.site-shell.user-portal .repair-head h1 {
+    color: #173c55;
+    font-size: clamp(30px, 3vw, 38px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.site-shell.user-portal .new-form-top a,
+.site-shell.user-portal .epo-head a,
+.site-shell.user-portal .partner-head a,
+.site-shell.user-portal .accommodation-form-head a,
+.site-shell.user-portal .repair-head a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 15px;
+    border: 1px solid #d5e2e8;
+    border-radius: 10px;
+    background: #fff;
+    color: #35566a;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.site-shell.user-portal .new-form-top a:hover,
+.site-shell.user-portal .epo-head a:hover,
+.site-shell.user-portal .partner-head a:hover,
+.site-shell.user-portal .accommodation-form-head a:hover,
+.site-shell.user-portal .repair-head a:hover {
+    border-color: #b6cbd5;
+    background: #f5f9fa;
+    color: var(--refresh-blue-dark);
+}
+
+.site-shell.user-portal .tka-form-card,
+.site-shell.user-portal .epo-card,
+.site-shell.user-portal .partner-card,
+.site-shell.user-portal .accommodation-form-card,
+.site-shell.user-portal .repair-card {
+    padding: clamp(20px, 3vw, 34px);
+    border: 1px solid var(--refresh-line);
+    border-radius: 20px;
+    background: var(--refresh-surface);
+    box-shadow: 0 14px 36px rgba(28, 61, 80, .07);
+}
+
+.site-shell.user-portal .signature-upload,
+.site-shell.user-portal .epo-file,
+.site-shell.user-portal .partner-file,
+.site-shell.user-portal .accommodation-file,
+.site-shell.user-portal .repair-file,
+.site-shell.user-portal .repair-note {
+    border: 1px solid #dfe9ed;
+    border-radius: 15px;
+    background: #f7fafb;
+}
+
+.site-shell.user-portal .signature-upload h3,
+.site-shell.user-portal .epo-file h2,
+.site-shell.user-portal .partner-file h2,
+.site-shell.user-portal .form-section-heading h2 {
+    color: #173c55;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.site-shell.user-portal .signature-upload p,
+.site-shell.user-portal .epo-file p,
+.site-shell.user-portal .partner-file p,
+.site-shell.user-portal .form-intro p,
+.site-shell.user-portal .epo-note,
+.site-shell.user-portal .partner-note {
+    color: var(--refresh-muted);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.site-shell.user-portal .tka-fields label,
+.site-shell.user-portal .epo-fields label,
+.site-shell.user-portal .partner-fields label,
+.site-shell.user-portal .accommodation-fields label,
+.site-shell.user-portal .repair-fields label {
+    color: #40596c;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.site-shell.user-portal .submit-confirm-dialog {
+    border-radius: 18px;
+}
+
+body.admin-shell .document-admin-wrap,
+body.admin-shell .application-detail-wrap {
+    width: min(100% - 40px, 1260px);
+    margin: 0 auto;
+    padding: 34px 0 60px;
+}
+
+body.admin-shell .document-admin-head,
+body.admin-shell .application-detail-head {
+    margin-bottom: 24px;
+}
+
+body.admin-shell .document-admin-head {
+    align-items: center;
+}
+
+body.admin-shell .document-admin-head .back-admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex: 0 0 auto;
+    padding: 10px 15px;
+    border: 1px solid #d5e2e8;
+    border-radius: 10px;
+    background: #fff;
+    color: #35566a;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+body.admin-shell .document-admin-head .back-admin::before {
+    content: "\2190";
+    color: var(--refresh-blue);
+    font-size: 18px;
+    line-height: 1;
+}
+
+body.admin-shell .document-admin-head .back-admin:hover {
+    border-color: #b6cbd5;
+    background: #f5f9fa;
+    color: var(--refresh-blue-dark);
+}
+
+body.admin-shell .application-detail-head {
+    align-items: flex-start;
+}
+
+body.admin-shell .application-detail-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    padding: 9px 0 9px 12px;
+    color: var(--refresh-blue);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+body.admin-shell .application-detail-head a:hover {
+    color: var(--refresh-blue-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.admin-shell .document-admin-card,
+body.admin-shell .application-detail-card {
+    padding: clamp(20px, 3vw, 32px);
+}
+
+body.admin-shell .document-item {
+    padding: 22px 4px;
+    border-color: #e5ecef;
+}
+
+body.admin-shell .document-name strong,
+body.admin-shell .document-owner strong {
+    color: var(--refresh-ink);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+body.admin-shell .document-name small,
+body.admin-shell .document-owner small,
+body.admin-shell .application-detail-grid dt {
+    color: var(--refresh-muted);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+body.admin-shell .document-actions a {
+    min-height: 36px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+body.admin-shell .document-actions a:hover {
+    border-color: #c4d7e0;
+    background: #eaf3f6;
+}
+
+body.admin-shell .document-status {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+body.admin-shell .document-review-form {
+    gap: 16px;
+    padding: 20px;
+}
+
+body.admin-shell .document-review-form label {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+body.admin-shell .document-review-form button {
+    min-width: 150px;
+}
+
+@media (max-width: 520px) {
+    body.admin-shell .document-admin-head .back-admin {
+        margin-top: 14px;
+    }
+
+    body.admin-shell .document-review-form button {
+        width: 100%;
+    }
+}
+
+body.admin-shell .document-review-form {
+    border-radius: 14px;
+    background: #f7fafb;
+}
+
+body.admin-shell .document-review-form label {
+    color: #40596c;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+body.admin-shell table th,
+body.admin-shell table td {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+body.admin-shell table th {
+    color: #40596c;
+    background: #eef4f6;
+}
+
+body.admin-shell .application-detail-grid dd {
+    color: var(--refresh-ink);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+body.admin-shell .application-document-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    margin: 20px 8px 0 0;
+    padding: 9px 14px;
+    border: 1px solid #cbdde6;
+    border-radius: 10px;
+    background: #f5f9fa;
+    color: #245c78;
+    box-shadow: none;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+body.admin-shell .application-document-link:hover {
+    border-color: #9ebdce;
+    background: #eaf3f6;
+    color: #173c55;
+    box-shadow: none;
+    transform: none;
+}
+
+body.admin-login {
+    min-height: 100vh;
+}
+
+body.admin-login .admin-login-card {
+    border: 1px solid var(--refresh-line);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(28, 61, 80, .1);
+}
+
+body.admin-login .admin-login-card h1 {
+    color: #173c55;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+body.admin-login .admin-login-card label {
+    color: #40596c;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+@media (max-width: 720px) {
+    .site-shell.user-portal .dashboard-wrap,
+    body.admin-shell .dashboard-wrap,
+    .site-shell.user-portal .new-form-page,
+    .site-shell.user-portal .epo-page,
+    .site-shell.user-portal .partner-page,
+    .site-shell.user-portal .accommodation-form-page,
+    .site-shell.user-portal .repair-page,
+    body.admin-shell .document-admin-wrap,
+    body.admin-shell .application-detail-wrap {
+        width: min(100% - 28px, 1120px);
+        padding-top: 24px;
+        padding-bottom: 42px;
+    }
+
+    .site-shell.user-portal .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-shell.user-portal .welcome-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .site-shell.user-portal .section-block,
+    .site-shell.user-portal .upload-panel {
+        padding: 18px;
+    }
+
+    body.admin-shell .document-admin-head,
+    body.admin-shell .application-detail-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    body.site-shell.user-portal,
+    body.admin-shell,
+    body.admin-login {
+        font-size: 16px;
+    }
+
+    .site-shell.user-portal .stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-shell.user-portal .tka-fields,
+    .site-shell.user-portal .epo-fields,
+    .site-shell.user-portal .partner-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .site-shell.user-portal .tka-fields .wide,
+    .site-shell.user-portal .epo-fields .wide,
+    .site-shell.user-portal .partner-fields .wide {
+        grid-column: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+body.admin-shell .topbar {
+    min-height: 82px;
+    gap: 20px;
+    padding: 12px clamp(18px, 4vw, 56px);
+    background: linear-gradient(110deg, #123c57, #1a506c);
+    border-bottom: 0;
+    box-shadow: 0 10px 28px rgba(18, 53, 75, .16);
+}
+
+body.admin-shell .topbar .brand {
+    flex: 0 0 auto;
+    gap: 12px;
+}
+
+body.admin-shell .brand-symbol {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 13px;
+    background: rgba(255,255,255,.14);
+    font-size: 16px;
+}
+
+body.admin-shell .topbar .brand strong {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .045em;
+}
+
+body.admin-shell .topbar .brand small {
+    margin-top: 3px;
+    font-size: 12px;
+}
+
+body.admin-shell .admin-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+}
+
+body.admin-shell .admin-nav a {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: #e2edf2;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+body.admin-shell .admin-nav a:hover,
+body.admin-shell .admin-nav a[aria-current="page"] {
+    border-color: rgba(255,255,255,.14);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+}
+
+body.admin-shell .topbar-user {
+    gap: 10px;
+    flex: 0 0 auto;
+    color: #f4f8fa;
+    font-size: 14px;
+}
+
+body.admin-shell .topbar-user .avatar {
+    width: 36px;
+    height: 36px;
+    border: 2px solid rgba(255,255,255,.42);
+    background: #c6eee2;
+    color: #174e54;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+body.admin-shell .topbar-user .logout-link {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    margin-left: 5px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    color: #f0f7fa;
+    font-size: 13px;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+
+body.admin-shell .topbar-user .logout-link:hover {
+    border-color: rgba(255,255,255,.36);
+    background: rgba(255,255,255,.1);
+}
+
+body.admin-shell .stat-grid {
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+body.admin-shell .stat-card {
+    min-height: 148px;
+    padding: 22px 24px;
+    border: 1px solid var(--refresh-line);
+    border-radius: 18px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 12px 30px rgba(28, 61, 80, .06);
+}
+
+body.admin-shell .stat-card span,
+body.admin-shell .stat-card small {
+    color: var(--refresh-muted);
+    font-size: 14px;
+}
+
+body.admin-shell .stat-card strong {
+    margin: 12px 0 4px;
+    color: #173c55;
+    font-size: 38px;
+    font-weight: 600;
+}
+
+body.admin-shell .stat-card.accent {
+    border-color: transparent;
+    background: linear-gradient(135deg, #1c6683, #174c70);
+}
+
+body.admin-shell .stat-card.accent span,
+body.admin-shell .stat-card.accent small,
+body.admin-shell .stat-card.accent strong {
+    color: #fff;
+}
+
+body.admin-shell .admin-grid {
+    gap: 18px;
+}
+
+body.admin-shell .section-block,
+body.admin-shell .upload-panel {
+    padding: clamp(18px, 2vw, 25px);
+}
+
+body.admin-shell .table-wrap {
+    border: 1px solid #e4edf1;
+    border-radius: 13px;
+}
+
+body.admin-shell .archive-table-wrap {
+    max-height: 404px;
+    overflow: auto;
+}
+
+body.admin-shell .archive-table-wrap thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+body.admin-shell .archive-table-wrap tbody tr {
+    height: 72px;
+}
+
+body.admin-shell .table-wrap table th {
+    padding: 13px 12px;
+    background: #f0f6f8;
+    color: #486476;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body.admin-shell .table-wrap table td {
+    padding: 14px 12px;
+}
+
+body.admin-shell .table-wrap table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body.admin-shell .table-wrap table tbody tr:hover {
+    background: #f8fbfc;
+}
+
+body.admin-shell .admin-nav a:focus-visible,
+body.admin-shell .topbar-user .logout-link:focus-visible {
+    outline: 3px solid #bce7df;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    body.admin-shell .topbar {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+    }
+
+    body.admin-shell .admin-nav {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        margin-left: 0;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    body.admin-shell .topbar-user {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    body.admin-shell .topbar {
+        padding: 12px 14px;
+    }
+
+    body.admin-shell .topbar-user {
+        gap: 7px;
+    }
+
+    body.admin-shell .topbar-user > span:not(.avatar) {
+        display: none;
+    }
+
+    body.admin-shell .topbar-user .logout-link {
+        min-height: 36px;
+        margin-left: 0;
+        padding: 6px 9px;
+    }
+
+    body.admin-shell .admin-nav a {
+        min-height: 38px;
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+
+    body.admin-shell .stat-grid {
+        gap: 10px;
+    }
+
+    body.admin-shell .stat-card {
+        min-height: 128px;
+        padding: 17px;
+    }
+
+    body.admin-shell .stat-card strong {
+        font-size: 32px;
+    }
+}

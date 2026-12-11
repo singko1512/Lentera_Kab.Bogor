@@ -87,7 +87,7 @@
 @endsection
 
 @section('content')
-<div class="h-screen overflow-hidden flex flex-col md:flex-row w-full m-0 p-0 absolute top-0 left-0 bg-background">
+<div class="min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row w-full m-0 p-0 relative md:absolute top-0 left-0 bg-background">
     <!-- Left Side: Branding / Imagery -->
     <div class="hidden md:flex flex-col md:w-5/12 lg:w-1/2 bg-primary-container relative overflow-hidden text-on-primary p-margin-desktop justify-between h-full">
         <div class="absolute inset-0 z-0 mix-blend-overlay opacity-30 bg-cover bg-center" style="background-image: url('{{ asset('assets/tugu_pancakarsa.jpg') }}')"></div>
@@ -108,8 +108,8 @@
     </div>
 
     <!-- Right Side: Form Content -->
-    <div class="w-full md:w-7/12 lg:w-1/2 flex flex-col items-center p-margin-mobile md:p-margin-desktop bg-background h-full overflow-y-auto">
-        <div class="w-full max-w-xl bg-surface-container-lowest rounded-xl ambient-shadow-level-1 border-t-4 border-primary-container p-6 md:p-stack-lg my-auto">
+    <div class="w-full md:w-7/12 lg:w-1/2 flex flex-col items-center justify-center p-4 sm:p-6 md:p-margin-desktop bg-background min-h-screen md:h-full overflow-y-auto">
+        <div class="w-full max-w-xl bg-surface-container-lowest rounded-xl ambient-shadow-level-1 border-t-4 border-primary-container p-5 sm:p-6 md:p-stack-lg my-auto">
             
             <div class="md:hidden flex items-center gap-2 mb-stack-md text-primary-container">
                 <img src="{{ asset('assets/images/logo_bakesbangpol_2026.png') }}" alt="Logo Bakesbangpol Kabupaten Bogor" class="h-9 w-auto object-contain">
@@ -127,7 +127,7 @@
                     </p>
                 @elseif($activeAuthMode === 'forgot')
                     <p class="text-[16px] text-on-surface-variant">
-                        Masukkan NIK dan Email yang Anda daftarkan. Tautan untuk menyetel ulang kata sandi akan dikirimkan ke email Anda.
+                        Masukkan Email yang Anda daftarkan. Tautan untuk menyetel ulang kata sandi akan dikirimkan ke email Anda.
                     </p>
                 @else
                     <p class="text-[16px] text-on-surface-variant">
@@ -246,6 +246,7 @@
                         <div class="flex flex-col gap-2 md:col-span-2">
                             <label class="text-[14px] font-medium text-on-surface">Alamat Lengkap</label>
                             <textarea name="alamat" required rows="2" class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-[16px] text-on-surface focus:border-secondary focus:outline-none input-focus-glow transition-all">{{ old('alamat') }}</textarea>
+                            <p class="text-xs text-on-surface-variant mt-1">Alamat domisili / tempat tinggal pribadi peserta (bukan alamat kampus/sekolah).</p>
                             @error('alamat')<div class="text-error text-[12px] mt-1">{{ $message }}</div>@enderror
                         </div>
                         <div class="flex flex-col gap-2">
@@ -284,21 +285,21 @@
                 </form>
 
             @elseif($activeAuthMode === 'forgot')
-                <!-- FORGOT PASSWORD FORM (NIK + EMAIL) -->
+                <!-- FORGOT PASSWORD FORM -->
                 <form data-turbo="false" action="{{ route('password.verify') }}" method="POST" class="flex flex-col gap-stack-md">
                     @csrf
-                    <div class="flex flex-col gap-2">
-                        <label class="text-[14px] font-medium text-on-surface">NIK (Nomor Induk Kependudukan) <span class="text-error">*</span></label>
-                        <input name="nik" type="text" value="{{ old('nik') }}" placeholder="Masukkan 16 digit NIK Anda" required class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-[16px] text-on-surface focus:border-secondary focus:outline-none input-focus-glow transition-all">
-                        @error('nik')<div class="text-error text-[12px] mt-1">{{ $message }}</div>@enderror
-                    </div>
                     <div class="flex flex-col gap-2">
                         <label class="text-[14px] font-medium text-on-surface">Email Terdaftar (Gmail / Email) <span class="text-error">*</span></label>
                         <input name="email" type="email" value="{{ old('email') }}" placeholder="contoh@email.com" required class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-[16px] text-on-surface focus:border-secondary focus:outline-none input-focus-glow transition-all">
                         @error('email')<div class="text-error text-[12px] mt-1">{{ $message }}</div>@enderror
                     </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-[14px] font-medium text-on-surface">NIK (Nomor Induk Kependudukan) <span class="text-on-surface-variant text-[12px] font-normal">(Opsional)</span></label>
+                        <input name="nik" type="text" value="{{ old('nik') }}" placeholder="Masukkan 16 digit NIK Anda (jika ada)" class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-[16px] text-on-surface focus:border-secondary focus:outline-none input-focus-glow transition-all">
+                        @error('nik')<div class="text-error text-[12px] mt-1">{{ $message }}</div>@enderror
+                    </div>
                     <div class="flex flex-col sm:flex-row gap-3 mt-4">
-                    <button type="submit" class="w-full bg-primary-container text-on-primary text-[14px] font-semibold py-3 px-6 rounded-lg hover:bg-primary transition-colors flex justify-center items-center gap-2">
+                        <button type="submit" class="w-full bg-primary-container text-on-primary text-[14px] font-semibold py-3 px-6 rounded-lg hover:bg-primary transition-colors flex justify-center items-center gap-2">
                             <span class="material-symbols-outlined text-[18px]">send</span>
                             Kirim Tautan Reset ke Email
                         </button>

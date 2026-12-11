@@ -441,7 +441,13 @@ class Dinas extends Model
         return null;
     }
 
-    public static function encodeId(int|string|null $id): string
+    /**
+     * Encode numeric ID ke hash terenkripsi anti-IDOR.
+     *
+     * @param int|string|null $id
+     * @return string
+     */
+    public static function encodeId($id): string
     {
         if (empty($id)) {
             return '';

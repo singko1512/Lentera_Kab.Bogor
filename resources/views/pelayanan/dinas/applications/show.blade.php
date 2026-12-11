@@ -386,12 +386,16 @@
                     </div>
                     <div>
                         <p class="text-label-sm text-on-surface-variant mb-1">Periode Magang</p>
+                        @php
+                            $tglMulai = $application->tanggal_mulai ?? $application->permohonanLayanan?->tanggal_mulai ?? $application->user?->tanggal_mulai_magang;
+                            $tglSelesai = $application->tanggal_selesai ?? $application->permohonanLayanan?->tanggal_selesai ?? $application->user?->tanggal_selesai_magang;
+                        @endphp
                         <div class="flex items-center gap-2 mt-1">
                             <span class="material-symbols-outlined text-[16px] text-primary">calendar_month</span>
                             <span class="text-sm font-medium">
-                                {{ $application->tanggal_mulai ? \Carbon\Carbon::parse($application->tanggal_mulai)->format('d M Y') : '-' }}
+                                {{ $tglMulai ? \Carbon\Carbon::parse($tglMulai)->translatedFormat('d M Y') : '-' }}
                                 <span class="text-on-surface-variant mx-1">-</span>
-                                {{ $application->tanggal_selesai ? \Carbon\Carbon::parse($application->tanggal_selesai)->format('d M Y') : '-' }}
+                                {{ $tglSelesai ? \Carbon\Carbon::parse($tglSelesai)->translatedFormat('d M Y') : '-' }}
                             </span>
                         </div>
                     </div>

@@ -1,0 +1,5 @@
+ErrorDocument 404 /tka/404.php
+
+<FilesMatch "^\.env(\..*)?$">
+    Require all denied
+</FilesMatch>

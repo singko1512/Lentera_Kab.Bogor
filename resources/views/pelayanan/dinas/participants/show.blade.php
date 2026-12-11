@@ -82,6 +82,53 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Periode & Penempatan Magang -->
+            <div class="bg-white rounded-2xl shadow-soft p-6 border border-outline-variant/30">
+                <h3 class="text-title-md font-title-md text-on-surface mb-4 flex items-center gap-2 border-b border-outline-variant/40 pb-3">
+                    <span class="material-symbols-outlined text-primary text-[20px]">calendar_month</span>
+                    Periode & Penempatan Magang
+                </h3>
+                @php
+                    $tglMulai = $participant->tanggal_mulai ?? $participant->permohonanLayanan?->tanggal_mulai ?? $participant->user?->tanggal_mulai_magang;
+                    $tglSelesai = $participant->tanggal_selesai ?? $participant->permohonanLayanan?->tanggal_selesai ?? $participant->user?->tanggal_selesai_magang;
+                    $rawBidang = $participant->bidang->name ?? $participant->rekrutmen?->bidang?->name ?? null;
+                @endphp
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant mb-1">Tanggal Mulai Magang</p>
+                        <p class="text-body-md font-semibold text-on-surface flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-emerald-600 text-[18px]">event_available</span>
+                            {{ $tglMulai ? \Carbon\Carbon::parse($tglMulai)->translatedFormat('d F Y') : '-' }}
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant mb-1">Tanggal Berakhir Magang</p>
+                        <p class="text-body-md font-semibold text-on-surface flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-amber-600 text-[18px]">event_busy</span>
+                            {{ $tglSelesai ? \Carbon\Carbon::parse($tglSelesai)->translatedFormat('d F Y') : '-' }}
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant mb-1">Penempatan Bidang</p>
+                        <p class="text-body-md font-medium text-primary flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]">apartment</span>
+                            {{ $rawBidang ? ucwords(strtolower($rawBidang)) : 'Belum Ditentukan' }}
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant mb-1">Total Durasi Kegiatan</p>
+                        <p class="text-body-md font-medium text-on-surface">
+                            @if($tglMulai && $tglSelesai)
+                                {{ \Carbon\Carbon::parse($tglMulai)->diffInDays(\Carbon\Carbon::parse($tglSelesai)) }} Hari 
+                                <span class="text-xs text-on-surface-variant">({{ round(\Carbon\Carbon::parse($tglMulai)->floatDiffInMonths(\Carbon\Carbon::parse($tglSelesai)), 1) }} Bulan)</span>
+                            @else
+                                -
+                            @endif
+                        </p>
+                    </div>
+                </div>
+            </div>
             
             <!-- Dokumen Persyaratan -->
             <div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/30">

@@ -5,7 +5,7 @@
 @section('styles')
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
 <script id="tailwind-config">
@@ -49,6 +49,15 @@
         background: #0f2238;
         border-color: #1e3a5f;
         box-shadow: 0 4px 25px -2px rgba(0, 0, 0, 0.35);
+    }
+
+    select option {
+        background-color: #ffffff;
+        color: #0f172a;
+    }
+    html.dark select option {
+        background-color: #152c48 !important;
+        color: #ffffff !important;
     }
 
     /* Table Styles */
@@ -237,8 +246,8 @@
 @endsection
 
 @section('content')
-<div class="min-h-screen bg-slate-50/80 dark:bg-[#0b1c30] text-slate-900 dark:text-slate-100 py-8 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
-    <div class="max-w-7xl mx-auto flex flex-col gap-8">
+<div class="min-h-screen bg-slate-50/80 dark:bg-[#0b1c30] text-slate-900 dark:text-slate-100 py-5 sm:py-8 px-3 sm:px-6 lg:px-8 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto flex flex-col gap-5 sm:gap-8">
         
         <!-- Navigasi Kembali ke Beranda -->
         <div class="flex items-center no-print">
@@ -250,62 +259,61 @@
 
         <!-- Header Dashboard Title (Aesthetika Talas Dashboard) -->
         <div class="text-center my-2">
-            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">
+            <h1 class="text-xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-wide text-slate-900 dark:text-white leading-tight">
                 Statistik Pendaftaran Instansi
             </h1>
             <div class="talas-header-divider"></div>
-            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-3 max-w-2xl mx-auto font-medium">
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-2 sm:mt-3 max-w-2xl mx-auto font-medium px-2">
                 Rekapitulasi dan perbandingan jumlah pendaftar magang dan riset pada seluruh Perangkat Daerah (Kedinasan) dan Kecamatan di Lingkungan Pemerintah Kabupaten Bogor.
             </p>
         </div>
 
         <!-- 4 Quick Summary KPI Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 no-print">
-            <div class="stat-card p-5 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Instansi</span>
-                    <span class="p-2 rounded-lg bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 material-symbols-outlined text-[20px]">account_balance</span>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 no-print">
+            <div class="stat-card p-3 sm:p-5 flex flex-col justify-between overflow-hidden">
+                <div class="flex items-start justify-between gap-1">
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 leading-snug">Total Instansi</span>
+                    <span class="p-1 sm:p-2 rounded-lg bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 material-symbols-outlined text-[16px] sm:text-[20px] shrink-0">account_balance</span>
                 </div>
-                <div class="mt-4">
-                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{{ $summary['total_instansi'] }}</span>
-                    <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                        <span>{{ $summary['total_kedinasan'] }} Dinas/Badan</span>
-                        <span>•</span>
-                        <span>{{ $summary['total_kecamatan'] }} Kecamatan</span>
+                <div class="mt-2 sm:mt-4">
+                    <span class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-none block">{{ $summary['total_instansi'] }}</span>
+                    <div class="flex flex-col gap-0.5 mt-1.5 text-[9px] sm:text-[11px] text-slate-600 dark:text-slate-300 font-semibold leading-tight">
+                        <span class="truncate">{{ $summary['total_kedinasan'] }} Dinas / Badan</span>
+                        <span class="truncate">{{ $summary['total_kecamatan'] }} Kecamatan</span>
                     </div>
                 </div>
             </div>
 
-            <div class="stat-card p-5 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Pendaftar</span>
-                    <span class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 material-symbols-outlined text-[20px]">group</span>
+            <div class="stat-card p-3 sm:p-5 flex flex-col justify-between overflow-hidden">
+                <div class="flex items-start justify-between gap-1">
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 leading-snug">Total Pendaftar</span>
+                    <span class="p-1 sm:p-2 rounded-lg bg-emerald-50 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 material-symbols-outlined text-[16px] sm:text-[20px] shrink-0">group</span>
                 </div>
-                <div class="mt-4">
-                    <span id="kpi-total-pendaftar" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">{{ number_format($summary['total_pendaftar'], 0, ',', '.') }}</span>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-medium">Pemohon terdaftar di sistem</p>
-                </div>
-            </div>
-
-            <div class="stat-card p-5 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Berkas Diterima</span>
-                    <span class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 material-symbols-outlined text-[20px]">verified</span>
-                </div>
-                <div class="mt-4">
-                    <span id="kpi-total-diterima" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">{{ number_format($summary['total_diterima'], 0, ',', '.') }}</span>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-medium">Permohonan disetujui / selesai</p>
+                <div class="mt-2 sm:mt-4">
+                    <span id="kpi-total-pendaftar" class="text-xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 leading-none block">{{ number_format($summary['total_pendaftar'], 0, ',', '.') }}</span>
+                    <p class="text-[9px] sm:text-[11px] text-slate-600 dark:text-slate-300 mt-1.5 font-semibold leading-tight line-clamp-2">Pemohon terdaftar di sistem</p>
                 </div>
             </div>
 
-            <div class="stat-card p-5 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sedang Diproses</span>
-                    <span class="p-2 rounded-lg bg-amber-50 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 material-symbols-outlined text-[20px]">pending</span>
+            <div class="stat-card p-3 sm:p-5 flex flex-col justify-between overflow-hidden">
+                <div class="flex items-start justify-between gap-1">
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 leading-snug">Berkas Diterima</span>
+                    <span class="p-1 sm:p-2 rounded-lg bg-indigo-50 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 material-symbols-outlined text-[16px] sm:text-[20px] shrink-0">verified</span>
                 </div>
-                <div class="mt-4">
-                    <span id="kpi-total-proses" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">{{ number_format($summary['total_proses'], 0, ',', '.') }}</span>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-medium">Verifikasi berkas & seleksi</p>
+                <div class="mt-2 sm:mt-4">
+                    <span id="kpi-total-diterima" class="text-xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 leading-none block">{{ number_format($summary['total_diterima'], 0, ',', '.') }}</span>
+                    <p class="text-[9px] sm:text-[11px] text-slate-600 dark:text-slate-300 mt-1.5 font-semibold leading-tight line-clamp-2">Permohonan disetujui / selesai</p>
+                </div>
+            </div>
+
+            <div class="stat-card p-3 sm:p-5 flex flex-col justify-between overflow-hidden">
+                <div class="flex items-start justify-between gap-1">
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 leading-snug">Sedang Diproses</span>
+                    <span class="p-1 sm:p-2 rounded-lg bg-amber-50 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 material-symbols-outlined text-[16px] sm:text-[20px] shrink-0">pending</span>
+                </div>
+                <div class="mt-2 sm:mt-4">
+                    <span id="kpi-total-proses" class="text-xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 leading-none block">{{ number_format($summary['total_proses'], 0, ',', '.') }}</span>
+                    <p class="text-[9px] sm:text-[11px] text-slate-600 dark:text-slate-300 mt-1.5 font-semibold leading-tight line-clamp-2">Verifikasi berkas & seleksi</p>
                 </div>
             </div>
         </div>
@@ -772,6 +780,17 @@
         }
     }
 
+    // Helper function to safely escape HTML special characters (CWE-79 XSS Prevention)
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
     // Rebuild Table Body dynamically
     function rebuildTableBody(data) {
         const tbody = document.getElementById('table-body');
@@ -784,12 +803,21 @@
             tr.setAttribute('data-type', row.tipe);
             tr.setAttribute('data-name', `${(row.name || '').toLowerCase()} ${(row.singkatan || '').toLowerCase()}`);
 
+            const safeName = escapeHtml(row.name);
+            const safeSingkatan = escapeHtml(row.singkatan);
+            const safeEmail = escapeHtml(row.email);
+            const safeSlug = encodeURIComponent(String(row.slug || row.hashid || row.id || ''));
+            const safeTotal = parseInt(row.total_pendaftar, 10) || 0;
+            const safeDiterima = parseInt(row.diterima, 10) || 0;
+            const safeProses = parseInt(row.proses, 10) || 0;
+            const safeSisaKuota = parseInt(row.sisa_kuota, 10) || 0;
+
             const typeBadge = row.is_kecamatan
                 ? `<span class="badge-tipe-kec px-2.5 py-1 rounded-full text-[11px] font-bold inline-block">Kecamatan</span>`
                 : `<span class="badge-tipe-dinas px-2.5 py-1 rounded-full text-[11px] font-bold inline-block">Kedinasan</span>`;
 
-            const kuotaBadge = row.sisa_kuota > 0
-                ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/80"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${row.sisa_kuota} Kuota</span>`
+            const kuotaBadge = safeSisaKuota > 0
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/80"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${safeSisaKuota} Kuota</span>`
                 : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Tidak Ada Kuota</span>`;
 
             tr.innerHTML = `
@@ -797,32 +825,32 @@
                 <td class="py-3 px-3">
                     <div class="flex flex-col">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="instansi-title">${row.name}</span>
-                            <span class="badge-singkatan px-2 py-0.5 rounded text-[10px]">${row.singkatan}</span>
+                            <span class="instansi-title">${safeName}</span>
+                            <span class="badge-singkatan px-2 py-0.5 rounded text-[10px]">${safeSingkatan}</span>
                         </div>
                         <span class="instansi-email mt-0.5 flex items-center gap-1">
                             <span class="material-symbols-outlined text-[13px] opacity-70">mail</span>
-                            ${row.email}
+                            ${safeEmail}
                         </span>
                     </div>
                 </td>
                 <td class="text-center py-3">${typeBadge}</td>
-                <td class="text-center py-3 font-extrabold text-sm text-slate-900 dark:text-white" data-value="${row.total_pendaftar}">
-                    ${row.total_pendaftar}
+                <td class="text-center py-3 font-extrabold text-sm text-slate-900 dark:text-white" data-value="${safeTotal}">
+                    ${safeTotal}
                 </td>
-                <td class="text-center py-3 font-bold" data-value="${row.diterima}">
+                <td class="text-center py-3 font-bold" data-value="${safeDiterima}">
                     <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/80 inline-block font-bold">
-                        ${row.diterima}
+                        ${safeDiterima}
                     </span>
                 </td>
                 <td class="text-center py-3 font-bold">
                     <span class="px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80 inline-block font-bold">
-                        ${row.proses}
+                        ${safeProses}
                     </span>
                 </td>
                 <td class="text-center py-3">${kuotaBadge}</td>
                 <td class="text-center py-3 no-print">
-                    <a href="/instansi/${row.slug || row.hashid || row.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-primary/10 text-primary dark:text-blue-300 hover:bg-primary hover:text-white dark:hover:bg-blue-600 dark:hover:text-white transition-colors" title="Lihat Profil Instansi">
+                    <a href="/instansi/${safeSlug}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-primary/10 text-primary dark:text-blue-300 hover:bg-primary hover:text-white dark:hover:bg-blue-600 dark:hover:text-white transition-colors" title="Lihat Profil Instansi">
                         <span>Detail</span>
                         <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
                     </a>

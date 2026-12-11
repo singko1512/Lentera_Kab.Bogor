@@ -293,9 +293,22 @@
                 <span>Kembali ke Dashboard User</span>
             </a>
             @if($magang)
-                <div class="hidden sm:flex items-center gap-2 text-xs text-gray-500 font-medium bg-white px-3.5 py-2 rounded-xl border border-gray-200 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Peserta: <strong class="text-gray-800">{{ $magang->dinas->nama ?? ($magang->rekrutmen->dinas->nama ?? 'Magang Aktif') }}</strong></span>
+                @php
+                    $pesertaMulai = $magang->tanggal_mulai ?? $magang->permohonanLayanan?->tanggal_mulai ?? auth()->user()->tanggal_mulai_magang;
+                    $pesertaSelesai = $magang->tanggal_selesai ?? $magang->permohonanLayanan?->tanggal_selesai ?? auth()->user()->tanggal_selesai_magang;
+                @endphp
+                <div class="hidden sm:flex items-center gap-3 text-xs text-gray-500 font-medium bg-white px-3.5 py-2 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Peserta: <strong class="text-gray-800">{{ $magang->dinas?->name ?? ($magang->dinas?->nama ?? ($magang->rekrutmen?->dinas?->name ?? ($magang->rekrutmen?->dinas?->nama ?? 'Magang Aktif'))) }}</strong></span>
+                    </div>
+                    @if($pesertaMulai || $pesertaSelesai)
+                    <div class="h-3.5 w-px bg-gray-200"></div>
+                    <div class="flex items-center gap-1.5 text-gray-600">
+                        <span class="material-symbols-outlined text-[15px] text-blue-600">calendar_month</span>
+                        <span>Periode: <strong class="text-gray-800">{{ $pesertaMulai ? \Carbon\Carbon::parse($pesertaMulai)->translatedFormat('d M Y') : '-' }} s/d {{ $pesertaSelesai ? \Carbon\Carbon::parse($pesertaSelesai)->translatedFormat('d M Y') : '-' }}</strong></span>
+                    </div>
+                    @endif
                 </div>
             @endif
         </div>

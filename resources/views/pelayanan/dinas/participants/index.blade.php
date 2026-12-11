@@ -54,13 +54,17 @@
                             </div>
                         </td>
                         <td class="py-4 px-6 whitespace-nowrap">
+                            @php
+                                $tglMulai = $peserta->tanggal_mulai ?? $peserta->permohonanLayanan?->tanggal_mulai ?? $peserta->user?->tanggal_mulai_magang;
+                                $tglSelesai = $peserta->tanggal_selesai ?? $peserta->permohonanLayanan?->tanggal_selesai ?? $peserta->user?->tanggal_selesai_magang;
+                            @endphp
                             <div class="flex flex-col gap-0.5">
                                 <span class="text-body-md font-body-md font-medium text-on-surface">
-                                    {{ $peserta->tanggal_mulai ? \Carbon\Carbon::parse($peserta->tanggal_mulai)->translatedFormat('d M Y') : '-' }}
+                                    {{ $tglMulai ? \Carbon\Carbon::parse($tglMulai)->translatedFormat('d M Y') : '-' }}
                                 </span>
                                 <span class="text-caption font-caption text-on-surface-variant flex items-center gap-1">
                                     <span class="text-[11px] text-outline">s/d</span>
-                                    {{ $peserta->tanggal_selesai ? \Carbon\Carbon::parse($peserta->tanggal_selesai)->translatedFormat('d M Y') : '-' }}
+                                    {{ $tglSelesai ? \Carbon\Carbon::parse($tglSelesai)->translatedFormat('d M Y') : '-' }}
                                 </span>
                             </div>
                         </td>

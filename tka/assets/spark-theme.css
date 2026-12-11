@@ -1,0 +1,496 @@
+:root {
+    --spark-forest: #051c12;
+    --spark-forest-medium: #072f1f;
+    --spark-forest-light: #1a3e30;
+    --spark-lime: #b4f105;
+    --spark-lime-hover: #c1f824;
+    --spark-ink: #0b130f;
+    --spark-muted: #6c7e75;
+    --spark-canvas: #f4f6f5;
+    --spark-card: #fff;
+    --spark-border: #e4ece8;
+    --spark-shadow: 0 16px 38px rgba(11, 19, 15, .07);
+}
+
+body.site-shell,
+body.admin-shell,
+body.admin-login {
+    color: var(--spark-ink);
+    background: var(--spark-canvas);
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+body.site-shell h1,
+body.site-shell h2,
+body.site-shell h3,
+body.admin-shell h1,
+body.admin-shell h2,
+body.admin-shell h3 {
+    color: var(--spark-ink);
+}
+
+body.site-shell .muted,
+body.admin-shell .muted {
+    color: var(--spark-muted);
+}
+
+body.site-shell .eyebrow,
+body.admin-shell .eyebrow {
+    color: #64776d;
+}
+
+body.site-shell .topbar,
+body.admin-shell .topbar {
+    color: #fff;
+    background: var(--spark-forest);
+    border-bottom: 3px solid var(--spark-lime);
+    box-shadow: 0 10px 28px rgba(5, 28, 18, .16);
+}
+
+body.site-shell .topbar .brand strong,
+body.admin-shell .topbar .brand strong {
+    color: #fff;
+}
+
+body.site-shell .topbar .brand small,
+body.admin-shell .topbar .brand small {
+    color: #b9c9c0;
+}
+
+body.site-shell .brand-logo {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+}
+
+body.site-shell .brand-symbol,
+body.admin-shell .brand-symbol {
+    color: var(--spark-forest);
+    background: var(--spark-lime);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+body.site-shell .topbar-user,
+body.admin-shell .topbar-user {
+    color: #edf4ef;
+}
+
+body.site-shell .topbar .logout-link,
+body.admin-shell .topbar .logout-link,
+body.admin-shell .admin-report-nav a {
+    color: #d3e2d9;
+}
+
+body.site-shell .topbar .logout-link:hover,
+body.admin-shell .topbar .logout-link:hover,
+body.admin-shell .admin-report-nav a:hover,
+body.admin-shell .admin-report-nav a[aria-current="page"] {
+    color: var(--spark-lime);
+}
+
+body.site-shell .avatar,
+body.admin-shell .avatar {
+    color: var(--spark-forest);
+    background: var(--spark-lime);
+    font-weight: 800;
+}
+
+body.site-shell .dashboard-wrap,
+body.admin-shell .dashboard-wrap,
+body.admin-shell .report-wrap,
+body.admin-shell .document-admin-wrap {
+    color: var(--spark-ink);
+}
+
+body.site-shell .welcome-row h1,
+body.admin-shell .welcome-row h1,
+body.admin-shell .report-heading h1,
+body.admin-shell .document-admin-head h1,
+body.admin-shell .application-detail-head h1 {
+    color: var(--spark-forest-medium) !important;
+}
+
+body.site-shell .date-chip,
+body.admin-shell .date-chip {
+    border: 1px solid var(--spark-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--spark-muted);
+    box-shadow: 0 4px 12px rgba(11, 19, 15, .04);
+}
+
+body.site-shell .stat-card,
+body.admin-shell .stat-card,
+body.site-shell .section-block,
+body.admin-shell .section-block,
+body.site-shell .upload-panel,
+body.admin-shell .upload-panel,
+body.site-shell .tka-form-card,
+body.site-shell .epo-card,
+body.site-shell .accommodation-form-card,
+body.site-shell .partner-card,
+body.site-shell .application-detail-card,
+body.admin-shell .document-admin-card,
+body.admin-shell .report-card,
+body.admin-shell .report-toolbar {
+    border: 1px solid var(--spark-border);
+    border-radius: 18px;
+    background: var(--spark-card);
+    box-shadow: var(--spark-shadow);
+}
+
+body.site-shell .stat-card,
+body.admin-shell .stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+body.site-shell .stat-card::before,
+body.admin-shell .stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--spark-lime);
+}
+
+body.site-shell .stat-card span,
+body.admin-shell .stat-card span {
+    color: var(--spark-muted);
+}
+
+body.site-shell .stat-card strong,
+body.admin-shell .stat-card strong {
+    color: var(--spark-forest-medium);
+}
+
+body.site-shell .stat-card.accent,
+body.admin-shell .stat-card.accent {
+    color: #fff;
+    background: linear-gradient(135deg, var(--spark-forest), var(--spark-forest-medium));
+    border-color: var(--spark-forest);
+}
+
+body.site-shell .stat-card.accent span,
+body.site-shell .stat-card.accent small,
+body.site-shell .stat-card.accent strong,
+body.admin-shell .stat-card.accent span,
+body.admin-shell .stat-card.accent small,
+body.admin-shell .stat-card.accent strong {
+    color: #f2f7f3;
+}
+
+body.site-shell .stat-card.accent::before,
+body.admin-shell .stat-card.accent::before {
+    background: var(--spark-lime);
+}
+
+body.site-shell .section-block,
+body.admin-shell .section-block,
+body.site-shell .upload-panel,
+body.admin-shell .upload-panel {
+    padding: 24px;
+}
+
+body.site-shell .section-heading h2,
+body.site-shell .application-card h3,
+body.site-shell .form-section-heading h2,
+body.site-shell .signature-upload h3,
+body.site-shell .epo-file h2,
+body.admin-shell .section-heading h2,
+body.admin-shell .report-section-heading h2 {
+    color: var(--spark-forest-medium) !important;
+}
+
+body.site-shell .application-card,
+body.site-shell .application-section,
+body.site-shell .stay-reminder-item,
+body.site-shell .signature-upload,
+body.site-shell .epo-file,
+body.site-shell .document-review-form,
+body.admin-shell .document-review-form,
+body.admin-shell .completion-document-field {
+    border-color: var(--spark-border);
+    border-radius: 14px;
+    background: #f8faf8;
+}
+
+body.site-shell .button,
+body.admin-shell .button,
+body.admin-login .button {
+    min-height: 42px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+body.site-shell .button:hover,
+body.admin-shell .button:hover,
+body.admin-login .button:hover {
+    transform: translateY(-1px);
+}
+
+body.site-shell .button-primary,
+body.admin-shell .button-primary {
+    color: #fff;
+    background: var(--spark-forest-medium);
+    box-shadow: 0 7px 16px rgba(7, 47, 31, .17);
+}
+
+body.site-shell .button-primary:hover,
+body.admin-shell .button-primary:hover {
+    color: var(--spark-forest);
+    background: var(--spark-lime);
+    box-shadow: 0 8px 18px rgba(180, 241, 5, .2);
+}
+
+body.site-shell .button-dark,
+body.admin-login .button-dark {
+    color: var(--spark-forest);
+    background: var(--spark-lime);
+}
+
+body.site-shell .template-download-button,
+body.site-shell .report-export-button {
+    color: var(--spark-forest-medium);
+    border-color: #d8e6dc;
+    background: #f2f7f3;
+}
+
+body.site-shell .template-download-button:hover,
+body.site-shell .report-export-button:hover {
+    color: var(--spark-forest);
+    border-color: #c3d6c9;
+    background: #e7f0e9;
+}
+
+body.site-shell label,
+body.admin-shell label,
+body.admin-login label {
+    color: #405248;
+}
+
+body.site-shell input,
+body.site-shell select,
+body.site-shell textarea,
+body.admin-shell input,
+body.admin-shell select,
+body.admin-shell textarea,
+body.admin-login input,
+body.admin-login select,
+body.admin-login textarea {
+    color: var(--spark-ink);
+    border-color: #d5e0d9;
+    border-radius: 9px;
+    background-color: #fff;
+    font-family: inherit;
+    box-shadow: 0 1px 2px rgba(11, 19, 15, .03);
+}
+
+body.site-shell input:focus,
+body.site-shell select:focus,
+body.site-shell textarea:focus,
+body.admin-shell input:focus,
+body.admin-shell select:focus,
+body.admin-shell textarea:focus,
+body.admin-login input:focus {
+    border-color: var(--spark-forest-medium) !important;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(7, 47, 31, .12) !important;
+}
+
+body.site-shell input:disabled,
+body.site-shell textarea:disabled {
+    color: #718079 !important;
+    border-color: #dce5df !important;
+    background: #eef2ef !important;
+}
+
+body.site-shell .badge.success,
+body.site-shell .status-done,
+body.admin-shell .status-done {
+    color: #17643b;
+    background: #e0f2e7;
+}
+
+body.site-shell .badge.pending,
+body.site-shell .status-review,
+body.admin-shell .status-review {
+    color: #75530b;
+    background: #fff1ca;
+}
+
+body.site-shell .badge.danger,
+body.site-shell .status-repair,
+body.admin-shell .status-repair {
+    color: #a3312c;
+    background: #fde4e1;
+}
+
+body.site-shell .file-icon,
+body.site-shell .empty-icon {
+    color: var(--spark-forest-medium);
+    border-color: #e4ece8;
+    border-radius: 12px;
+    background: #eff5f0;
+}
+
+body.site-shell .empty-icon {
+    background: var(--spark-lime);
+}
+
+body.admin-shell table th,
+body.admin-shell .report-table th {
+    color: #50665a;
+    background: #f0f5f1;
+}
+
+body.admin-shell table td,
+body.admin-shell table th,
+body.admin-shell .report-table td,
+body.admin-shell .report-table th {
+    border-color: var(--spark-border);
+}
+
+body.admin-shell .document-actions a,
+body.admin-shell .report-back-link,
+body.admin-shell .back-admin {
+    color: var(--spark-forest-medium);
+    border-color: #dce7df;
+}
+
+body.admin-shell .document-actions a:hover {
+    color: var(--spark-forest);
+    background: #eaf2ec;
+}
+
+body.admin-login {
+    background:
+        radial-gradient(circle at 85% 12%, rgba(180, 241, 5, .14), transparent 25rem),
+        var(--spark-forest);
+}
+
+body.admin-login .admin-login-card {
+    border: 1px solid rgba(5, 28, 18, .08);
+    border-top: 4px solid var(--spark-lime);
+    border-radius: 20px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .22);
+}
+
+body.admin-login .admin-login-card h1 {
+    color: var(--spark-forest-medium);
+}
+
+body.admin-login .admin-login-card .eyebrow,
+body.admin-login .admin-login-card .brand-mark span {
+    color: #527a61;
+}
+
+body.site-shell .profile-menu-dropdown {
+    border-color: var(--spark-border);
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(5, 28, 18, .18);
+}
+
+body.site-shell .profile-menu-dropdown a:hover {
+    color: var(--spark-forest);
+    background: #eff5f0;
+}
+
+body.site-shell .profile-dialog {
+    border-color: var(--spark-border);
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(5, 28, 18, .25);
+}
+
+body.site-shell .profile-close {
+    color: var(--spark-forest);
+    background: #eff5f0;
+}
+
+body.site-shell .public-header .main-nav,
+body.site-shell .public-header .brand-wrap small {
+    color: #d3e2d9;
+}
+
+body.site-shell .public-header .brand-mark.dark,
+body.site-shell .public-header .brand-wrap strong {
+    color: #fff;
+}
+
+body.site-shell .public-header {
+    margin-bottom: 24px;
+    padding: 18px 22px;
+    color: #fff;
+    border-radius: 0 0 18px 18px;
+    background: var(--spark-forest);
+    box-shadow: 0 10px 28px rgba(5, 28, 18, .16);
+}
+
+body.site-shell .hero-panel {
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--spark-forest), var(--spark-forest-medium));
+    box-shadow: 0 20px 46px rgba(5, 28, 18, .18);
+}
+
+body.site-shell .portal-block,
+body.site-shell .panel-block {
+    border: 1px solid var(--spark-border);
+    border-radius: 18px;
+    background: var(--spark-card);
+    box-shadow: var(--spark-shadow);
+}
+
+body.site-shell .portal-box {
+    border-color: var(--spark-border);
+    border-radius: 14px;
+}
+
+body.site-shell .summary-panel {
+    border-color: var(--spark-border);
+    border-radius: 16px;
+    background: #f4f8f5;
+}
+
+body.site-shell .summary-box {
+    background: #eaf2ec;
+}
+
+body.site-shell .district-item {
+    border-color: var(--spark-border);
+    border-radius: 12px;
+    background: #fbfcfb;
+}
+
+body.site-shell .hero-panel h1,
+body.site-shell .hero-panel h2 {
+    color: #f4f8f5;
+}
+
+body.site-shell .hero-panel .button-primary {
+    color: var(--spark-forest);
+    background: var(--spark-lime);
+}
+
+@media (max-width: 760px) {
+    body.site-shell .section-block,
+    body.admin-shell .section-block,
+    body.site-shell .upload-panel,
+    body.admin-shell .upload-panel {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    body.site-shell .topbar,
+    body.admin-shell .topbar {
+        gap: 12px;
+    }
+
+    body.site-shell .topbar-user,
+    body.admin-shell .topbar-user {
+        gap: 8px;
+    }
+}

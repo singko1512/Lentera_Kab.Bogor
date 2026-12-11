@@ -1,0 +1,8 @@
+.country-combobox{position:relative}
+.country-combobox [role=combobox]{width:100%}
+.country-combobox input{text-transform:uppercase}
+.country-combobox-options{position:absolute;z-index:1000;top:calc(100% + 6px);right:0;left:0;max-height:260px;overflow-y:auto;padding:6px;border:1px solid #d5e2f0;border-radius:10px;background:#fff;box-shadow:0 14px 32px rgba(25,69,112,.16)}
+.country-combobox-options[hidden]{display:none}
+.country-combobox-option{display:block;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:#15304d;text-align:left;font:inherit;cursor:pointer}
+.country-combobox-option:hover,.country-combobox-option[aria-selected=true]{background:#edf5ff;color:#0b376d}
+.country-combobox-empty{padding:10px 12px;color:#718079;font-size:13px}

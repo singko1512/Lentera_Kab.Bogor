@@ -1,0 +1,440 @@
+body.site-shell:not(.user-portal) {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 10% 8%, rgba(52, 126, 181, 0.1), transparent 30rem),
+        linear-gradient(180deg, #f3f7fb 0%, #edf3f8 100%);
+}
+
+.site-shell:not(.user-portal) .public-header,
+.site-shell:not(.user-portal) .public-page {
+    max-width: 1200px;
+}
+
+.site-shell:not(.user-portal) .public-header {
+    min-height: 76px;
+    padding: 14px 24px;
+}
+
+.site-shell:not(.user-portal) .brand-wrap {
+    gap: 14px;
+}
+
+.site-shell:not(.user-portal) .public-brand-logo {
+    width: 42px;
+    height: 42px;
+    margin-right: 8px;
+    padding: 4px;
+    border: 1px solid #e0e9f2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(16, 43, 70, 0.08);
+}
+
+.site-shell:not(.user-portal) .brand-wrap strong {
+    color: #12385a;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+}
+
+.site-shell:not(.user-portal) .public-page {
+    padding: 8px 24px 44px;
+}
+
+.site-shell:not(.user-portal) .hero-panel {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-height: 220px;
+    margin-bottom: 20px;
+    padding: clamp(28px, 5vw, 52px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(79, 205, 190, 0.22), transparent 18rem),
+        linear-gradient(118deg, #103e70 0%, #1769b7 65%, #137f87 100%);
+    box-shadow: 0 14px 30px rgba(16, 62, 112, 0.14);
+}
+
+.site-shell:not(.user-portal) .hero-panel::before {
+    position: absolute;
+    right: 44px;
+    bottom: -34px;
+    color: rgba(255, 255, 255, 0.055);
+    content: "TKA";
+    font-size: clamp(100px, 18vw, 210px);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.site-shell:not(.user-portal) .hero-panel::after {
+    right: -88px;
+    bottom: -174px;
+    width: 290px;
+    height: 290px;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.site-shell:not(.user-portal) .hero-copy {
+    max-width: 760px;
+}
+
+.site-shell:not(.user-portal) .hero-copy .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #d7ecff;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+.site-shell:not(.user-portal) .hero-copy h1 {
+    max-width: 760px;
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(30px, 4.2vw, 50px);
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+}
+
+.site-shell:not(.user-portal) .hero-copy .muted {
+    max-width: 650px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.site-shell:not(.user-portal) .public-content-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(290px, 0.85fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.site-shell:not(.user-portal) .public-content-grid > .panel-block.compact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(210px, 0.8fr);
+    gap: 14px;
+    align-items: stretch;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.site-shell:not(.user-portal) .chart-panel,
+.site-shell:not(.user-portal) .summary-panel,
+.site-shell:not(.user-portal) .portal-block {
+    border: 1px solid #dce6ef;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(16, 43, 70, 0.06);
+}
+
+.site-shell:not(.user-portal) .chart-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    padding: 20px;
+}
+
+.site-shell:not(.user-portal) .chart-panel canvas {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.site-shell:not(.user-portal) .card-head {
+    margin-bottom: 12px;
+}
+
+.site-shell:not(.user-portal) .card-head h2,
+.site-shell:not(.user-portal) .summary-panel h2,
+.site-shell:not(.user-portal) .portal-copy h2 {
+    color: #12385a;
+}
+
+.site-shell:not(.user-portal) .card-head h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.site-shell:not(.user-portal) .mini-select {
+    border-radius: 11px;
+    background: #f3f7fb;
+}
+
+.site-shell:not(.user-portal) .summary-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px;
+    background: linear-gradient(160deg, #fff 0%, #f5f9fd 100%);
+}
+
+.site-shell:not(.user-portal) .summary-panel > .eyebrow,
+.site-shell:not(.user-portal) .portal-copy > .eyebrow {
+    color: #2471aa;
+}
+
+.site-shell:not(.user-portal) .summary-panel h2 {
+    margin-bottom: 16px;
+    font-size: 30px;
+}
+
+.site-shell:not(.user-portal) .summary-box {
+    min-height: 48px;
+    margin-bottom: 9px;
+    border: 1px solid #e2eaf2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.site-shell:not(.user-portal) .summary-box strong {
+    color: #12385a;
+}
+
+.site-shell:not(.user-portal) .public-content-grid > .portal-block.compact-portal {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #fff 0%, #f7faff 100%);
+}
+
+.site-shell:not(.user-portal) .portal-box {
+    gap: 16px;
+    height: 100%;
+}
+
+.site-shell:not(.user-portal) .portal-copy h2 {
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.18;
+}
+
+.site-shell:not(.user-portal) .compact-form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    border-color: #e0e8f0;
+    border-radius: 15px;
+    background: #f8fafc;
+}
+
+.site-shell:not(.user-portal) .compact-form label {
+    min-width: 0;
+    color: #334b63;
+    font-weight: 600;
+}
+
+.site-shell:not(.user-portal) .compact-form select,
+.site-shell:not(.user-portal) .compact-form input,
+.site-shell:not(.user-portal) .compact-form button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+}
+
+.site-shell:not(.user-portal) .compact-form select,
+.site-shell:not(.user-portal) .compact-form input {
+    border: 1px solid #d6e1ec;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.site-shell:not(.user-portal) .compact-form select:focus,
+.site-shell:not(.user-portal) .compact-form input:focus {
+    border-color: #347fba;
+    box-shadow: 0 0 0 3px rgba(52, 127, 186, 0.13);
+    outline: none;
+}
+
+.site-shell:not(.user-portal) .username-picker {
+    position: relative;
+    min-width: 0;
+}
+
+.site-shell:not(.user-portal) .username-picker-trigger {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 40px 12px 14px;
+    border: 1px solid #d6e1ec;
+    border-radius: 10px;
+    background: #fff;
+    color: #15304d;
+    font: inherit;
+    text-align: left;
+    cursor: text;
+}
+
+.site-shell:not(.user-portal) .username-picker::after {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+    pointer-events: none;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+}
+
+.site-shell:not(.user-portal) .username-picker--open::after {
+    transform: rotate(225deg);
+}
+
+.site-shell:not(.user-portal) .username-picker-trigger:focus-visible,
+.site-shell:not(.user-portal) .username-picker-trigger[aria-invalid="true"] {
+    border-color: #347fba;
+    box-shadow: 0 0 0 3px rgba(52, 127, 186, 0.13);
+    outline: none;
+}
+
+.site-shell:not(.user-portal) .username-picker-options {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    max-height: 202px;
+    overflow-y: auto;
+    border: 1px solid #d6e1ec;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 28px rgba(15, 42, 66, 0.18);
+}
+
+.site-shell:not(.user-portal) .username-picker--open-above .username-picker-options {
+    top: auto;
+    bottom: calc(100% + 6px);
+}
+
+.site-shell:not(.user-portal) .username-picker-options[hidden] {
+    display: none;
+}
+
+.site-shell:not(.user-portal) .username-picker-option[hidden],
+.site-shell:not(.user-portal) .username-picker-empty[hidden] {
+    display: none;
+}
+
+.site-shell:not(.user-portal) .username-picker-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    overflow: hidden;
+    color: #15304d;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.site-shell:not(.user-portal) .username-picker-empty {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    color: #64748b;
+}
+
+.site-shell:not(.user-portal) .username-picker-option:hover,
+.site-shell:not(.user-portal) .username-picker-option.is-active,
+.site-shell:not(.user-portal) .username-picker-option[aria-selected="true"] {
+    background: #eaf2fb;
+}
+
+.site-shell:not(.user-portal) .username-picker-error {
+    display: block;
+    margin-top: 6px;
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.site-shell:not(.user-portal) .username-picker-error[hidden] {
+    display: none;
+}
+
+.site-shell:not(.user-portal) .compact-form .button-primary {
+    min-height: 46px;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #1769b7, #104987);
+    box-shadow: none;
+}
+
+.site-shell:not(.user-portal) .compact-form .helper-text {
+    color: #6a7d91;
+    line-height: 1.6;
+}
+
+.site-shell:not(.user-portal) :focus-visible {
+    outline: 3px solid #e3b454;
+    outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+    .site-shell:not(.user-portal) .public-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-shell:not(.user-portal) .public-content-grid > .panel-block.compact-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(200px, 0.8fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .site-shell:not(.user-portal) .public-header {
+        padding: 12px 16px;
+    }
+
+    .site-shell:not(.user-portal) .public-page {
+        padding: 8px 16px 30px;
+    }
+
+    .site-shell:not(.user-portal) .hero-panel {
+        min-height: 0;
+        margin-bottom: 14px;
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+
+    .site-shell:not(.user-portal) .hero-panel::before {
+        right: 12px;
+        bottom: -16px;
+        font-size: 100px;
+    }
+
+    .site-shell:not(.user-portal) .public-content-grid > .panel-block.compact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-shell:not(.user-portal) .chart-panel,
+    .site-shell:not(.user-portal) .summary-panel,
+    .site-shell:not(.user-portal) .public-content-grid > .portal-block.compact-portal {
+        padding: 16px;
+        border-radius: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-shell:not(.user-portal) *,
+    .site-shell:not(.user-portal) *::before,
+    .site-shell:not(.user-portal) *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -3,7 +3,25 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use AllowDynamicProperties;
 
+/**
+ * @property int 
+ * @property int 
+ * @property int|null 
+ * @property int|null 
+ * @property int|null 
+ * @property int|null 
+ * @property string 
+ * @property string|null 
+ * @property string|null 
+ * @property-read \App\Models\User|null 
+ * @property-read \App\Models\Rekrutmen|null 
+ * @property-read \App\Models\PermohonanLayanan|null 
+ * @property-read \App\Models\Dinas|null 
+ * @property-read \App\Models\Bidang|null 
+ */
+#[AllowDynamicProperties]
 class MagangApplication extends Model
 {
     protected $fillable = [
@@ -67,6 +85,42 @@ class MagangApplication extends Model
         $jadwal = $this->jadwal_wfh_wfo;
 
         return strtoupper($jadwal[$todayKey] ?? 'WFO');
+    }
+
+    public function getTanggalMulaiAttribute($value)
+    {
+        $raw = null;
+        if (!empty($value)) {
+            $raw = $value;
+        } elseif ($this->permohonanLayanan && !empty($this->permohonanLayanan->tanggal_mulai)) {
+            $raw = $this->permohonanLayanan->tanggal_mulai;
+        } elseif ($this->user && !empty($this->user->getRawOriginal('tanggal_mulai_magang'))) {
+            $raw = $this->user->getRawOriginal('tanggal_mulai_magang');
+        }
+
+        if ($raw) {
+            return $raw instanceof \Carbon\CarbonInterface ? $raw : \Carbon\Carbon::parse($raw);
+        }
+
+        return null;
+    }
+
+    public function getTanggalSelesaiAttribute($value)
+    {
+        $raw = null;
+        if (!empty($value)) {
+            $raw = $value;
+        } elseif ($this->permohonanLayanan && !empty($this->permohonanLayanan->tanggal_selesai)) {
+            $raw = $this->permohonanLayanan->tanggal_selesai;
+        } elseif ($this->user && !empty($this->user->getRawOriginal('tanggal_selesai_magang'))) {
+            $raw = $this->user->getRawOriginal('tanggal_selesai_magang');
+        }
+
+        if ($raw) {
+            return $raw instanceof \Carbon\CarbonInterface ? $raw : \Carbon\Carbon::parse($raw);
+        }
+
+        return null;
     }
 
     public function user()

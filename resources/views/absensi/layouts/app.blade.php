@@ -231,6 +231,29 @@
             color: var(--text-light);
             border-top: 1px solid var(--border);
         }
+
+        /* ── Mobile Responsive Rules ── */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        @media (max-width: 767.98px) {
+            .site-nav img {
+                height: 40px !important;
+            }
+            .nav-brand-text strong {
+                font-size: 0.88rem !important;
+                white-space: nowrap;
+            }
+            .nav-brand-text span {
+                display: none !important;
+            }
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
     </style>
     @yield('styles')
 </head>
@@ -332,16 +355,16 @@
             Swal.fire({
                 icon: 'error',
                 title: 'Validasi Gagal',
-                html: `{!! implode('<br>', $errors->all()) !!}`,
+                html: {!! json_encode(implode('<br>', array_map(fn($msg) => htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'), $errors->all()))) !!},
                 confirmButtonColor: '#115cb9',
                 customClass: { popup: 'rounded-4 border-0 shadow-lg', confirmButton: 'rounded-3 px-4' }
             });
         @endif
         @if (session('success_swal'))
-            Swal.fire({ icon:'success', title:'Berhasil', text:"{{ session('success_swal') }}", confirmButtonColor:'#115cb9', timer:3000, customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
+            Swal.fire({ icon:'success', title:'Berhasil', text:{!! json_encode(session('success_swal')) !!}, confirmButtonColor:'#115cb9', timer:3000, customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
         @endif
         @if (session('error_swal'))
-            Swal.fire({ icon:'error', title:'Gagal', text:"{{ session('error_swal') }}", confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
+            Swal.fire({ icon:'error', title:'Gagal', text:{!! json_encode(session('error_swal')) !!}, confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
         @endif
         @if (session('warning_swal'))
             Swal.fire({ icon:'warning', title:'Perhatian', text:"{{ session('warning_swal') }}", confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });

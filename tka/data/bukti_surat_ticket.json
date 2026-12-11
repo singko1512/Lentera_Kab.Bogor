@@ -1,0 +1,46 @@
+{
+    "date": "20261124",
+    "sequence": 3,
+    "documents": {
+        "doc-8ac432b9f102": {
+            "ticket": "REG-WNA-20261028-00036",
+            "received_at": "2026-10-28 17:38:23"
+        },
+        "doc-d9108a002533": {
+            "ticket": "REG-WNA-20261028-00037",
+            "received_at": "2026-10-28 17:38:31"
+        },
+        "doc-8e27e141903e": {
+            "ticket": "REG-WNA-20261028-00038",
+            "received_at": "2026-10-28 17:38:42"
+        },
+        "doc-8a99baa5dc11": {
+            "ticket": "REG-WNA-20261105-00001",
+            "received_at": "2026-11-05 13:34:13"
+        },
+        "doc-8e8e79405aed": {
+            "ticket": "REG-WNA-20261105-00002",
+            "received_at": "2026-11-05 13:35:53"
+        },
+        "doc-68f1dd430fc8": {
+            "ticket": "REG-WNA-20261105-00003",
+            "received_at": "2026-11-05 13:38:34"
+        },
+        "doc-b363fb5f256c": {
+            "ticket": "REG-WNA-20261106-00001",
+            "received_at": "2026-11-06 15:47:27"
+        },
+        "doc-e3048417672f": {
+            "ticket": "REG-WNA-20261124-00001",
+            "received_at": "2026-11-24 18:01:52"
+        },
+        "doc-07a246efa1e2": {
+            "ticket": "REG-WNA-20261124-00002",
+            "received_at": "2026-11-24 18:02:37"
+        },
+        "doc-f6cadc5efe33": {
+            "ticket": "REG-WNA-20261124-00003",
+            "received_at": "2026-11-24 18:03:04"
+        }
+    }
+}

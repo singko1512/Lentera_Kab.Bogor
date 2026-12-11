@@ -55,30 +55,45 @@ class LandingController extends Controller
         $featuredInstansis = $withKuota->concat($withoutKuota)->take(3)->values();
 
         // 3. Ambil Peserta Magang (Diterima, Aktif, Selesai)
-        $pesertas = MagangApplication::with(['user', 'rekrutmen.dinas', 'rekrutmen.bidang'])
+        $pesertas = MagangApplication::with([
+            'user.dinas', 
+            'user.bidang', 
+            'dinas', 
+            'bidang', 
+            'rekrutmen.dinas', 
+            'rekrutmen.bidang', 
+            'permohonanLayanan.dinas',
+            'permohonanLayanan.jenisLayanan'
+        ])
             ->whereIn('status', ['diterima', 'aktif', 'selesai'])
+            ->orderByRaw("CASE WHEN (status != 'selesai' AND (tanggal_selesai IS NULL OR tanggal_selesai >= '" . now()->toDateString() . "')) THEN 0 ELSE 1 END ASC")
             ->orderBy('updated_at', 'desc')
             ->take(10)
             ->get();
         
-        // Mapping properti agar sesuai dengan view (dulu pakai struktur dummy)
+        // Mapping properti agar sesuai dengan view (fallback dinas & bidang multi-jalur)
         foreach ($pesertas as $p) {
             $p->jurusan = $p->user?->program_studi ?: ($p->permohonanLayanan?->jenisLayanan?->nama ?? 'Umum');
             $p->instansi_asal = $p->user?->asal_instansi ?: ($p->permohonanLayanan?->asal_instansi ?? 'Instansi/Kampus');
-            $p->dinas = $p->rekrutmen?->dinas;
-            $p->bidang = $p->rekrutmen?->bidang;
+            $p->dinas = $p->dinas ?: ($p->rekrutmen?->dinas ?: ($p->permohonanLayanan?->dinas ?: ($p->user?->dinas ?? null)));
+            $p->bidang = $p->bidang ?: ($p->rekrutmen?->bidang ?: ($p->user?->bidang ?? null));
         }
 
         // 4. Data Statistik Chart & Cards (Real dari DB)
         $totalRegistered = PermohonanLayanan::count();
         $totalAccepted = PermohonanLayanan::whereHas('statusMaster', function($q){
-            $q->where('kode', 'disetujui');
+            $q->whereIn('kode', ['disetujui', 'selesai']);
         })->count();
 
+        $today = now()->toDateString();
         $stats = [
             'total_pendaftar' => $totalRegistered,
             'diterima' => $totalAccepted,
-            'aktif' => MagangApplication::where('status', 'diterima')->count(),
+            'aktif' => MagangApplication::whereIn('status', ['diterima', 'aktif'])
+                ->where(function($q) use ($today) {
+                    $q->whereNull('tanggal_selesai')
+                      ->orWhereDate('tanggal_selesai', '>=', $today);
+                })->count(),
             'dinas_tersedia' => Dinas::count()
         ];
 
@@ -175,7 +190,12 @@ class LandingController extends Controller
 
         $userApplications = auth()->check() 
             ? PermohonanLayanan::with(['jenisLayanan', 'statusMaster', 'dinas', 'magangApplication.rekrutmen.bidang', 'magangApplication.bidang'])
-                ->where('user_id', auth()->id())
+                ->where(function($q) {
+                    $q->where('user_id', auth()->id())
+                      ->orWhereHas('magangApplications', function($mq) {
+                          $mq->where('user_id', auth()->id());
+                      });
+                })
                 ->orderBy('created_at', 'desc')
                 ->get()
             : collect();
@@ -596,22 +616,26 @@ class LandingController extends Controller
         }
 
         if ($year && $year !== 'all') {
-            $query->whereYear('created_at', $year);
+            $query->whereYear(\Illuminate\Support\Facades\DB::raw('COALESCE(tanggal_mulai, created_at)'), $year);
         }
 
         if ($month && $month !== 'all') {
-            $query->whereMonth('created_at', $month);
+            $query->whereMonth(\Illuminate\Support\Facades\DB::raw('COALESCE(tanggal_mulai, created_at)'), $month);
         }
 
-        $pesertas = $query->orderBy('updated_at', 'desc')->paginate(12, ['*'], 'page', $page)->withQueryString();
+        $today = now()->toDateString();
+        $pesertas = $query->orderByRaw("CASE WHEN (status != 'selesai' AND (tanggal_selesai IS NULL OR tanggal_selesai >= '{$today}')) THEN 0 ELSE 1 END ASC")
+            ->orderBy('updated_at', 'desc')
+            ->paginate(12, ['*'], 'page', $page)
+            ->withQueryString();
 
-        // Ambil semua tahun unik yang tersedia dari peserta magang
+        // Ambil semua tahun unik yang tersedia dari peserta magang (berdasarkan periode kegiatan tanggal_mulai)
         $availableYears = MagangApplication::whereIn('status', ['diterima', 'aktif', 'selesai'])
-            ->whereNotNull('created_at')
-            ->selectRaw(\Illuminate\Support\Facades\DB::connection()->getDriverName() === 'sqlite' ? "cast(strftime('%Y', created_at) as integer) as year" : 'YEAR(created_at) as year')
+            ->selectRaw(\Illuminate\Support\Facades\DB::connection()->getDriverName() === 'sqlite' ? "cast(strftime('%Y', COALESCE(tanggal_mulai, created_at)) as integer) as year" : 'YEAR(COALESCE(tanggal_mulai, created_at)) as year')
             ->distinct()
             ->orderByDesc('year')
             ->pluck('year')
+            ->filter()
             ->toArray();
 
         $currentYear = (int) date('Y');
@@ -649,8 +673,8 @@ class LandingController extends Controller
         foreach ($pesertas as $p) {
             $p->jurusan = $p->user?->program_studi ?: ($p->permohonanLayanan?->jenisLayanan?->nama ?? 'Umum');
             $p->instansi_asal = $p->user?->asal_instansi ?: ($p->permohonanLayanan?->asal_instansi ?? 'Instansi/Kampus');
-            $p->dinas = $p->dinas ?: $p->rekrutmen?->dinas;
-            $p->bidang = $p->bidang ?: $p->rekrutmen?->bidang;
+            $p->dinas = $p->dinas ?: ($p->rekrutmen?->dinas ?: ($p->permohonanLayanan?->dinas ?: ($p->user?->dinas ?? null)));
+            $p->bidang = $p->bidang ?: ($p->rekrutmen?->bidang ?: ($p->user?->bidang ?? null));
         }
 
         return view('pelayanan.landing.peserta', compact(
@@ -682,11 +706,18 @@ class LandingController extends Controller
         }, 'rekrutmens.magangApplications']);
 
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $cleanSearch = strip_tags(trim((string) $request->search));
+            $cleanSearch = preg_replace('/[\x00-\x1F\x7F]/u', '', substr($cleanSearch, 0, 100));
+            $query->where('name', 'like', '%' . $cleanSearch . '%');
         }
 
-        if ($request->filled('filter') && $request->filter != 'semua') {
-            if ($request->filter == 'tersedia') {
+        $filter = $request->query('filter', 'semua');
+        if (!in_array($filter, ['semua', 'tersedia', 'penuh', 'tidak_tersedia'], true)) {
+            $filter = 'semua';
+        }
+
+        if ($filter !== 'semua') {
+            if ($filter === 'tersedia') {
                 $query->where(function ($q) {
                     $q->where('status_magang', 'tersedia')
                       ->orWhere(function ($subQ) {
@@ -698,7 +729,7 @@ class LandingController extends Controller
                           });
                       });
                 });
-            } elseif ($request->filter == 'penuh') {
+            } elseif ($filter === 'penuh') {
                 $query->where(function ($q) {
                     $q->where('status_magang', 'penuh')
                       ->orWhere(function ($subQ) {
@@ -712,7 +743,7 @@ class LandingController extends Controller
                           });
                       });
                 });
-            } elseif ($request->filter == 'tidak_tersedia') {
+            } elseif ($filter === 'tidak_tersedia') {
                 $query->where(function ($q) {
                     $q->where('status_magang', 'tidak_tersedia')
                       ->orWhere(function ($subQ) {
@@ -726,18 +757,19 @@ class LandingController extends Controller
             }
         }
 
-        if ($request->filled('sort')) {
-            if ($request->sort == 'nama_asc') {
-                $query->orderBy('name', 'asc');
-            } elseif ($request->sort == 'nama_desc') {
-                $query->orderBy('name', 'desc');
-            } elseif ($request->sort == 'kuota_terbanyak') {
-                $query->withSum(['rekrutmens' => function($q) {
-                    $q->where('is_active', true);
-                }], 'kuota')->orderBy('rekrutmens_sum_kuota', 'desc');
-            }
-        } else {
+        $sort = $request->query('sort', 'nama_asc');
+        if (!in_array($sort, ['nama_asc', 'nama_desc', 'kuota_terbanyak'], true)) {
+            $sort = 'nama_asc';
+        }
+
+        if ($sort === 'nama_asc') {
             $query->orderBy('name', 'asc');
+        } elseif ($sort === 'nama_desc') {
+            $query->orderBy('name', 'desc');
+        } elseif ($sort === 'kuota_terbanyak') {
+            $query->withSum(['rekrutmens' => function($q) {
+                $q->where('is_active', true);
+            }], 'kuota')->orderBy('rekrutmens_sum_kuota', 'desc');
         }
 
         $instansis = $query->paginate(40, ['*'], 'page', $page)->withQueryString();
@@ -905,9 +937,10 @@ class LandingController extends Controller
     public function statistikInstansi(Request $request)
     {
         $isSqlite = DB::connection()->getDriverName() === 'sqlite';
-        $yearExpr = $isSqlite ? "strftime('%Y', created_at)" : "YEAR(created_at)";
+        $yearExpr = $isSqlite ? "cast(strftime('%Y', COALESCE(tanggal_mulai, created_at)) as integer)" : "YEAR(COALESCE(tanggal_mulai, created_at))";
         $dbYears = PermohonanLayanan::selectRaw("{$yearExpr} as year")
-            ->whereNotNull('created_at')
+            ->whereNotNull('tanggal_mulai')
+            ->orWhereNotNull('created_at')
             ->distinct()
             ->pluck('year')
             ->filter()
@@ -916,16 +949,34 @@ class LandingController extends Controller
         $availableYears = array_values(array_unique(array_merge([now()->year], $dbYears)));
         rsort($availableYears);
 
-        $defaultYear = !empty($availableYears) ? $availableYears[0] : (int)date('Y');
-        $year = $request->input('year', (string) $defaultYear);
-        $month = $request->input('month', 'all');
+        $currentYear = (int)date('Y');
+        $defaultYear = in_array($currentYear, $availableYears) ? $currentYear : (!empty($availableYears) ? $availableYears[0] : $currentYear);
+        
+        // Validasi input tahun & bulan secara ketat (mitigasi XSS & parameter tampering)
+        $rawYear = $request->input('year');
+        if ($rawYear === 'all') {
+            $year = 'all';
+        } elseif ($rawYear !== null && is_numeric($rawYear) && (int) $rawYear >= 2000 && (int) $rawYear <= 2100) {
+            $year = (string) ((int) $rawYear);
+        } else {
+            $year = (string) $defaultYear;
+        }
+
+        $rawMonth = $request->input('month');
+        if ($rawMonth === 'all') {
+            $month = 'all';
+        } elseif ($rawMonth !== null && is_numeric($rawMonth) && (int) $rawMonth >= 1 && (int) $rawMonth <= 12) {
+            $month = (string) ((int) $rawMonth);
+        } else {
+            $month = 'all';
+        }
 
         $query = PermohonanLayanan::whereNotNull('dinas_id');
-        if ($year !== 'all' && is_numeric($year)) {
-            $query->whereYear('created_at', (int) $year);
+        if ($year !== 'all') {
+            $query->whereYear(DB::raw('COALESCE(tanggal_mulai, created_at)'), (int) $year);
         }
-        if ($month !== 'all' && is_numeric($month)) {
-            $query->whereMonth('created_at', (int) $month);
+        if ($month !== 'all') {
+            $query->whereMonth(DB::raw('COALESCE(tanggal_mulai, created_at)'), (int) $month);
         }
 
         // 1. Agregasi pendaftar per dinas

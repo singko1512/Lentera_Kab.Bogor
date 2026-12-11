@@ -214,8 +214,13 @@
             default => '400.14.5.4 / ',
         };
 
+        $nomorUrut = \App\Services\SuratTemplateService::getSequentialNumber($layanan);
+
         if ($layanan->suratRekomendasi && !empty($layanan->suratRekomendasi->nomor_surat)) {
             $rawNomor = trim($layanan->suratRekomendasi->nomor_surat);
+            if (preg_match('/\b433\b/', $rawNomor)) {
+                $rawNomor = preg_replace('/\b433\b/', (string)$nomorUrut, $rawNomor);
+            }
             if (preg_match('/^(?:000\.9\.2|400\.14\.5\.4|000\.6\.9\.3)\s*\//i', $rawNomor)) {
                 $nomorSurat = $rawNomor;
             } else {
@@ -225,7 +230,7 @@
                 $nomorSurat .= ' - Wasnas';
             }
         } else {
-            $nomorSurat = $prefixNomor . $layanan->id . ' - Wasnas';
+            $nomorSurat = $prefixNomor . $nomorUrut . ' - Wasnas';
         }
 
         $halSurat = match($slug) {

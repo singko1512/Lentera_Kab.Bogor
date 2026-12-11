@@ -38,6 +38,7 @@ Route::get('/analytics/chart-data', [LandingController::class, 'getChartData'])-
 Route::get('/verifikasi-surat/{token}', [LandingController::class, 'verifikasiSurat'])->name('surat.verifikasi');
 Route::get('/sertifikat/{slug}', function($slug) { return redirect()->route('absensi.admin.dashboard'); })->name('sertifikat.show');
 Route::get('/absensi/home', [SimalamAttendanceController::class, 'home'])->name('absensi.home');
+Route::get('/layanan/download-template-kolektif', [\App\Http\Controllers\LayananController::class, 'downloadTemplateKolektif'])->name('layanan.download_template_kolektif');
 
 /*
 |--------------------------------------------------------------------------
@@ -203,7 +204,9 @@ Route::middleware(['auth', 'role.kesbangpol'])->group(function () {
         Route::get('/layanan/{id}', [KesbangpolLayananController::class, 'show'])->name('layanan.show');
         Route::post('/layanan/{id}/verify', [KesbangpolLayananController::class, 'verify'])->name('layanan.verify');
         Route::put('/layanan/{id}/update-pemohon', [KesbangpolLayananController::class, 'updatePemohon'])->name('layanan.update_pemohon');
+        Route::put('/layanan/{id}/update-surat-meta', [KesbangpolLayananController::class, 'updateSuratMeta'])->name('layanan.update_surat_meta');
         Route::post('/layanan/{id}/upload-surat-final', [KesbangpolLayananController::class, 'uploadSuratFinal'])->name('layanan.upload_surat_final');
+        Route::post('/layanan/{id}/generate-kolektif-accounts', [KesbangpolLayananController::class, 'generateKolektifAccounts'])->name('layanan.generate_kolektif_accounts');
         Route::get('/layanan/{id}/generate-docx', [KesbangpolLayananController::class, 'generateDocx'])->name('layanan.generate_docx');
         Route::get('/layanan/{id}/generate-pdf', [KesbangpolLayananController::class, 'generateDraftPdf'])->name('layanan.generate_pdf');
         
@@ -236,16 +239,20 @@ Route::middleware(['auth', 'role.kesbangpol'])->group(function () {
 */
 Route::middleware(['auth', 'role.admin'])->group(function () {
     Route::get('/admin/dashboard', [KesbangpolLayananController::class, 'dashboard'])->name('admin.dashboard');
-    Route::get('/superadmin/dashboard', function(\Illuminate\Http\Request $request) {
-        if (Auth::user()?->role !== 'superadmin') {
+    Route::get('/superadmin/dashboard', function() {
+        /** @var \App\Models\User|null $user */
+        $user = Auth::user();
+        if (!$user || !$user->isSuperAdmin()) {
             abort(403, 'Akses ditolak. Halaman ini hanya untuk Super Admin.');
         }
-        return app(KesbangpolLayananController::class)->dashboard($request);
+        return app(KesbangpolLayananController::class)->dashboard();
     })->name('superadmin.dashboard');
 
     // Switch Instansi Context (Superadmin only)
     Route::post('/admin/switch-instansi', function(\Illuminate\Http\Request $request) {
-        if (Auth::user()?->role !== 'superadmin') {
+        /** @var \App\Models\User|null $user */
+        $user = Auth::user();
+        if (!$user || !$user->isSuperAdmin()) {
             abort(403, 'Hanya Super Admin yang dapat mengganti instansi.');
         }
         if ($request->filled('instansi_id')) {

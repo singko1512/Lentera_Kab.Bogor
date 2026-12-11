@@ -181,31 +181,31 @@
 
 
 <!-- Main Content -->
-<main class="flex-grow w-full max-w-container-max mx-auto px-margin-desktop py-stack-lg">
+<main class="flex-grow w-full max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop py-6 sm:py-stack-lg">
 <!-- Back to Home Button -->
-<div class="mb-stack-lg">
-    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-primary font-semibold text-sm rounded-xl transition-all border border-outline-variant/40 hover:border-primary shadow-xs group">
+<div class="mb-4 sm:mb-stack-lg">
+    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-primary font-semibold text-xs sm:text-sm rounded-xl transition-all border border-outline-variant/40 hover:border-primary shadow-xs group">
         <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:-translate-x-1">arrow_back</span>
         <span>Kembali ke Beranda</span>
     </a>
 </div>
 <!-- Page Header -->
-<header class="mb-stack-lg">
-<h1 class="font-display-lg text-display-lg text-on-surface mb-stack-sm md:font-headline-lg-mobile md:text-headline-lg-mobile lg:font-display-lg lg:text-display-lg">Instansi Tujuan Magang</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Pilih instansi dan bidang magang yang sesuai dengan minat serta ketersediaan kuota.</p>
+<header class="mb-6 sm:mb-stack-lg">
+<h1 class="text-2xl sm:text-3xl md:text-5xl font-bold font-display-lg text-on-surface mb-stack-sm">Instansi Tujuan Magang</h1>
+<p class="text-xs sm:text-sm md:text-body-lg text-on-surface-variant max-w-3xl">Pilih instansi dan bidang magang yang sesuai dengan minat serta ketersediaan kuota.</p>
 </header>
 <!-- Search and Filter Bar -->
-<section class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 mb-stack-lg border border-outline-variant/30">
+<section class="bg-surface-container-lowest rounded-xl p-4 sm:p-6 shadow-level-1 mb-stack-lg border border-outline-variant/30">
     <form id="filter-form" action="{{ route('landing.instansi') }}" method="GET" class="flex flex-col gap-4">
         <!-- Preserve current filter if search or sort is submitted -->
-        <input type="hidden" name="filter" value="{{ request('filter', 'semua') }}">
+        <input type="hidden" name="filter" value="{{ in_array(request('filter'), ['tersedia', 'penuh', 'tidak_tersedia'], true) ? request('filter') : 'semua' }}">
         
         <!-- Top Row: Search and Sort -->
         <div class="flex flex-col md:flex-row gap-4 w-full justify-between items-stretch md:items-center">
             <!-- Search -->
             <div class="relative flex-1">
                 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-                <input name="search" value="{{ request('search') }}" class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-all placeholder:text-outline" placeholder="Cari nama instansi..." type="text">
+                <input name="search" value="{{ strip_tags(request('search')) }}" class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-all placeholder:text-outline" placeholder="Cari nama instansi..." type="text">
             </div>
             <!-- Sorting -->
             <div class="relative group">
@@ -223,21 +223,28 @@
     <!-- Bottom Row: Filter Buttons -->
     <div id="filter-buttons" class="flex flex-wrap gap-2 items-center w-full pt-4 mt-4 border-t border-outline-variant/20">
         @php
-            $currentFilter = request('filter', 'semua');
+            $currentFilter = in_array(request('filter'), ['tersedia', 'penuh', 'tidak_tersedia'], true) ? request('filter') : 'semua';
             $activeClass = 'bg-primary-container text-on-primary border-primary-container shadow-sm';
             $inactiveClass = 'bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-container-low';
+            $filterParams = [];
+            if (request()->filled('search')) {
+                $filterParams['search'] = request('search');
+            }
+            if (request()->filled('sort')) {
+                $filterParams['sort'] = request('sort');
+            }
         @endphp
         
-        <a href="{{ request()->fullUrlWithQuery(['filter' => 'semua']) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'semua' ? $activeClass : $inactiveClass }}">
+        <a href="{{ route('landing.instansi', array_merge($filterParams, ['filter' => 'semua'])) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'semua' ? $activeClass : $inactiveClass }}">
             Semua Instansi
         </a>
-        <a href="{{ request()->fullUrlWithQuery(['filter' => 'tersedia']) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'tersedia' ? $activeClass : $inactiveClass }}">
+        <a href="{{ route('landing.instansi', array_merge($filterParams, ['filter' => 'tersedia'])) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'tersedia' ? $activeClass : $inactiveClass }}">
             Kuota Tersedia
         </a>
-        <a href="{{ request()->fullUrlWithQuery(['filter' => 'penuh']) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'penuh' ? $activeClass : $inactiveClass }}">
+        <a href="{{ route('landing.instansi', array_merge($filterParams, ['filter' => 'penuh'])) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'penuh' ? $activeClass : $inactiveClass }}">
             Kuota Penuh
         </a>
-        <a href="{{ request()->fullUrlWithQuery(['filter' => 'tidak_tersedia']) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'tidak_tersedia' ? $activeClass : $inactiveClass }}">
+        <a href="{{ route('landing.instansi', array_merge($filterParams, ['filter' => 'tidak_tersedia'])) }}" class="px-4 py-2 rounded-full font-label-md text-label-md border transition-colors {{ $currentFilter == 'tidak_tersedia' ? $activeClass : $inactiveClass }}">
             Tidak Tersedia
         </a>
     </div>

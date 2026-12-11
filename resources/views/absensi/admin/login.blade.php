@@ -1,8 +1,9 @@
-@extends('('absensi.layouts.admin')
+@extends('absensi.layouts.admin')
 
 @section('title', $activeAuthMode === 'register' ? 'Register Peserta Magang' : ($activeAuthMode === 'forgot' ? 'Lupa Password Peserta' : $title))
 
 @section('styles')
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
     .login-shell {
         min-height: 90vh;

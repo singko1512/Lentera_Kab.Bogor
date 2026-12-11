@@ -82,6 +82,7 @@ class AuthController extends Controller
             Auth::guard('admin')->login($admin, $request->boolean('remember'));
             Auth::shouldUse('admin');
             $request->session()->regenerate();
+            $this->validateIntendedUrl($request);
 
             if ($admin->isKesbangpol()) {
                 return redirect()->intended('/kesbangpol/dashboard');
@@ -128,6 +129,7 @@ class AuthController extends Controller
         Auth::guard('web')->login($user, $request->boolean('remember'));
         Auth::shouldUse('web');
         $request->session()->regenerate();
+        $this->validateIntendedUrl($request);
 
         if ($user->isKesbangpol() || $user->isAdmin()) {
             return redirect()->intended('/kesbangpol/dashboard');
@@ -202,7 +204,7 @@ class AuthController extends Controller
             'alamat' => $request->alamat,
         ]);
 
-        $activationUrl = route('account.activate', ['token' => $activationToken]);
+        $activationUrl = route('account.activate', ['token' => rawurlencode($activationToken)]);
 
         // Send activation email
         $mailSent = false;
@@ -262,7 +264,7 @@ class AuthController extends Controller
             $activationToken = Str::random(60);
             $user->update(['activation_token' => $activationToken]);
 
-            $activationUrl = route('account.activate', ['token' => $activationToken]);
+            $activationUrl = route('account.activate', ['token' => rawurlencode($activationToken)]);
 
             $mailSent = false;
             $mailError = null;
@@ -295,35 +297,55 @@ class AuthController extends Controller
     public function forgotPasswordVerify(Request $request)
     {
         $request->validate([
-            'nik' => 'required|string',
             'email' => 'required|email',
+            'nik' => 'nullable|string',
         ]);
 
-        $user = User::where('nik', $request->nik)
-            ->where('email', $request->email)
-            ->first();
+        $email = strtolower(trim($request->email));
+        $nik = trim($request->nik ?? '');
 
-        if ($user) {
+        // 1. Cari pengguna di tabel users (peserta)
+        $user = User::where('email', $email)->first();
+
+        // Jika user memiliki NIK di DB dan pemohon menginput NIK, pastikan NIK cocok
+        if ($user && !empty($user->nik) && !empty($nik)) {
+            if ($user->nik !== $nik) {
+                $user = null; // NIK di DB tidak cocok dengan yang diinput
+            }
+        }
+
+        // 2. Jika tidak ditemukan di users, cari di tabel admins (SKPD / Kesbangpol / Superadmin)
+        $admin = null;
+        if (!$user) {
+            $admin = Admin::where('email', $email)->first();
+        }
+
+        $targetAccount = $user ?: $admin;
+
+        if ($targetAccount) {
             $token = Str::random(60);
 
             DB::table('password_reset_tokens')->updateOrInsert(
-                ['email' => $user->email],
+                ['email' => $targetAccount->email],
                 [
                     'token' => Hash::make($token),
                     'created_at' => now(),
                 ]
             );
 
-            $resetUrl = route('password.reset.form', ['token' => $token, 'email' => $user->email]);
+            $resetUrl = route('password.reset.form', [
+                'token' => rawurlencode($token),
+                'email' => rawurlencode($targetAccount->email)
+            ]);
 
             $mailSent = false;
             $mailError = null;
             try {
                 Mail::send('emails.reset_password', [
-                    'name' => $user->name,
+                    'name' => $targetAccount->name,
                     'resetUrl' => $resetUrl,
-                ], function ($message) use ($user) {
-                    $message->to($user->email, $user->name)
+                ], function ($message) use ($targetAccount) {
+                    $message->to($targetAccount->email, $targetAccount->name)
                         ->subject('Permintaan Reset Password Akun Bangga Online');
                 });
                 $mailSent = true;
@@ -332,9 +354,9 @@ class AuthController extends Controller
                 Log::error('Failed to send reset password email: ' . $e->getMessage());
             }
 
-            if (!$mailSent && app()->environment('local')) {
+            if (app()->environment('local')) {
                 return redirect()->route('login.form', ['mode' => 'forgot'])
-                    ->with('warning', 'Permintaan reset password diproses, namun SMTP lokal gagal mengirim email (' . $mailError . '). Anda dapat langsung mereset password melalui tautan di bawah:')
+                    ->with('success', 'Jika data NIK dan email cocok serta terdaftar dalam sistem, tautan reset password telah dikirim ke email Anda.')
                     ->with('local_activation_url', $resetUrl);
             }
         }
@@ -346,9 +368,14 @@ class AuthController extends Controller
 
     public function showResetPasswordForm($token, Request $request)
     {
+        $email = $request->query('email');
+        if ($email !== null && $email !== '') {
+            $email = filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : null;
+        }
+
         return view('pelayanan.auth.reset_password', [
             'token' => $token,
-            'email' => $request->query('email'),
+            'email' => $email,
         ]);
     }
 
@@ -376,17 +403,52 @@ class AuthController extends Controller
         }
 
         $user = User::where('email', $request->email)->first();
+        $admin = null;
         if (! $user) {
-            return back()->with('error', 'Pengguna tidak ditemukan.');
+            $admin = Admin::where('email', $request->email)->first();
+            if (! $admin) {
+                return back()->with('error', 'Pengguna tidak ditemukan.');
+            }
         }
 
-        $user->update([
-            'password' => Hash::make($request->password),
-        ]);
+        if ($user) {
+            $user->update([
+                'password' => Hash::make($request->password),
+            ]);
+        } elseif ($admin) {
+            $admin->update([
+                'password' => Hash::make($request->password),
+            ]);
+        }
 
         DB::table('password_reset_tokens')->where('email', $request->email)->delete();
 
         return redirect()->route('login.form', ['mode' => 'login'])
             ->with('success', 'Password akun Anda berhasil diperbarui! Silakan login dengan password baru.');
+    }
+
+    /**
+     * Validasi URL intended agar terhindar dari manipulasi Open Redirect (CWE-601).
+     */
+    protected function validateIntendedUrl(Request $request): void
+    {
+        $intended = session()->get('url.intended');
+        if ($intended) {
+            $parsed = parse_url($intended);
+            if (isset($parsed['host'])) {
+                $appHost = strtolower(parse_url(config('app.url'), PHP_URL_HOST) ?: $request->getHost());
+                $host = strtolower($parsed['host']);
+                $isAllowed = $host === $appHost 
+                    || $host === strtolower($request->getHost()) 
+                    || $host === 'bogorkab.go.id' 
+                    || str_ends_with($host, '.bogorkab.go.id');
+
+                if (! $isAllowed) {
+                    session()->forget('url.intended');
+                }
+            } elseif (str_starts_with($intended, '//') || str_starts_with($intended, '/\\') || str_starts_with($intended, '\\/')) {
+                session()->forget('url.intended');
+            }
+        }
     }
 }

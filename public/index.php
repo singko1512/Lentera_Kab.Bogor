@@ -3,6 +3,11 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
+// Layani modul /tka jika diakses melalui Laravel public/index.php (mis. php artisan serve)
+if (file_exists(__DIR__.'/../tka/router.php')) {
+    require __DIR__.'/../tka/router.php';
+}
+
 define('LARAVEL_START', microtime(true));
 
 // Determine if the application is in maintenance mode...

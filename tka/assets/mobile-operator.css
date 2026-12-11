@@ -1,0 +1,110 @@
+.mobile-operator-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.mobile-operator-control input {
+    width: 100%;
+}
+
+.site-shell.user-portal .profile-form .mobile-operator-control input,
+.site-shell.user-portal .profile-completion-form .mobile-operator-control input {
+    padding-right: 148px;
+}
+
+.mobile-operator-badge {
+    position: absolute;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 134px;
+    padding-left: 9px;
+    border-left: 1px solid #d8e2ee;
+    pointer-events: none;
+}
+
+.mobile-operator-badge[hidden] {
+    display: none;
+}
+
+.mobile-operator-mark {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 24px;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: #64748b;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.mobile-operator-name {
+    overflow: hidden;
+    color: #334b63;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mobile-operator-badge[data-operator="telkomsel"] .mobile-operator-mark {
+    background: #e11d48;
+}
+
+.mobile-operator-badge[data-operator="indosat"] .mobile-operator-mark {
+    background: #f5c400;
+    color: #172554;
+}
+
+.mobile-operator-badge[data-operator="xl"] .mobile-operator-mark {
+    background: #1268c4;
+}
+
+.mobile-operator-badge[data-operator="axis"] .mobile-operator-mark {
+    background: #6d28d9;
+}
+
+.mobile-operator-badge[data-operator="tri"] .mobile-operator-mark {
+    background: #702082;
+    font-size: 15px;
+}
+
+.mobile-operator-badge[data-operator="smartfren"] .mobile-operator-mark {
+    background: #dc2626;
+}
+
+.mobile-operator-badge[data-operator="byu"] .mobile-operator-mark {
+    background: #512da8;
+}
+
+.mobile-operator-hint {
+    display: block;
+    margin-top: 5px;
+    color: #71849a;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+@media (max-width: 480px) {
+    .site-shell.user-portal .profile-form .mobile-operator-control input,
+    .site-shell.user-portal .profile-completion-form .mobile-operator-control input {
+        padding-right: 136px;
+    }
+
+    .mobile-operator-badge {
+        gap: 5px;
+        right: 8px;
+    }
+
+    .mobile-operator-name {
+        font-size: 10px;
+    }
+}

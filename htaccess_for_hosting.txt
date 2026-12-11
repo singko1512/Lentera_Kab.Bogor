@@ -4,7 +4,11 @@
     </IfModule>
 
     RewriteEngine On
-    
+
+    # Biarkan folder /tka diakses langsung tanpa diteruskan ke public/
+    RewriteCond %{REQUEST_URI} ^/tka(/.*)?$ [NC]
+    RewriteRule ^ - [L]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$

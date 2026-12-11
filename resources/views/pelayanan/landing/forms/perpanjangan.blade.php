@@ -356,12 +356,17 @@
             <option value="" disabled>Saat ini belum ada data instansi</option>
         @endforelse
     </select>
+    @include('pelayanan.landing.forms.partials.instansi_vertikal_toggle')
     <p class="text-xs text-on-surface-variant mt-1.5 flex items-center gap-1.5 text-secondary">
         <span class="material-symbols-outlined text-[15px]">info</span>
         <span>Pilih instansi tempat pelaksanaan magang/penelitian Anda yang sedang berjalan.</span>
     </p>
 @endif
 <div id="dinas-quota-warning" class="hidden"></div>
+<p class="text-xs text-primary mt-1.5 flex items-start gap-1.5 bg-primary/5 p-2 rounded-lg border border-primary/20">
+    <span class="material-symbols-outlined text-[16px] shrink-0 text-primary mt-0.5">help</span>
+    <span><strong>Catatan Pemilihan Instansi:</strong> Untuk lokasi di desa/kelurahan, pilih <strong>Kecamatan</strong> wilayah tersebut. Untuk lokasi di <strong>Rumah Sakit / RSUD, Puskesmas, atau Posyandu</strong>, silakan pilih <strong>DINAS KESEHATAN</strong>. Nama spesifik Rumah Sakit / Puskesmas / Desa dicantumkan pada kolom <strong>Keterangan Tambahan</strong>.</span>
+</p>
 </div>
 <div class="flex flex-col gap-stack-sm md:col-span-2">
 <label class="font-label-md text-label-md text-on-surface">Waktu Pelaksanaan <span class="text-error">*</span></label>
@@ -404,26 +409,27 @@
 <span class="font-label-md text-label-md text-primary mt-2">Surat Pengajuan Permohonan</span>
 <span class="font-caption text-caption text-on-surface-variant">Ditujukan kepada Kepala Badan Kesbangpol dan Instansi Terkait</span>
 <span class="font-caption text-caption text-error font-medium">PASTIKAN TELAH ADA PEMBUBUHAN CAP DARI INSTANSI TERKAIT SEPERTI SEBELUMNYA</span>
-<span class="font-caption text-caption text-outline">Format file: PDF. Wajib *</span>
+<span class="font-caption text-caption text-outline">Format file: PDF. Maks 10 MB. Wajib *</span>
 </label>
 <label class="flex flex-col gap-stack-sm p-4 border-2 border-dashed border-outline-variant rounded-xl bg-surface-bright hover:bg-surface-container-low transition-colors text-center cursor-pointer relative overflow-hidden">
 <input type="file" name="file_surat_rekomendasi_lama" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required>
 <span class="material-symbols-outlined text-4xl text-secondary mx-auto">assignment</span>
 <span class="font-label-md text-label-md text-primary mt-2">Surat Rekomendasi Sebelumnya</span>
 <span class="font-caption text-caption text-on-surface-variant">Diterbitkan oleh Badan Kesatuan Bangsa dan Politik Kabupaten Bogor</span>
-<span class="font-caption text-caption text-outline">Format file: PDF. Wajib *</span>
+<span class="font-caption text-caption text-outline">Format file: PDF. Maks 10 MB. Wajib *</span>
 </label>
 <label id="container_file_proposal" class="flex flex-col gap-stack-sm p-4 border-2 border-dashed border-outline-variant rounded-xl bg-surface-bright hover:bg-surface-container-low transition-colors text-center cursor-pointer relative overflow-hidden">
 <input type="file" name="file_proposal" id="input_file_proposal" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
 <span class="material-symbols-outlined text-4xl text-secondary mx-auto">menu_book</span>
 <span class="font-label-md text-label-md text-primary mt-2">Proposal Penelitian</span>
 <span class="font-caption text-caption text-outline">PDF ONLY (PENELITIAN, RISET, WAWANCARA WAJIB MELAMPIRKAN PROPOSAL)</span>
-<span class="font-caption text-caption text-secondary " id="proposal_status_badge">Format file: PDF. Opsional (Wajib untuk Penelitian/Wawancara)</span>
+<span class="font-caption text-caption text-secondary " id="proposal_status_badge">Format file: PDF. Maks 10 MB. Opsional (Wajib untuk Penelitian/Wawancara)</span>
 </label>
+@include('pelayanan.landing.forms.partials.surat_pengantar_meta')
 <div class="flex flex-col gap-stack-sm md:col-span-2 mt-4">
-<label class="font-label-md text-label-md text-on-surface">Keterangan</label>
+<label class="font-label-md text-label-md text-on-surface">Keterangan Tambahan (Termasuk Lokasi Desa / Kelurahan)</label>
 <p class="font-caption text-caption text-on-surface-variant">Diisi apabila terdapat informasi tambahan yang perlu disampaikan.</p>
-<textarea name="keterangan" class="rounded-lg border-outline-variant bg-surface-bright focus:border-secondary focus:ring focus:ring-secondary/20 font-body-md text-body-md p-3 text-on-surface min-h-[100px]" placeholder="Tambahkan keterangan lain jika diperlukan"></textarea>
+<textarea name="keterangan" class="rounded-lg border-outline-variant bg-surface-bright focus:border-secondary focus:ring focus:ring-secondary/20 font-body-md text-body-md p-3 text-on-surface min-h-[100px]" placeholder="Contoh: Lokasi kegiatan bertempat di Desa Bojonggede RT 01/RW 04, atau catatan penting lainnya..."></textarea>
 </div>
 </div>
 </div>

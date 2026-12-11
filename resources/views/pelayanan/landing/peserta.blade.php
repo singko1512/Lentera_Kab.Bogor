@@ -108,19 +108,19 @@
 
 
 <!-- Main Content -->
-<main class="flex-grow w-full max-w-container-max mx-auto px-margin-desktop py-stack-lg mt-8">
+<main class="flex-grow w-full max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop py-stack-lg mt-4 sm:mt-8">
 <!-- Back to Home Button -->
-<div class="mb-stack-lg">
-    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-primary font-semibold text-sm rounded-xl transition-all border border-outline-variant/40 hover:border-primary shadow-xs group">
+<div class="mb-4 sm:mb-stack-lg">
+    <a href="{{ route('home') }}" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-primary font-semibold text-xs sm:text-sm rounded-xl transition-all border border-outline-variant/40 hover:border-primary shadow-xs group">
         <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:-translate-x-1">arrow_back</span>
         <span>Kembali ke Beranda</span>
     </a>
 </div>
 
 <!-- Header Section -->
-<div class="mb-stack-lg">
-<h1 class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-stack-sm">Peserta Diterima</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Daftar peserta yang telah resmi diterima di lingkungan Pemerintah Kabupaten Bogor.</p>
+<div class="mb-6 sm:mb-stack-lg">
+<h1 class="text-2xl sm:text-3xl md:text-display-lg font-bold text-on-surface mb-stack-sm">Peserta Diterima</h1>
+<p class="text-xs sm:text-sm md:text-body-lg text-on-surface-variant max-w-3xl">Daftar peserta yang telah resmi diterima di lingkungan Pemerintah Kabupaten Bogor.</p>
 </div>
 <!-- Filters & Search -->
 <form method="GET" action="{{ route('landing.peserta') }}" id="filter-peserta-form">
@@ -322,11 +322,25 @@
 <tbody class="divide-y divide-outline-variant/20 font-body-md text-body-md text-on-surface">
 @forelse($pesertas as $peserta)
 @php
-    $rawDinas = $peserta->dinas->name ?? '-';
-    $dinasFormatted = $rawDinas !== '-' ? \App\Models\Dinas::formatTitleCaseKbbi($rawDinas) : '-';
+    $dinasObj = $peserta->dinas ?: ($peserta->rekrutmen?->dinas ?: ($peserta->permohonanLayanan?->dinas ?: ($peserta->user?->dinas ?? null)));
+    $rawDinas = $dinasObj?->name ?? ($dinasObj?->nama ?? null);
+    if (!$rawDinas && $peserta->dinas_id) {
+        $rawDinas = \App\Models\Dinas::find($peserta->dinas_id)?->name;
+    }
+    if (!$rawDinas) {
+        $rawDinas = $peserta->permohonanLayanan?->tempat_kegiatan ?? ($peserta->tempat_kegiatan ?? ($peserta->user?->instansi_tujuan ?? '-'));
+    }
+    $dinasFormatted = ($rawDinas && $rawDinas !== '-') ? \App\Models\Dinas::formatTitleCaseKbbi($rawDinas) : '-';
 
-    $rawBidang = $peserta->bidang->nama ?? ($peserta->rekrutmen?->bidang?->name ?? '-');
-    if ($rawBidang !== '-') {
+    $bidangObj = $peserta->bidang ?: ($peserta->rekrutmen?->bidang ?: ($peserta->user?->bidang ?? null));
+    $rawBidang = $bidangObj?->nama ?? ($bidangObj?->name ?? null);
+    if (!$rawBidang && $peserta->bidang_id) {
+        $rawBidang = \App\Models\Bidang::find($peserta->bidang_id)?->nama;
+    }
+    if (!$rawBidang) {
+        $rawBidang = $peserta->permohonanLayanan?->bidang_tujuan ?? ($peserta->user?->bidang_tujuan ?? '-');
+    }
+    if ($rawBidang && $rawBidang !== '-') {
         $teksBidang = preg_match('/^bidang\b/i', trim($rawBidang)) ? $rawBidang : 'Bidang ' . $rawBidang;
         $bidangFormatted = \App\Models\Dinas::formatTitleCaseKbbi($teksBidang);
     } else {

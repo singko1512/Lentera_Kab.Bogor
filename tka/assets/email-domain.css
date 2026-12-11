@@ -1,0 +1,85 @@
+.email-domain-control {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    width: 100%;
+}
+
+.email-domain-control input {
+    width: 100%;
+}
+
+.email-domain-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 4px 9px 4px 5px;
+    border: 1px solid #e1e8f0;
+    border-radius: 999px;
+    background: #f8fafc;
+    pointer-events: none;
+}
+
+.email-domain-badge[hidden],
+.email-domain-logo[hidden],
+.email-domain-mark[hidden] {
+    display: none;
+}
+
+.email-domain-logo,
+.email-domain-mark {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e8eef5;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.email-domain-logo {
+    width: 42px;
+    height: 26px;
+    border-radius: 0;
+    object-fit: contain;
+    background: transparent;
+}
+
+.email-domain-logo:not([data-company-logo]) {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+.email-domain-logo[data-company-logo="nexco.id"],
+.email-domain-logo[data-company-logo="semasi.com"] {
+    box-sizing: border-box;
+    padding: 3px;
+    border-radius: 4px;
+    background: #334155;
+}
+
+.email-domain-mark {
+    color: #52677b;
+}
+
+.email-domain-name {
+    overflow: hidden;
+    color: #334b63;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .email-domain-badge {
+        gap: 5px;
+    }
+}

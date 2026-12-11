@@ -83,6 +83,32 @@ class SuratTemplateService
     }
 
     /**
+     * Mendapatkan nomor urut sekuensial untuk surat rekomendasi (mulai dari 1 dan seterusnya).
+     */
+    public static function getSequentialNumber(?PermohonanLayanan $layanan): int
+    {
+        if (!$layanan || !$layanan->id) {
+            return 1;
+        }
+
+        try {
+            $minId = PermohonanLayanan::min('id');
+            if ($minId !== null) {
+                $count = PermohonanLayanan::where('id', '>=', $minId)
+                    ->where('id', '<=', $layanan->id)
+                    ->count();
+                if ($count > 0) {
+                    return $count;
+                }
+            }
+        } catch (\Throwable $e) {
+            // Fallback jika query gagal
+        }
+
+        return 1;
+    }
+
+    /**
      * Buat otomatis file draf (PDF dan DOCX) langsung saat pemohon mengajukan formulir.
      * Tidak terpaku pada file docs; PDF dibuat langsung dari struktur HTML di database.
      */
@@ -95,7 +121,8 @@ class SuratTemplateService
             ->first();
 
         $prefix = $dbTemplate->nomor_prefix ?? '000.9.2 / ';
-        $nomorAwal = trim($prefix) . ' ' . $layanan->id . ' - Wasnas';
+        $nomorUrut = self::getSequentialNumber($layanan);
+        $nomorAwal = trim($prefix) . ' ' . $nomorUrut . ' - Wasnas';
 
         if (!$surat) {
             $surat = SuratRekomendasi::create([
@@ -111,8 +138,14 @@ class SuratTemplateService
                 'verification_token' => Str::random(40),
             ]);
             $layanan->setRelation('suratRekomendasi', $surat);
-        } elseif (empty($surat->verification_token)) {
-            $surat->update(['verification_token' => Str::random(40)]);
+        } else {
+            if (preg_match('/\b433\b/', $surat->nomor_surat ?? '')) {
+                $surat->nomor_surat = preg_replace('/\b433\b/', (string)$nomorUrut, $surat->nomor_surat);
+                $surat->save();
+            }
+            if (empty($surat->verification_token)) {
+                $surat->update(['verification_token' => Str::random(40)]);
+            }
         }
 
         $outputDir = storage_path('app/public/permohonan/keluaran');
@@ -168,7 +201,9 @@ class SuratTemplateService
     public static function prepareTemplateData(PermohonanLayanan $layanan, ?TemplateSurat $dbTemplate = null): array
     {
         $tglSurat = Carbon::parse($layanan->updated_at ?? now())->translatedFormat('d F Y');
-        $tglAsal = Carbon::parse($layanan->created_at ?? now())->translatedFormat('d F Y');
+        $tglAsal = !empty($layanan->tanggal_surat_pengantar)
+            ? Carbon::parse($layanan->tanggal_surat_pengantar)->translatedFormat('d F Y')
+            : Carbon::parse($layanan->created_at ?? now())->translatedFormat('d F Y');
         $tglMulai = Carbon::parse($layanan->tanggal_mulai ?? now())->translatedFormat('d F Y');
         $tglSelesai = Carbon::parse($layanan->tanggal_selesai ?? now())->translatedFormat('d F Y');
 
@@ -186,8 +221,19 @@ class SuratTemplateService
         });
 
         $surat = $layanan->suratRekomendasi;
+        $nomorUrut = self::getSequentialNumber($layanan);
+
         if ($surat && !empty($surat->nomor_surat)) {
             $rawNomor = trim($surat->nomor_surat);
+            if (preg_match('/\b433\b/', $rawNomor)) {
+                $rawNomor = preg_replace('/\b433\b/', (string)$nomorUrut, $rawNomor);
+                if ($surat->nomor_surat !== $rawNomor) {
+                    try {
+                        $surat->nomor_surat = $rawNomor;
+                        $surat->save();
+                    } catch (\Throwable $e) {}
+                }
+            }
             if (preg_match('/^(?:000\.9\.2|400\.14\.5\.4|000\.6\.9\.3)\s*\//i', $rawNomor)) {
                 $nomorSurat = $rawNomor;
             } else {
@@ -197,7 +243,7 @@ class SuratTemplateService
                 $nomorSurat .= ' - Wasnas';
             }
         } else {
-            $nomorSurat = $prefixNomor . $layanan->id . ' - Wasnas';
+            $nomorSurat = $prefixNomor . $nomorUrut . ' - Wasnas';
         }
 
         $halSurat = $dbTemplate->perihal ?? match($slug) {
@@ -230,7 +276,9 @@ class SuratTemplateService
         }
 
         $asalInstansi = $layanan->asal_instansi ?? ($layanan->user->asal_instansi ?? 'Perguruan Tinggi / Sekolah');
-        $nomorAsal = $layanan->nomor_surat_pengantar ?: ('1832/D/' . strtoupper(substr(preg_replace('/[^a-zA-Z]/', '', $asalInstansi), 0, 6)) . '/' . date('Y'));
+        $nomorAsal = !empty($layanan->nomor_surat_pengantar)
+            ? trim($layanan->nomor_surat_pengantar)
+            : '-';
 
         // Parse nama-nama pemohon
         $rawNama = $layanan->atas_nama ?: ($layanan->user->name ?? 'PEMOHON');
@@ -260,18 +308,47 @@ class SuratTemplateService
         $jumlahPesertaFormatted = $jumlahAnggota . ' (' . $terbilang . ') Orang';
 
         $alamat = $layanan->user->alamat ?? ($layanan->alamat ?? 'Kabupaten Bogor');
-        $penanggungJawab = $layanan->user->pembimbing_magang ?: ($layanan->atas_nama ?: ($layanan->user->name ?? '-'));
+        $penanggungJawab = !empty($layanan->penandatangan_nama)
+            ? trim($layanan->penandatangan_nama)
+            : ($layanan->user->pembimbing_magang ?: ($layanan->atas_nama ?: ($layanan->user->name ?? '-')));
 
-        $pimpinanAsal = 'Dekan / Pimpinan ' . $asalInstansi;
-        if (str_contains(strtolower($asalInstansi), 'universitas') || str_contains(strtolower($asalInstansi), 'fakultas')) {
-            $pimpinanAsal = 'Rektor ' . $asalInstansi;
-        } elseif (str_contains(strtolower($asalInstansi), 'sekolah') || str_contains(strtolower($asalInstansi), 'smk')) {
-            $pimpinanAsal = 'Kepala ' . $asalInstansi;
+        if (!empty($layanan->penandatangan_jabatan)) {
+            $pimpinanAsal = trim($layanan->penandatangan_jabatan);
+            $shortTitles = ['dekan', 'rektor', 'wakil rektor', 'kaprodi', 'ketua prodi', 'kepala sekolah', 'direktur', 'kepala lppm', 'ketua lppm'];
+            if (in_array(strtolower($pimpinanAsal), $shortTitles, true) && !empty($asalInstansi)) {
+                $pimpinanAsal .= ' ' . $asalInstansi;
+            }
+        } else {
+            $pimpinanAsal = 'Dekan / Pimpinan ' . $asalInstansi;
+            if (str_contains(strtolower($asalInstansi), 'universitas') || str_contains(strtolower($asalInstansi), 'fakultas')) {
+                $pimpinanAsal = 'Rektor ' . $asalInstansi;
+            } elseif (str_contains(strtolower($asalInstansi), 'sekolah') || str_contains(strtolower($asalInstansi), 'smk')) {
+                $pimpinanAsal = 'Kepala ' . $asalInstansi;
+            }
         }
 
         $jenisLayananNama = $layanan->jenisLayanan->nama ?? 'Praktik Kerja Lapangan (PKL)';
-        $perihalSurat = $layanan->judul_kegiatan ?: $jenisLayananNama;
-        $memperhatikan = "Surat {$pimpinanAsal}, Nomor : {$nomorAsal}, tanggal {$tglAsal}, Perihal {$perihalSurat}.";
+        $perihalSurat = !empty($layanan->perihal_surat_pengantar)
+            ? trim($layanan->perihal_surat_pengantar)
+            : ($layanan->judul_kegiatan ?: $jenisLayananNama);
+
+        $suratUtama = "Surat {$pimpinanAsal}, Nomor : {$nomorAsal}, tanggal {$tglAsal}, Perihal {$perihalSurat}.";
+        if (!empty($layanan->memperhatikan_tambahan)) {
+            $extraLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $layanan->memperhatikan_tambahan))));
+            if (!empty($extraLines)) {
+                $items = [];
+                foreach ($extraLines as $idx => $line) {
+                    $cleanLine = preg_replace('/^\d+[\.\)]\s*/', '', $line);
+                    $items[] = ($idx + 1) . '. ' . $cleanLine;
+                }
+                $items[] = (count($extraLines) + 1) . '. ' . $suratUtama;
+                $memperhatikan = implode("\n", $items);
+            } else {
+                $memperhatikan = $suratUtama;
+            }
+        } else {
+            $memperhatikan = $suratUtama;
+        }
 
         $tempatKegiatan = 'Kantor ' . ucwords(strtolower(trim($dinasNameRaw)));
         if (!str_contains(strtolower($tempatKegiatan), 'kabupaten') && !str_contains(strtolower($tempatKegiatan), 'kab.')) {
@@ -302,12 +379,29 @@ class SuratTemplateService
             'Tidak diperkenankan melaksanakan kegiatan di luar ketentuan yang ditetapkan di atas.'
         ];
 
-        $tembusanList = $dbTemplate->tembusan ?? [
+        if (!empty($layanan->tembusan_surat)) {
+            $rawTembusan = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $layanan->tembusan_surat))));
+            $formattedTembusan = [];
+            $tembusanExtra = [];
+            foreach ($rawTembusan as $idx => $tLine) {
+                $clean = preg_replace('/^\d+[\.\)]\s*/', '', $tLine);
+                if (!preg_match('/^yth\.?/i', $clean)) {
+                    $clean = 'Yth. ' . $clean;
+                }
+                $tembusanExtra[] = $clean;
+                $formattedTembusan[] = ($idx === 0) ? $clean : (($idx + 4) . '. ' . $clean);
+            }
+            $tembusanInstansi = implode("\n", $formattedTembusan);
+        } else {
+            $tembusanExtra = ['Yth. ' . $pimpinanAsal . '.'];
+            $tembusanInstansi = 'Yth. ' . $pimpinanAsal . '.';
+        }
+
+        $tembusanList = $dbTemplate->tembusan ?? array_merge([
             'Yth. Bupati Bogor;',
             'Yth. Wakil Bupati Bogor;',
             'Yth. Sekretaris Daerah Kabupaten Bogor;',
-            'Yth. ' . $pimpinanAsal . '.'
-        ];
+        ], $tembusanExtra);
 
         return [
             // Variabel Format CamelCase (untuk Blade HTML Template)
@@ -348,9 +442,14 @@ class SuratTemplateService
             'penanggung_jawab' => $penanggungJawab,
             'jumlah_peserta' => $jumlahPesertaFormatted,
             'waktu' => $tglMulai . ' s.d ' . $tglSelesai,
+            'tanggal_mulai' => $tglMulai,
+            'tanggal_selesai' => $tglSelesai,
+            'tanggal_berakhir' => $tglSelesai,
+            'periode' => $tglMulai . ' s.d ' . $tglSelesai,
+            'periode_magang' => $tglMulai . ' s.d ' . $tglSelesai,
             'tempat' => $tempatKegiatan,
             'judul' => $layanan->judul_kegiatan ?: $jenisLayananNama,
-            'tembusan' => 'Yth. ' . $pimpinanAsal . '.'
+            'tembusan' => $tembusanInstansi
         ];
     }
 

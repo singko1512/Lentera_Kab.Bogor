@@ -84,20 +84,20 @@
                     <div class="flex flex-col gap-4">
                         <div class="bg-surface-container-low p-4 rounded-xl flex flex-col gap-1 border border-outline-variant/40">
                             <span class="text-[12px] font-bold text-on-surface-variant uppercase tracking-wider">Dinas Tujuan</span>
-                            <span class="text-body-md font-body-md text-on-surface font-semibold">Badan Kesatuan Bangsa dan Politik</span>
+                            <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->dinas?->name ?? ($application->rekrutmen?->dinas?->name ?? "Badan Kesatuan Bangsa dan Politik") }}</span>
                         </div>
                         <div class="bg-surface-container-low p-4 rounded-xl flex flex-col gap-1 border border-outline-variant/40">
                             <span class="text-[12px] font-bold text-on-surface-variant uppercase tracking-wider">Bidang / Unit Kerja</span>
-                            <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->bidang }}</span>
+                            <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->bidang?->name ?? ($application->rekrutmen?->bidang?->name ?? "Belum Ditentukan") }}</span>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="bg-surface-container-low p-4 rounded-xl flex flex-col gap-1 border border-outline-variant/40">
                                 <span class="text-[12px] font-bold text-on-surface-variant uppercase tracking-wider">Tanggal Mulai</span>
-                                <span class="text-body-md font-body-md text-on-surface font-semibold">{{ \Carbon\Carbon::parse($application->tanggal_mulai)->format('d M Y') }}</span>
+                                <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->tanggal_mulai ? \Carbon\Carbon::parse($application->tanggal_mulai)->translatedFormat('d M Y') : '-' }}</span>
                             </div>
                             <div class="bg-surface-container-low p-4 rounded-xl flex flex-col gap-1 border border-outline-variant/40">
                                 <span class="text-[12px] font-bold text-on-surface-variant uppercase tracking-wider">Tanggal Selesai</span>
-                                <span class="text-body-md font-body-md text-on-surface font-semibold">{{ \Carbon\Carbon::parse($application->tanggal_selesai)->format('d M Y') }}</span>
+                                <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->tanggal_selesai ? \Carbon\Carbon::parse($application->tanggal_selesai)->translatedFormat('d M Y') : '-' }}</span>
                             </div>
                         </div>
                     </div>

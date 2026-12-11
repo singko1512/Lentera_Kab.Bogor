@@ -53,12 +53,17 @@ class LayananController extends Controller
             $totalKuota = $rekrutmens->sum('kuota');
             $slotTersedia = $rekrutmens->sum('slot_tersedia');
 
+            $today = now()->toDateString();
             $pesertaAktif = MagangApplication::where(function($q) use ($dinas) {
                 $q->where('dinas_id', $dinas->id)
                   ->orWhereHas('rekrutmen', function($sq) use ($dinas) {
                       $sq->where('dinas_id', $dinas->id);
                   });
-            })->whereIn('status', ['diterima', 'aktif'])->count();
+            })->whereIn('status', ['diterima', 'aktif'])
+              ->where(function($q) use ($today) {
+                  $q->whereNull('tanggal_selesai')
+                    ->orWhereDate('tanggal_selesai', '>=', $today);
+              })->count();
 
             $totalPengajuanInternal = MagangApplication::where(function($q) use ($dinas) {
                 $q->where('dinas_id', $dinas->id)
@@ -112,7 +117,8 @@ class LayananController extends Controller
     {
         $layanan = PermohonanLayanan::with(['jenisLayanan', 'statusMaster'])->findOrFail($id);
         $allDinas = \App\Models\Dinas::orderBy('name')->get();
-        return view('pelayanan.kesbangpol.layanan.show', compact('layanan', 'allDinas'));
+        $pesertaKolektif = \App\Services\KolektifAccountService::parseParticipants($layanan);
+        return view('pelayanan.kesbangpol.layanan.show', compact('layanan', 'allDinas', 'pesertaKolektif'));
     }
 
     public function verify(Request $request, $id)
@@ -153,9 +159,17 @@ class LayananController extends Controller
                 $pejabatJabatan = config('lentera.pejabat_kesbangpol.jabatan', 'KEPALA BADAN KESATUAN BANGSA DAN POLITIK KABUPATEN BOGOR');
 
                 $existingSurat = \App\Models\SuratRekomendasi::where('permohonan_layanan_id', $layanan->id)->first();
+                $nomorUrut = \App\Services\SuratTemplateService::getSequentialNumber($layanan);
+                $defaultNomorSurat = '000.9.2 / ' . $nomorUrut . ' - Wasnas';
+
+                $currentNomorSurat = $existingSurat?->nomor_surat;
+                if ($currentNomorSurat && preg_match('/\b433\b/', $currentNomorSurat)) {
+                    $currentNomorSurat = preg_replace('/\b433\b/', (string)$nomorUrut, $currentNomorSurat);
+                }
+
                 $nomorSurat = $request->filled('nomor_surat')
                     ? $request->nomor_surat
-                    : ($existingSurat?->nomor_surat ?: ('000.1.5/' . $layanan->id . '/Bakesbangpol/' . date('Y')));
+                    : ($currentNomorSurat ?: $defaultNomorSurat);
 
                 // Hitung masa berlaku surat rekomendasi
                 // TODO: konfirmasi ke mentor mengenai definisi persis masa berlaku surat apakah dari tanggal_surat atau tanggal mulai kegiatan
@@ -226,6 +240,15 @@ class LayananController extends Controller
 
             $pemohonName = $layanan->atas_nama ?: ($layanan->user->name ?? 'Pemohon');
             $namaLayanan = $layanan->jenisLayanan->nama ?? 'Surat Rekomendasi';
+
+            // Jika permohonan memiliki berkas Excel kolektif, otomatis verifikasi & sinkronisasi akun seluruh peserta
+            if (($request->status === 'disetujui' || $request->status === 'selesai') && !empty($layanan->file_daftar_peserta)) {
+                try {
+                    \App\Services\KolektifAccountService::generateAccounts($layanan);
+                } catch (\Throwable $e) {
+                    \Illuminate\Support\Facades\Log::error('Gagal auto-generate akun kolektif saat verify: ' . $e->getMessage());
+                }
+            }
 
             if ($request->status === 'disetujui' || $request->status === 'selesai') {
                 \App\Models\Notification::create([
@@ -364,6 +387,23 @@ class LayananController extends Controller
         });
     }
 
+        public function generateKolektifAccounts($id)
+    {
+        $layanan = PermohonanLayanan::findOrFail($id);
+        
+        if (empty($layanan->file_daftar_peserta)) {
+            return back()->with('error_swal', 'Permohonan ini tidak memiliki berkas lampiran Excel peserta kolektif.');
+        }
+
+        $result = \App\Services\KolektifAccountService::generateAccounts($layanan);
+
+        if ($result['status'] === 'success') {
+            return back()->with('success_swal', $result['message']);
+        }
+
+        return back()->with('error_swal', $result['message'] ?? 'Gagal memproses berkas Excel peserta kolektif.');
+    }
+
     public function updatePemohon(Request $request, $id)
     {
         $layanan = PermohonanLayanan::with('user')->findOrFail($id);
@@ -413,6 +453,36 @@ class LayananController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Data pemohon berhasil diperbarui dan aktivitas telah dicatat.');
+    }
+
+    /**
+     * Perbarui metadata surat pengajuan (Memperhatikan, Penanggung Jawab, dan Tembusan) untuk keperluan Draf Word (.docx).
+     */
+    public function updateSuratMeta(Request $request, $id)
+    {
+        $layanan = PermohonanLayanan::findOrFail($id);
+
+        $validated = $request->validate([
+            'nomor_surat_pengantar' => 'nullable|string|max:255',
+            'tanggal_surat_pengantar' => 'nullable|date',
+            'perihal_surat_pengantar' => 'nullable|string|max:255',
+            'penandatangan_jabatan' => 'nullable|string|max:255',
+            'penandatangan_nama' => 'nullable|string|max:255',
+            'tembusan_surat' => 'nullable|string|max:1000',
+            'memperhatikan_tambahan' => 'nullable|string|max:2000',
+        ]);
+
+        $layanan->update([
+            'nomor_surat_pengantar' => isset($validated['nomor_surat_pengantar']) ? trim($validated['nomor_surat_pengantar']) : null,
+            'tanggal_surat_pengantar' => $validated['tanggal_surat_pengantar'] ?? null,
+            'perihal_surat_pengantar' => isset($validated['perihal_surat_pengantar']) ? trim($validated['perihal_surat_pengantar']) : null,
+            'penandatangan_jabatan' => isset($validated['penandatangan_jabatan']) ? trim($validated['penandatangan_jabatan']) : null,
+            'penandatangan_nama' => isset($validated['penandatangan_nama']) ? trim($validated['penandatangan_nama']) : null,
+            'tembusan_surat' => isset($validated['tembusan_surat']) ? trim($validated['tembusan_surat']) : null,
+            'memperhatikan_tambahan' => isset($validated['memperhatikan_tambahan']) ? trim($validated['memperhatikan_tambahan']) : null,
+        ]);
+
+        return redirect()->back()->with('success', 'Data Memperhatikan, Penanggung Jawab & Tembusan untuk draf surat berhasil diperbarui.');
     }
 
     /**
@@ -547,18 +617,18 @@ class LayananController extends Controller
             $filePath = Storage::disk('public')->path($layanan->file_surat_final);
             $fileName = 'Surat_Rekomendasi_Final_' . $layanan->id . '_' . \Illuminate\Support\Str::slug($layanan->atas_nama ?? 'pemohon') . '.pdf';
 
-            // Jika secara eksplisit meminta preview / inline (misal modal viewer Dinas atau Kesbangpol)
-            if (request()->has('preview') || request()->has('inline')) {
-                return response()->file($filePath, [
+            // Jika secara eksplisit meminta download attachment (misal tombol unduh surat)
+            if (request()->has('download')) {
+                return response()->download($filePath, $fileName, [
                     'Content-Type' => 'application/pdf',
-                    'Content-Disposition' => 'inline; filename="' . $fileName . '"',
+                    'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
                 ]);
             }
 
-            // Default: langsung unduh otomatis (download attachment) ke perangkat pengguna
-            return response()->download($filePath, $fileName, [
+            // Default: sajikan file secara inline agar bisa dilihat/dipratinjau di browser & modal tanpa langsung ter-download
+            return response()->file($filePath, [
                 'Content-Type' => 'application/pdf',
-                'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+                'Content-Disposition' => 'inline; filename="' . $fileName . '"',
             ]);
         }
 

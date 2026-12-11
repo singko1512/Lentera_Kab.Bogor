@@ -166,9 +166,13 @@
                                 <div class="h-8 w-8 rounded-lg bg-blue-50 text-primary border border-blue-200/80 flex items-center justify-center shrink-0 shadow-2xs">
                                     <span class="material-symbols-outlined text-[18px]">date_range</span>
                                 </div>
+                                @php
+                                    $appMulai = $app->tanggal_mulai ?? $app->permohonanLayanan?->tanggal_mulai ?? $app->user?->tanggal_mulai_magang;
+                                    $appSelesai = $app->tanggal_selesai ?? $app->permohonanLayanan?->tanggal_selesai ?? $app->user?->tanggal_selesai_magang;
+                                @endphp
                                 <div class="flex flex-col">
-                                    <span class="font-medium text-on-surface">{{ $app->tanggal_mulai ? \Carbon\Carbon::parse($app->tanggal_mulai)->format('d M Y') : '-' }}</span>
-                                    <span class="text-caption font-caption text-on-surface-variant">s/d {{ $app->tanggal_selesai ? \Carbon\Carbon::parse($app->tanggal_selesai)->format('d M Y') : '-' }}</span>
+                                    <span class="font-medium text-on-surface">{{ $appMulai ? \Carbon\Carbon::parse($appMulai)->translatedFormat('d M Y') : '-' }}</span>
+                                    <span class="text-caption font-caption text-on-surface-variant">s/d {{ $appSelesai ? \Carbon\Carbon::parse($appSelesai)->translatedFormat('d M Y') : '-' }}</span>
                                 </div>
                             </div>
                         </td>

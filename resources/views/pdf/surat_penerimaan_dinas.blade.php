@@ -9,55 +9,18 @@
         @page {
             size: A4 portrait;
             margin-top: 1.2cm;
-            margin-bottom: 2.2cm;
+            margin-bottom: 1.2cm;
             margin-left: 2cm;
             margin-right: 2cm;
         }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 9.5pt;
+            font-size: 10pt;
             line-height: 1.35;
             color: #000;
             margin: 0;
             padding: 0;
-        }
-
-        /* Fixed Footer on all pages */
-        .fixed-footer {
-            position: fixed;
-            bottom: -1.7cm;
-            left: 0;
-            right: 0;
-            height: 1.4cm;
-        }
-
-        .footer-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .footer-table td {
-            vertical-align: middle;
-            padding: 0;
-        }
-
-        .footer-qr {
-            width: 48px;
-        }
-
-        .footer-qr img {
-            width: 46px;
-            height: 46px;
-            display: block;
-        }
-
-        .footer-text {
-            padding-left: 10px;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 7pt;
-            color: #222;
-            line-height: 1.3;
         }
 
         /* Kop Surat */
@@ -68,13 +31,13 @@
         }
 
         .kop-logo {
-            width: 75px;
+            width: 85px;
             vertical-align: middle;
             text-align: center;
         }
 
         .kop-logo img {
-            width: 68px;
+            width: 78px;
             height: auto;
         }
 
@@ -84,117 +47,100 @@
             padding-right: 15px;
         }
 
-        .kop-text h2 {
+        .kop-text .pemkab {
             font-size: 13pt;
-            font-weight: bold;
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 2.5px;
+            margin: 0 0 2px 0;
+            font-weight: normal;
         }
 
-        .kop-text h1 {
-            font-size: 14pt;
+        .kop-text .nama-dinas {
+            font-size: 15pt;
             font-weight: bold;
             margin: 2px 0;
-            text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
-        .kop-text p {
-            font-size: 8pt;
+        .kop-text .alamat-dinas {
+            font-size: 8.5pt;
             margin: 1px 0;
             color: #111;
         }
 
-        /* Garis Ganda Kop */
-        .garis-kop-tebal {
-            border-top: 2.5px solid #000;
-            margin-top: 3px;
-        }
-
-        .garis-kop-tipis {
-            border-top: 1px solid #000;
-            margin-top: 1.5px;
-            margin-bottom: 8px;
+        .garis-kop {
+            border-top: 3.5px solid #000;
+            margin-top: 4px;
+            margin-bottom: 16px;
         }
 
         /* Tanggal */
         .tgl-surat {
             text-align: right;
-            font-size: 9.5pt;
-            margin-bottom: 4px;
+            font-size: 10pt;
+            margin-bottom: 14px;
         }
 
-        /* Tujuan Surat */
-        .tujuan-surat {
-            margin-bottom: 12px;
-            font-size: 9.5pt;
-            line-height: 1.35;
-        }
-
-        /* List & Paragraf */
-        .section-title {
-            font-weight: normal;
-            margin-bottom: 2px;
-        }
-
-        .content-body {
-            text-align: justify;
-            margin-bottom: 8px;
-        }
-
-        /* Data Pemohon */
-        .data-table {
+        /* Nomor, Lampiran, Perihal */
+        .meta-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 9.5pt;
-            line-height: 1.35;
-            margin-bottom: 10px;
-            margin-left: 20px;
+            font-size: 10pt;
+            margin-bottom: 16px;
         }
 
-        .data-table td {
+        .meta-table td {
             vertical-align: top;
             padding: 1.5px 0;
         }
 
-        .data-label {
-            width: 140px;
+        /* Tujuan Surat */
+        .tujuan-surat {
+            margin-bottom: 16px;
+            font-size: 10pt;
+            line-height: 1.4;
         }
 
-        .data-colon {
-            width: 15px;
+        .content-body {
+            text-align: justify;
+            line-height: 1.45;
+            margin-bottom: 14px;
+            font-size: 10pt;
+        }
+
+        /* Tabel Peserta */
+        .peserta-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+            margin-top: 10px;
+            margin-bottom: 16px;
+        }
+
+        .peserta-table th, .peserta-table td {
+            border: 1px solid #000;
+            padding: 5px 8px;
+            vertical-align: middle;
+        }
+
+        .peserta-table th {
+            font-weight: normal;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .peserta-table td.center {
             text-align: center;
         }
 
-        /* TTE & Tembusan Container */
-        .signature-table {
+        /* TTE Container */
+        .tte-container {
             width: 100%;
             border-collapse: collapse;
             margin-top: 25px;
         }
 
-        .signature-table td {
+        .tte-container td {
             vertical-align: top;
-        }
-
-        .tembusan-box {
-            font-size: 9pt;
-            line-height: 1.35;
-        }
-
-        .tte-box {
-            font-size: 8.5pt;
-            line-height: 1.25;
-        }
-
-        .tte-badge-table {
-            border-collapse: collapse;
-        }
-
-        .tte-badge-table td {
-            vertical-align: middle;
-            padding: 0;
         }
     </style>
 </head>
@@ -202,46 +148,72 @@
 <body>
     @php
         $logoBase64 = null;
-        $logoPath = public_path('images/logo_bogor.png');
+        $logoPath = public_path('assets/certificate/lambang_kabupaten_bogor.png');
+        if (!file_exists($logoPath)) {
+            $logoPath = public_path('images/logo_bogor.png');
+        }
+        if (!file_exists($logoPath)) {
+            $logoPath = public_path('assets/logo_diskominfo_bogorkab.png');
+        }
         if(file_exists($logoPath)) {
             $type = pathinfo($logoPath, PATHINFO_EXTENSION);
             $data = file_get_contents($logoPath);
             $logoBase64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
         }
-        $token = $application->permohonanLayanan?->suratRekomendasi?->verification_token;
-        $qrUrl = $token ? route('surat.verifikasi', $token) : url('/');
-        $qrBase64 = null;
-        try {
-            $qrCode = \SimpleSoftwareIO\QrCode\Facades\QrCode::format('png')->size(200)->margin(0)->generate($qrUrl);
-            $qrBase64 = 'data:image/png;base64,' . base64_encode($qrCode);
-        } catch(\Exception $e) {
-            $qrBase64 = null;
+
+        $tteBadgeBase64 = null;
+        $tteBadgePath = public_path('assets/images/tte_badge_diskominfo.png');
+        if(file_exists($tteBadgePath)) {
+            $data = file_get_contents($tteBadgePath);
+            $tteBadgeBase64 = 'data:image/png;base64,' . base64_encode($data);
         }
+
+        $isGroup = isset($pesertaList) && count($pesertaList) > 0;
+        if (!$isGroup) {
+            $pesertaList = [
+                [
+                    'name' => $application->user->name ?? 'Peserta Magang',
+                    'nim' => $application->user->nim ?? '-',
+                    'asal_instansi' => $application->user->asal_instansi ?? ($application->permohonanLayanan->asal_instansi ?? 'Universitas Pakuan'),
+                    'program_studi' => $application->user->program_studi ?? 'Teknik Informatika',
+                ]
+            ];
+        }
+
+        $firstP = $pesertaList[0];
+        $asalInstansi = is_array($firstP) ? ($firstP['asal_instansi'] ?? 'Universitas Pakuan') : ($firstP->asal_instansi ?? 'Universitas Pakuan');
+        $lowerInstansi = strtolower(trim($asalInstansi));
+
+        // Format Tujuan Surat (Yth)
+        if (str_contains($lowerInstansi, 'sekolah') || str_contains($lowerInstansi, 'smk') || str_contains($lowerInstansi, 'sma')) {
+            $ythPimpinan = str_starts_with($lowerInstansi, 'kepala') ? $asalInstansi : 'Kepala ' . $asalInstansi;
+        } elseif (str_contains($lowerInstansi, 'fakultas')) {
+            $ythPimpinan = 'Dekan ' . $asalInstansi;
+        } elseif (str_contains($lowerInstansi, 'pakuan')) {
+            $ythPimpinan = 'Dekan Universitas Pakuan FMIPA';
+        } elseif (str_contains($lowerInstansi, 'universitas') || str_contains($lowerInstansi, 'institut') || str_contains($lowerInstansi, 'politeknik')) {
+            $ythPimpinan = 'Dekan ' . $asalInstansi;
+        } else {
+            $ythPimpinan = 'Pimpinan ' . $asalInstansi;
+        }
+
+        $tglMulaiPdf = $application->tanggal_mulai ?? $application->permohonanLayanan?->tanggal_mulai ?? $application->user?->tanggal_mulai_magang ?? '2026-07-27';
+        $tglSelesaiPdf = $application->tanggal_selesai ?? $application->permohonanLayanan?->tanggal_selesai ?? $application->user?->tanggal_selesai_magang ?? '2026-10-27';
+
+        $tglSuratFormatted = \Carbon\Carbon::parse($tglMulaiPdf)->translatedFormat('d F Y');
+        $tglMulaiFormatted = \Carbon\Carbon::parse($tglMulaiPdf)->translatedFormat('d F Y');
+        $tglSelesaiFormatted = \Carbon\Carbon::parse($tglSelesaiPdf)->translatedFormat('d F Y');
+
+        $nomorSuratDinas = '';
+
+        $nomorPengantar = $application->permohonanLayanan?->nomor_surat_pengantar ?: '1832/D/FMIPA-UP/VII/2026';
+        $tglPengantar = '20 Juli 2026';
+
+        $namaBidang = !empty($bidangNama) ? $bidangNama : ($application->bidang?->name ?? 'Bidang Aplikasi Informatika');
     @endphp
 
-    <!-- FIXED FOOTER -->
-    <div class="fixed-footer">
-        <table class="footer-table">
-            <tr>
-                <td class="footer-qr">
-                    @if($qrBase64)
-                        <!-- <img src="{{ $qrBase64 }}" alt="QR Code"> -->
-                    @endif
-                </td>
-                <td class="footer-text">
-                    <i>Dokumen ini telah ditandatangani secara elektronik menggunakan sertifikat elektronik yang
-                        diterbitkan oleh Balai Sertifikasi<br>
-                        Elektronik (BSrE), BSSN. Untuk memastikan keaslian tanda tangan elektronik, silakan pindai QR
-                        Code<br>
-                        dan pastikan diarahkan ke alamat <b>https://devlop.bogorkab.go.id/banggaonline</b></i>
-                </td>
-            </tr>
-        </table>
-    </div>
-
-    <!-- CONTENT -->
     <div>
-        <!-- KOP SURAT RESMI -->
+        <!-- KOP SURAT RESMI DISKOMINFO -->
         <table class="kop-table">
             <tr>
                 <td class="kop-logo">
@@ -250,96 +222,96 @@
                     @endif
                 </td>
                 <td class="kop-text">
-                    <h2>PEMERINTAH KABUPATEN BOGOR</h2>
-                    <h1>{{ $dinas->name }}</h1>
-                    <p>{{ !empty($dinas->alamat) ? $dinas->alamat : 'Jl. Tegar Beriman, Cibinong - Bogor' }}</p>
-                    <p>Telp: {{ !empty($dinas->telepon) ? $dinas->telepon : '-' }}, Email: {{ $dinas->email }}</p>
+                    <div class="pemkab">P E M E R I N T A H &nbsp; K A B U P A T E N &nbsp; B O G O R</div>
+                    <div class="nama-dinas">DINAS KOMUNIKASI DAN INFORMATIKA</div>
+                    <div class="alamat-dinas">Jl. Tegar Beriman, Cibinong, Bogor, Jawa Barat - 16914</div>
+                    <div class="alamat-dinas">Telp. 021-8758605 Fax. 021-8758605</div>
+                    <div class="alamat-dinas">Laman : <span style="text-decoration: underline; color: #0000ee;">diskominfo.bogorkab.go.id</span>, Pos-el : <span style="text-decoration: underline; color: #0000ee;">diskominfo@bogorkab.go.id</span></div>
                 </td>
             </tr>
         </table>
-        <div class="garis-kop-tebal"></div>
-        <div class="garis-kop-tipis"></div>
+        <div class="garis-kop"></div>
 
-        <!-- TANGGAL -->
+        <!-- TANGGAL SURAT -->
         <div class="tgl-surat">
-            Cibinong, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
+            Cibinong, {{ $tglSuratFormatted }}
         </div>
 
+        <!-- NOMOR, LAMPIRAN, PERIHAL -->
+        <table class="meta-table">
+            <tr>
+                <td style="width: 75px;">Nomor</td>
+                <td style="width: 15px; text-align: center;">:</td>
+                <td>{{ $nomorSuratDinas }}</td>
+            </tr>
+            <tr>
+                <td>Lampiran</td>
+                <td style="text-align: center;">:</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Perihal</td>
+                <td style="text-align: center;">:</td>
+                <td>Perizinan Magang</td>
+            </tr>
+        </table>
+
+        <!-- TUJUAN SURAT -->
         <div class="tujuan-surat">
-            Yth.<br>
-            <strong>{{ $application->user->name }}</strong><br>
-            di Tempat
+            Yth; <strong>{{ $ythPimpinan }}</strong><br>
+            Jalan Pakuan P.O. BOX 452
         </div>
 
+        <!-- PARAGRAF PEMBUKA -->
         <div class="content-body">
-            Dengan hormat,<br><br>
-            Berdasarkan permohonan pelaksanaan Praktik Kerja Lapangan (PKL)/Magang yang telah diajukan oleh:
+            Menindaklanjuti Surat dari {{ $asalInstansi }} , Nomor: {{ $nomorPengantar }}, Tanggal: {{ $tglPengantar }}, Perihal : Permohonan Izin Magang, dengan ini disampaikan bahwa pada prinsipnya kami tidak keberatan kepada nama sebagai berikut:
         </div>
 
-        <table class="data-table">
-            <tr>
-                <td class="data-label">Nama</td>
-                <td class="data-colon">:</td>
-                <td><strong>{{ $application->user->name }}</strong></td>
-            </tr>
-            <tr>
-                <td class="data-label" style="padding-top: 3px;">NIS/NIM</td>
-                <td class="data-colon" style="padding-top: 3px;">:</td>
-                <td style="padding-top: 3px;">{{ $application->user->nim ?? '-' }}</td>
-            </tr>
-            <tr>
-                <td class="data-label" style="padding-top: 3px;">Asal Sekolah/Universitas</td>
-                <td class="data-colon" style="padding-top: 3px;">:</td>
-                <td style="padding-top: 3px;">{{ $application->user->asal_instansi ?? ($application->permohonanLayanan->asal_instansi ?? '-') }}</td>
-            </tr>
-            <tr>
-                <td class="data-label" style="padding-top: 3px;">Program Studi/Jurusan</td>
-                <td class="data-colon" style="padding-top: 3px;">:</td>
-                <td style="padding-top: 3px;">{{ $application->user->program_studi ?? '-' }}</td>
-            </tr>
-            <tr>
-                <td class="data-label" style="padding-top: 3px;">Periode</td>
-                <td class="data-colon" style="padding-top: 3px;">:</td>
-                <td style="padding-top: 3px;">{{ \Carbon\Carbon::parse($application->tanggal_mulai)->translatedFormat('d F Y') }} s.d. {{ \Carbon\Carbon::parse($application->tanggal_selesai)->translatedFormat('d F Y') }}</td>
-            </tr>
+        <!-- TABEL PESERTA (NAMA, NPM, KONSENTRASI) -->
+        <table class="peserta-table">
+            <thead>
+                <tr>
+                    <th style="width: 45%;">Nama</th>
+                    <th style="width: 25%;">NPM</th>
+                    <th style="width: 30%;">Konsentrasi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($pesertaList as $p)
+                    @php
+                        $pName = is_array($p) ? $p['name'] : $p->name;
+                        $pNim = is_array($p) ? ($p['nim'] ?? '-') : ($p->nim ?? '-');
+                        $pProdi = is_array($p) ? ($p['program_studi'] ?? 'Teknik Informatika') : ($p->program_studi ?? 'Teknik Informatika');
+                        // Ringkas nama konsentrasi jika panjang
+                        if (str_contains(strtolower($pProdi), 'informatika') || str_contains(strtolower($pProdi), 'komputer')) {
+                            $pProdi = 'Ilmu Komputer';
+                        }
+                    @endphp
+                    <tr>
+                        <td class="center">{{ $pName }}</td>
+                        <td class="center">{{ $pNim }}</td>
+                        <td class="center">{{ $pProdi }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
         </table>
 
-        <div class="content-body">
-            dengan ini kami sampaikan bahwa {{ mb_convert_case($dinas->name, MB_CASE_TITLE, "UTF-8") }} menyetujui dan menerima yang bersangkutan untuk melaksanakan kegiatan PKL/Magang di lingkungan {{ mb_convert_case($dinas->name, MB_CASE_TITLE, "UTF-8") }} Kabupaten Bogor.<br><br>
-            Pelaksanaan kegiatan akan ditempatkan pada <strong>{{ strtoupper($bidangNama) }}</strong> dan dilaksanakan sesuai dengan ketentuan serta tata tertib yang berlaku di lingkungan {{ mb_convert_case($dinas->name, MB_CASE_TITLE, "UTF-8") }}.<br><br>
-            Demikian surat pemberitahuan ini disampaikan untuk dapat dipergunakan sebagaimana mestinya. Atas perhatian dan kerja samanya, kami ucapkan terima kasih.
+        <!-- PARAGRAF JADWAL & PENEMPATAN -->
+        <div class="content-body" style="text-align: center; margin-bottom: 6px;">
+            Untuk melaksanakan Praktek Industri di Instansi kami dengan jadwal yang tersedia pada
+        </div>
+        <div class="content-body" style="margin-bottom: 14px;">
+            Tanggal <strong>{{ $tglMulaiFormatted }} s.d {{ $tglSelesaiFormatted }}</strong> di <strong>{{ ucwords(strtolower($namaBidang)) }}</strong>
         </div>
 
-        <!-- TTE & TEMBUSAN -->
-        <table class="signature-table">
-            <tr>
-                <td style="width: 48%;">
-                    <!-- TEMBUSAN JIKA DIPERLUKAN -->
-                </td>
-                <td style="width: 4%;"></td>
-                <td style="width: 48%;">
-                    <!-- BLOK TTE KEPALA DINAS -->
-                    <div class="tte-box">
-                        <table class="tte-badge-table">
-                            <tr>
-                                <td style="vertical-align: top; text-align: left; font-family: Helvetica, Arial, sans-serif;">
-                                    <div style="font-size: 7.5pt; color: #444; margin-bottom: 2px;">Ditandatangani secara elektronik oleh:</div>
-                                    <div style="font-size: 8.5pt; font-weight: bold; line-height: 1.2; color: #222;">
-                                        {!! nl2br(e("KEPALA " . strtoupper($dinas->name) . "\nKABUPATEN BOGOR")) !!}
-                                    </div>
-                                    <div style="font-size: 9pt; font-weight: bold; margin-top: 2px; color: #222;">
-                                        {{ !empty($dinas->nama_kepala) ? $dinas->nama_kepala : '........................................' }}
-                                    </div>
-                                    <div style="font-size: 8.5pt; color: #333; margin-top: 1px;">
-                                        NIP. {{ !empty($dinas->nip_kepala) ? $dinas->nip_kepala : '........................................' }}
-                                    </div>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </td>
-            </tr>
-        </table>
+        <!-- PARAGRAF PENUTUP -->
+        <div class="content-body" style="margin-bottom: 25px;">
+            Demikian kami sampaikan atas perhatian Bapak/Ibu diucapkan terimakasih.
+        </div>
+
+        <!-- AREA TANDA TANGAN MANUAL -->
+        <div style="height: 100px;"></div>
     </div>
 </body>
+
 </html>

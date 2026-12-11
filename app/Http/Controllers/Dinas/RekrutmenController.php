@@ -13,8 +13,26 @@ class RekrutmenController extends Controller
     public function index()
     {
         $dinasId = CurrentDinas::id();
-        $rekrutmen = Rekrutmen::with('bidang')->where('dinas_id', $dinasId)->get();
-        return view('pelayanan.dinas.rekrutmen.index', compact('rekrutmen'));
+        $dinas = CurrentDinas::model();
+        $rekrutmen = Rekrutmen::with(['bidang', 'magangApplications'])->where('dinas_id', $dinasId)->latest()->get();
+        
+        $totalLowongan = $rekrutmen->count();
+        $totalKuota = $rekrutmen->sum('kuota');
+        $totalSisaKuota = $rekrutmen->sum(function ($r) {
+            return $r->slot_tersedia;
+        });
+        $totalTerisi = max(0, $totalKuota - $totalSisaKuota);
+        $lowonganAktif = $rekrutmen->where('is_active', true)->count();
+        
+        return view('pelayanan.dinas.rekrutmen.index', compact(
+            'rekrutmen',
+            'dinas',
+            'totalLowongan',
+            'totalKuota',
+            'totalSisaKuota',
+            'totalTerisi',
+            'lowonganAktif'
+        ));
     }
 
     public function create()

@@ -18,6 +18,22 @@
                     document.documentElement.classList.remove('dark');
                 }
             } catch (e) {}
+
+            // Prevent Flash of Unstyled Text (FOUT / Ligature Flash) for icons on initial load
+            try {
+                if ('fonts' in document) {
+                    document.documentElement.classList.add('fonts-loading');
+                    document.fonts.load('24px "Material Symbols Outlined"').then(function() {
+                        document.documentElement.classList.remove('fonts-loading');
+                    }).catch(function() {
+                        document.documentElement.classList.remove('fonts-loading');
+                    });
+                    // Fallback safety timeout (max 800ms)
+                    setTimeout(function() {
+                        document.documentElement.classList.remove('fonts-loading');
+                    }, 800);
+                }
+            } catch (e) {}
         })();
     </script>
 
@@ -38,6 +54,11 @@
             color-scheme: dark;
         }
 
+        /* Prevent Flash of Unstyled Text (FOUT) / Ligature Flash for Material Symbols */
+        html.fonts-loading .material-symbols-outlined {
+            visibility: hidden !important;
+        }
+
         .material-symbols-outlined {
             font-family: 'Material Symbols Outlined' !important;
             font-weight: normal;
@@ -55,6 +76,11 @@
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
             user-select: none;
+            overflow: hidden;
+            width: 1em;
+            height: 1em;
+            box-sizing: content-box;
+            vertical-align: middle;
         }
         html.dark {
             --dark: #f8f9ff;
@@ -143,6 +169,13 @@
             gap: 0.65rem;
             text-decoration: none;
             color: var(--dark);
+            min-width: 0;
+            flex-shrink: 1;
+        }
+
+        .nav-brand-text {
+            min-width: 0;
+            overflow: hidden;
         }
 
         .nav-brand-icon {
@@ -165,7 +198,14 @@
             color: var(--dark);
         }
 
-        .nav-brand-text span {
+        .nav-brand-text strong span {
+            font-size: inherit;
+            font-weight: inherit;
+            color: inherit;
+            line-height: inherit;
+        }
+
+        .nav-brand-text > span {
             display: block;
             font-size: 0.72rem;
             color: var(--text-muted);
@@ -313,6 +353,81 @@
             color: var(--text-light);
             border-top: 1px solid var(--border);
         }
+
+        /* ── Mobile First Responsive Utilities ── */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .btn-nav-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 767.98px) {
+            .site-nav .container-fluid {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            .site-nav img {
+                height: 40px !important;
+            }
+            .nav-brand {
+                min-width: 0 !important;
+                flex-shrink: 1 !important;
+            }
+            .nav-brand-text {
+                min-width: 0 !important;
+                overflow: hidden !important;
+            }
+            .nav-brand-text strong {
+                font-size: 0.88rem !important;
+                white-space: nowrap !important;
+                text-overflow: ellipsis !important;
+                overflow: hidden !important;
+            }
+            .nav-brand-text > span {
+                display: none !important;
+            }
+            .btn-nav-icon {
+                width: 34px !important;
+                height: 34px !important;
+            }
+            /* Prevent iOS Safari 16px auto-zoom on input focus */
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .site-nav .container-fluid {
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
+                flex-wrap: nowrap !important;
+            }
+            .site-nav img {
+                height: 32px !important;
+                margin-right: 0.35rem !important;
+            }
+            .nav-brand-text strong {
+                font-size: 0.8rem !important;
+                white-space: nowrap !important;
+                text-overflow: ellipsis !important;
+                overflow: hidden !important;
+            }
+            .btn-nav-icon {
+                width: 32px !important;
+                height: 32px !important;
+            }
+        }
+
+        /* Touch friendly scrolling for horizontal tables */
+        .table-responsive {
+            -webkit-overflow-scrolling: touch;
+        }
     </style>
     @yield('styles')
 </head>
@@ -331,33 +446,11 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        function installInspectGuards() {
-            document.addEventListener('contextmenu', function(e) {
-                e.preventDefault();
-            });
-
-            document.addEventListener('keydown', function(e) {
-                const key = e.key.toLowerCase();
-                const blocked =
-                    e.key === 'F12' ||
-                    (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
-                    (e.ctrlKey && ['u', 's'].includes(key));
-
-                if (blocked) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
-                }
-            });
-        }
-
-        installInspectGuards();
-
-        @if ($errors->any())
+        @if (isset($errors) && $errors->any())
             Swal.fire({
                 icon: 'error',
                 title: 'Validasi Gagal',
-                html: `{!! implode('<br>', $errors->all()) !!}`,
+                html: {!! json_encode(implode('<br>', array_map(fn($msg) => htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'), $errors->all()))) !!},
                 confirmButtonColor: '#115cb9',
                 customClass: { popup: 'rounded-4 border-0 shadow-lg', confirmButton: 'rounded-3 px-4' }
             });
@@ -366,7 +459,7 @@
             Swal.fire({
                 icon: 'success',
                 title: 'Berhasil Dikirim!',
-                text: "{{ session('success') }}",
+                text: {!! json_encode(session('success')) !!},
                 confirmButtonColor: '#115cb9',
                 customClass: { popup: 'rounded-4 border-0 shadow-lg', confirmButton: 'rounded-3 px-4 fw-bold' }
             });
@@ -376,20 +469,20 @@
                 toast: true,
                 position: 'top',
                 icon: 'success',
-                title: "{{ session('success_swal') }}",
+                title: {!! json_encode(session('success_swal')) !!},
                 showConfirmButton: false,
                 timer: 3000,
                 customClass: { popup: 'rounded-3 shadow-sm border' }
             });
         @endif
         @if (session('error_swal') && !Route::is('home'))
-            Swal.fire({ icon:'error', title:'Gagal', text:"{{ session('error_swal') }}", confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
+            Swal.fire({ icon:'error', title:'Gagal', text:{!! json_encode(session('error_swal')) !!}, confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
         @endif
         @if (session('warning_swal'))
-            Swal.fire({ icon:'warning', title:'Perhatian', text:"{{ session('warning_swal') }}", confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
+            Swal.fire({ icon:'warning', title:'Perhatian', text:{!! json_encode(session('warning_swal')) !!}, confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
         @endif
         @if (session('error'))
-            Swal.fire({ icon:'warning', title:'Perhatian', text:"{{ session('error') }}", confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
+            Swal.fire({ icon:'warning', title:'Perhatian', text:{!! json_encode(session('error')) !!}, confirmButtonColor:'#115cb9', customClass:{popup:'rounded-4 border-0 shadow-lg', confirmButton:'rounded-3 px-4'} });
         @endif
 
         // Global CSRF Token Keep-Alive & Auto-Sync

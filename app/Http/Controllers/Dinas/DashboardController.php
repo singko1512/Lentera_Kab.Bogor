@@ -36,12 +36,17 @@ class DashboardController extends Controller
               });
         })->count();
 
+        $today = now()->toDateString();
         $pesertaAktif = MagangApplication::where(function($q) use ($dinas) {
             $q->where('dinas_id', $dinas->id)
               ->orWhereHas('rekrutmen', function($sq) use ($dinas) {
                   $sq->where('dinas_id', $dinas->id);
               });
-        })->whereIn('status', ['diterima', 'aktif'])->count();
+        })->whereIn('status', ['diterima', 'aktif'])
+          ->where(function($q) use ($today) {
+              $q->whereNull('tanggal_selesai')
+                ->orWhereDate('tanggal_selesai', '>=', $today);
+          })->count();
 
         $pesertaDiterima = MagangApplication::with(['user', 'rekrutmen.bidang', 'bidang'])
             ->where(function($q) use ($dinas) {

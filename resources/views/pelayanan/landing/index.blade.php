@@ -323,6 +323,69 @@
         .dropdown-arrow-rotate.open {
             transform: rotate(180deg);
         }
+
+        /* Custom Service Dropdown Menu High-Contrast Theme Styling */
+        #custom-service-menu {
+            background-color: #ffffff !important;
+            border: 1px solid rgba(195, 198, 209, 0.6) !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+        }
+        html.dark #custom-service-menu {
+            background-color: #0c1f36 !important;
+            border: 1px solid #1f477b !important;
+            box-shadow: 0 14px 35px -5px rgba(0, 0, 0, 0.7), 0 8px 15px -6px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        #custom-service-menu .custom-service-item {
+            color: #1e293b !important;
+            background-color: transparent !important;
+            transition: all 0.15s ease;
+        }
+        #custom-service-menu .custom-service-item:hover {
+            background-color: rgba(17, 92, 185, 0.08) !important;
+            color: #115cb9 !important;
+        }
+        html.dark #custom-service-menu .custom-service-item {
+            color: #f1f5f9 !important;
+            background-color: transparent !important;
+        }
+        html.dark #custom-service-menu .custom-service-item:hover {
+            background-color: rgba(59, 130, 246, 0.25) !important;
+            color: #93c5fd !important;
+        }
+        #custom-service-menu .custom-service-item.is-selected {
+            background-color: rgba(17, 92, 185, 0.12) !important;
+            color: #115cb9 !important;
+            font-weight: 700 !important;
+        }
+        html.dark #custom-service-menu .custom-service-item.is-selected {
+            background-color: rgba(37, 99, 235, 0.45) !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+        #custom-service-menu .custom-service-item .check-icon {
+            color: #115cb9 !important;
+        }
+        html.dark #custom-service-menu .custom-service-item .check-icon {
+            color: #93c5fd !important;
+        }
+
+        #custom-service-menu .custom-service-listbox > * + * {
+            border-top: 1px solid rgba(195, 198, 209, 0.3) !important;
+        }
+        html.dark #custom-service-menu .custom-service-listbox > * + * {
+            border-top: 1px solid rgba(31, 71, 123, 0.5) !important;
+        }
+
+        /* Dropdown Tambah Layanan Dark Theme Explicit Rules */
+        #dropdown-layanan-menu {
+            background-color: #ffffff !important;
+            border-color: rgba(195, 198, 209, 0.4) !important;
+        }
+        html.dark #dropdown-layanan-menu {
+            background-color: #0c1f36 !important;
+            border-color: #1f477b !important;
+        }
     </style>
 @endsection
 
@@ -333,31 +396,31 @@
 <main class="flex-grow flex flex-col">
 @guest
 <!-- Hero Section (Hanya untuk Pengunjung / Belum Login) -->
-<section class="relative w-full min-h-[600px] flex items-center justify-center overflow-hidden">
+<section class="relative w-full min-h-[460px] sm:min-h-[540px] md:min-h-[600px] flex items-center justify-center overflow-hidden">
 <div class="absolute inset-0 z-0">
 <img alt="Tugu Pancakarsa Kabupaten Bogor" class="w-full h-full object-cover" src="{{ asset('assets/tugu_pancakarsa.jpg') }}"/>
 <div class="absolute inset-0 bg-[#001e40] opacity-80"></div>
 </div>
-<div class="relative z-10 max-w-4xl mx-auto px-margin-desktop py-24 flex flex-col items-center text-center gap-6 stagger-container">
-<h1 class="font-display-lg text-display-lg text-white reveal-element">Mulai Riset/Magang Anda <br> Bersama Kabupaten Bogor</h1>
-<p class="font-body-lg text-body-lg text-white/90 hover:text-white transition-colors duration-300 cursor-default max-w-3xl reveal-element">
-                        Sistem informasi terintegrasi untuk pendaftaran layanan rekomendasi, permohonan izin, <br>serta pengelolaan peserta di lingkungan Pemerintah Kabupaten Bogor.
-                    </p>
+<div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 md:px-margin-desktop py-12 sm:py-16 md:py-24 flex flex-col items-center text-center gap-4 sm:gap-6 stagger-container">
+<h1 class="text-2xl sm:text-3xl md:text-5xl font-bold font-display-lg text-white leading-tight reveal-element">Mulai Riset/Magang Anda <br class="hidden sm:inline"> Bersama Kabupaten Bogor</h1>
+<p class="text-xs sm:text-sm md:text-base lg:text-lg text-white/90 hover:text-white transition-colors duration-300 cursor-default max-w-3xl reveal-element">
+    Sistem informasi terintegrasi untuk pendaftaran layanan rekomendasi, permohonan izin, <br class="hidden md:inline">serta pengelolaan peserta di lingkungan Pemerintah Kabupaten Bogor.
+</p>
 
 <!-- Hero Action Buttons -->
-<div class="flex flex-wrap items-center justify-center gap-4 mt-3 reveal-element">
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2 sm:mt-3 w-full sm:w-auto reveal-element">
     <!-- Button 1: Rekap Statistik -->
-    <a href="#analytics-section" class="hero-btn-primary group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-white font-semibold text-base relative overflow-hidden shadow-lg">
-        <span class="material-symbols-outlined text-[22px] hero-btn-icon-main">monitoring</span>
+    <a href="#analytics-section" class="hero-btn-primary group inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-white font-semibold text-sm sm:text-base relative overflow-hidden shadow-lg w-full sm:w-auto">
+        <span class="material-symbols-outlined text-[20px] sm:text-[22px] hero-btn-icon-main">monitoring</span>
         <span class="tracking-wide">Rekap Statistik</span>
-        <span class="material-symbols-outlined text-[18px] hero-btn-icon-arrow">arrow_downward</span>
+        <span class="material-symbols-outlined text-[16px] sm:text-[18px] hero-btn-icon-arrow">arrow_downward</span>
     </a>
 
     <!-- Button 2: Peserta Magang -->
-    <a href="{{ route('landing.peserta') }}" class="hero-btn-secondary group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-white font-semibold text-base relative overflow-hidden">
-        <span class="material-symbols-outlined text-[22px] hero-btn-icon-main">groups</span>
+    <a href="{{ route('landing.peserta') }}" class="hero-btn-secondary group inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-white font-semibold text-sm sm:text-base relative overflow-hidden w-full sm:w-auto">
+        <span class="material-symbols-outlined text-[20px] sm:text-[22px] hero-btn-icon-main">groups</span>
         <span class="tracking-wide">Daftar Peserta</span>
-        <span class="material-symbols-outlined text-[18px] hero-btn-icon-arrow">arrow_forward</span>
+        <span class="material-symbols-outlined text-[16px] sm:text-[18px] hero-btn-icon-arrow">arrow_forward</span>
     </a>
 </div>
 
@@ -367,16 +430,16 @@
 
 @auth
 <!-- Section Table Status Permohonan User Logged In -->
-<section id="user-applications-section" class="max-w-container-max mx-auto px-margin-desktop pt-10 pb-6 w-full">
-    <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-ambient border border-outline-variant/30">
+<section id="user-applications-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop pt-6 sm:pt-10 pb-6 w-full">
+    <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-6 md:p-8 shadow-ambient border border-outline-variant/30">
         <!-- Header Table & Dropdown Tambah Layanan -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-outline-variant/20">
             <div>
-                <h2 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-2.5">
-                    <span class="material-symbols-outlined text-primary text-[32px]">assignment</span>
+                <h2 class="font-headline-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface flex items-center gap-2 sm:gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-[26px] sm:text-[32px]">assignment</span>
                     Status Permohonan Saya
                 </h2>
-                <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                <p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant mt-1">
                     Pantau progres permohonan surat izin rekomendasi dan magang Anda secara real-time.
                 </p>
             </div>
@@ -384,48 +447,48 @@
             <!-- Dropdown Button Tambah Layanan -->
             <div class="relative inline-block text-left shrink-0">
                 @if(in_array(auth()->user()->status_akun, ['diblokir', 'dibatasi']))
-                <button disabled type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-outline-variant text-on-surface-variant font-label-md text-label-md font-semibold rounded-xl cursor-not-allowed shadow-md" title="Akun Anda {{ ucwords(auth()->user()->status_akun) }}">
-                    <span class="material-symbols-outlined text-[20px]">block</span>
+                <button disabled type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 bg-outline-variant text-on-surface-variant font-label-md text-xs sm:text-label-md font-semibold rounded-xl cursor-not-allowed shadow-md w-full sm:w-auto" title="Akun Anda {{ ucwords(auth()->user()->status_akun) }}">
+                    <span class="material-symbols-outlined text-[18px] sm:text-[20px]">block</span>
                     <span>Akun {{ ucwords(auth()->user()->status_akun) }}</span>
                 </button>
                 @else
-                <button id="btn-dropdown-layanan" onclick="toggleLayananDropdown(event)" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-white font-label-md text-label-md font-semibold rounded-xl hover:bg-secondary active:scale-95 transition-all duration-150 shadow-md hover:shadow-lg cursor-pointer select-none focus:outline-none">
-                    <span class="material-symbols-outlined text-[20px]">add</span>
+                <button id="btn-dropdown-layanan" onclick="toggleLayananDropdown(event)" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 bg-primary text-white font-label-md text-xs sm:text-label-md font-semibold rounded-xl hover:bg-secondary active:scale-95 transition-all duration-150 shadow-md hover:shadow-lg cursor-pointer select-none focus:outline-none w-full sm:w-auto">
+                    <span class="material-symbols-outlined text-[18px] sm:text-[20px]">add</span>
                     <span>Tambah Layanan Baru</span>
-                    <span id="arrow-dropdown-layanan" class="material-symbols-outlined text-[18px] dropdown-arrow-rotate">expand_more</span>
+                    <span id="arrow-dropdown-layanan" class="material-symbols-outlined text-[16px] sm:text-[18px] dropdown-arrow-rotate">expand_more</span>
                 </button>
 
                 <!-- Dropdown Menu List Service Forms -->
-                <div id="dropdown-layanan-menu" class="dropdown-menu-custom absolute right-0 top-full mt-2 w-80 rounded-2xl bg-white shadow-2xl border border-outline-variant/30 py-2.5 z-[100]">
-                    <div class="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-outline border-b border-outline-variant/20 mb-1">
+                <div id="dropdown-layanan-menu" class="dropdown-menu-custom absolute right-0 top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl border py-2.5 z-[100]">
+                    <div class="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-outline dark:text-slate-400 border-b border-outline-variant/20 dark:border-slate-700/60 mb-1">
                         Pilih Form Jenis Layanan:
                     </div>
-                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('penelitian_pt')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-surface-container-low hover:text-primary rounded-xl mx-1.5 transition-colors">
-                        <span class="material-symbols-outlined text-primary text-[20px]">school</span>
+                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('penelitian_pt')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-slate-100 hover:bg-surface-container-low dark:hover:bg-slate-800 hover:text-primary dark:hover:text-blue-300 rounded-xl mx-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[20px]">school</span>
                         <span>Penelitian (Perguruan Tinggi)</span>
                     </a>
-                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('penelitian_instansi')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-surface-container-low hover:text-primary rounded-xl mx-1.5 transition-colors">
-                        <span class="material-symbols-outlined text-primary text-[20px]">business</span>
+                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('penelitian_instansi')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-slate-100 hover:bg-surface-container-low dark:hover:bg-slate-800 hover:text-primary dark:hover:text-blue-300 rounded-xl mx-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[20px]">business</span>
                         <span>Penelitian (Instansi / Lembaga)</span>
                     </a>
-                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('kkl_mahasiswa')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-surface-container-low hover:text-primary rounded-xl mx-1.5 transition-colors">
-                        <span class="material-symbols-outlined text-primary text-[20px]">work</span>
+                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('kkl_mahasiswa')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-slate-100 hover:bg-surface-container-low dark:hover:bg-slate-800 hover:text-primary dark:hover:text-blue-300 rounded-xl mx-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[20px]">work</span>
                         <span>KKL / PKL / Magang (Mahasiswa)</span>
                     </a>
-                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('kkn_mahasiswa')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-surface-container-low hover:text-primary rounded-xl mx-1.5 transition-colors">
-                        <span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('kkn_mahasiswa')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-slate-100 hover:bg-surface-container-low dark:hover:bg-slate-800 hover:text-primary dark:hover:text-blue-300 rounded-xl mx-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[20px]">groups</span>
                         <span>KKN Mahasiswa</span>
                     </a>
-                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('kkl_siswa')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-surface-container-low hover:text-primary rounded-xl mx-1.5 transition-colors">
-                        <span class="material-symbols-outlined text-primary text-[20px]">backpack</span>
+                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('kkl_siswa')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-slate-100 hover:bg-surface-container-low dark:hover:bg-slate-800 hover:text-primary dark:hover:text-blue-300 rounded-xl mx-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[20px]">backpack</span>
                         <span>KKL / PKL / Magang (Siswa Sekolah)</span>
                     </a>
-                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('pelaksanaan_kegiatan')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-surface-container-low hover:text-primary rounded-xl mx-1.5 transition-colors">
-                        <span class="material-symbols-outlined text-primary text-[20px]">event</span>
+                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('pelaksanaan_kegiatan')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-slate-100 hover:bg-surface-container-low dark:hover:bg-slate-800 hover:text-primary dark:hover:text-blue-300 rounded-xl mx-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[20px]">event</span>
                         <span>Pelaksanaan Kegiatan</span>
                     </a>
-                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('perpanjangan')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-surface-container-low hover:text-primary rounded-xl mx-1.5 transition-colors border-t border-outline-variant/20 mt-1 pt-2">
-                        <span class="material-symbols-outlined text-primary text-[20px]">update</span>
+                    <a href="javascript:void(0)" onclick="closeLayananDropdown(); openModal('perpanjangan')" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-slate-100 hover:bg-surface-container-low dark:hover:bg-slate-800 hover:text-primary dark:hover:text-blue-300 rounded-xl mx-1.5 transition-colors border-t border-outline-variant/20 dark:border-slate-700/60 mt-1 pt-2">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[20px]">update</span>
                         <span>Perpanjangan Izin Rekomendasi</span>
                     </a>
                 </div>
@@ -515,7 +578,7 @@
                     // Pengecekan apakah kegiatan sudah tuntas selesai
                     $isFinished = ($magangApp && $magangApp->status === 'selesai')
                         || ($statusKode === 'selesai')
-                        || ($app->tanggal_selesai && $app->tanggal_selesai->isPast() && ($statusKode === 'disetujui' || in_array($dinasStatus, ['diterima', 'aktif'])));
+                        || ($app->tanggal_selesai && \Carbon\Carbon::parse($app->tanggal_selesai)->isPast() && ($statusKode === 'disetujui' || in_array($dinasStatus, ['diterima', 'aktif'])));
 
                     // Step 1: Akun Terdaftar (Selalu selesai untuk pemohon login)
                     $s1_state = 'completed';
@@ -654,7 +717,7 @@
                                     $cardMetaClass = 'text-blue-700 dark:text-blue-300/80';
                                     $cardTitle = $pelaksanaanLabel . ' Sedang Berlangsung di ' . e($app->dinas->name ?? 'Dinas Terkait');
                                     $cardTitleClass = 'text-blue-950 dark:text-blue-100';
-                                    $cardDescription = 'Permohonan Anda telah resmi diterima oleh <strong>' . e($app->dinas->name ?? 'Dinas Terkait') . '</strong>. Periode pelaksanaan: <strong>' . ($app->tanggal_mulai ? $app->tanggal_mulai->format('d M Y') : '-') . ' s/d ' . ($app->tanggal_selesai ? $app->tanggal_selesai->format('d M Y') : '-') . '</strong>. Pastikan Anda mengisi presensi online secara rutin di portal SIMALAM.';
+                                    $cardDescription = 'Permohonan Anda telah resmi diterima oleh <strong>' . e($app->dinas->name ?? 'Dinas Terkait') . '</strong>. Periode pelaksanaan: <strong>' . ($app->tanggal_mulai ? \Carbon\Carbon::parse($app->tanggal_mulai)->format('d M Y') : '-') . ' s/d ' . ($app->tanggal_selesai ? \Carbon\Carbon::parse($app->tanggal_selesai)->format('d M Y') : '-') . '</strong>. Pastikan Anda mengisi presensi online secara rutin di portal SIMALAM.';
                                     $cardDescClass = 'text-blue-900/90 dark:text-blue-200/90';
 
                                     $btns = '';
@@ -702,7 +765,7 @@
                                 $cardMetaClass = 'text-blue-700 dark:text-blue-300/80';
                                 $cardTitle = $pelaksanaanLabel . ' Sedang Berjalan';
                                 $cardTitleClass = 'text-blue-950 dark:text-blue-100';
-                                $cardDescription = 'Surat rekomendasi izin resmi telah diterbitkan Bakesbangpol Kabupaten Bogor. Saat ini Anda sedang dalam masa ' . strtolower($pelaksanaanLabel) . ' di <strong>' . e($app->dinas->name ?? $app->tempat_kegiatan ?? 'lokasi tujuan') . '</strong> hingga <strong>' . ($app->tanggal_selesai ? $app->tanggal_selesai->format('d M Y') : 'periode berakhir') . '</strong>.';
+                                $cardDescription = 'Surat rekomendasi izin resmi telah diterbitkan Bakesbangpol Kabupaten Bogor. Saat ini Anda sedang dalam masa ' . strtolower($pelaksanaanLabel) . ' di <strong>' . e($app->dinas->name ?? $app->tempat_kegiatan ?? 'lokasi tujuan') . '</strong> hingga <strong>' . ($app->tanggal_selesai ? \Carbon\Carbon::parse($app->tanggal_selesai)->format('d M Y') : 'periode berakhir') . '</strong>.';
                                 $cardDescClass = 'text-blue-900/90 dark:text-blue-200/90';
 
                                 if ($app->file_surat_final) {
@@ -1250,12 +1313,12 @@
 
 @guest
 <!-- Timeline Section (Alur Tahapan Permohonan Magang) -->
-<section id="timeline-section" class="max-w-container-max mx-auto px-margin-desktop pt-16 pb-8 w-full">
-<div class="flex flex-col gap-2 mb-10 pb-6 border-b border-outline-variant/30">
-    <h2 class="font-headline-lg text-headline-lg text-on-surface">
+<section id="timeline-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop pt-10 sm:pt-16 pb-6 sm:pb-8 w-full">
+<div class="flex flex-col gap-2 mb-8 sm:mb-10 pb-4 sm:pb-6 border-b border-outline-variant/30">
+    <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface">
         Alur Tahapan Pelayanan
     </h2>
-    <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Informasi tahapan pendaftaran layanan rekomendasi dan pengelolaan peserta di lingkungan Pemerintah Kabupaten Bogor.</p>
+    <p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant max-w-2xl">Informasi tahapan pendaftaran layanan rekomendasi dan pengelolaan peserta di lingkungan Pemerintah Kabupaten Bogor.</p>
 </div>
 <div class="relative">
 <!-- Connecting Line -->
@@ -1318,11 +1381,11 @@
 </section>
 
 <!-- Jenis Pelayanan Surat Izin Rekomendasi Section -->
-<section id="services-section" class="max-w-container-max mx-auto px-margin-desktop pt-8 pb-8 relative z-10 w-full overflow-hidden">
-<div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-4">
+<section id="services-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop pt-6 sm:pt-8 pb-6 sm:pb-8 relative z-10 w-full overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-end md:justify-between mb-8 sm:mb-10 gap-4">
     <div class="flex flex-col gap-2">
-        <h2 class="font-headline-lg text-headline-lg text-on-surface">Jenis Pelayanan Surat Izin Rekomendasi</h2>
-        <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Silakan pilih jenis pelayanan sesuai dengan kebutuhan Anda.</p>
+        <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface">Jenis Pelayanan Surat Izin Rekomendasi</h2>
+        <p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant max-w-2xl">Silakan pilih jenis pelayanan sesuai dengan kebutuhan Anda.</p>
     </div>
     <!-- Navigation Buttons -->
     <div class="flex gap-2.5">
@@ -1335,8 +1398,8 @@
     </div>
 </div>
 
-<div id="services-scroll-container" class="flex flex-row overflow-x-auto gap-6 pt-4 pb-4 px-1 -mx-1 -mt-8 scrollbar-hide stagger-container scroll-smooth" style="scroll-snap-type: x mandatory;">
-<div data-service="Penelitian (Perguruan Tinggi)" class="service-card cursor-pointer bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-4 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
+<div id="services-scroll-container" class="flex flex-row overflow-x-auto gap-4 sm:gap-6 pt-4 pb-4 px-1 -mx-1 -mt-8 scrollbar-hide stagger-container scroll-smooth" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+<div data-service="Penelitian (Perguruan Tinggi)" class="service-card cursor-pointer bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-3 sm:gap-4 flex-shrink-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
 <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-2">
 <span class="material-symbols-outlined">school</span>
 </div>
@@ -1348,7 +1411,7 @@
 <button onclick="openModal('penelitian_pt')" class="mt-4 w-full py-3 bg-surface-container-low text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors font-medium">Lihat Persyaratan</button>
 @endif
 </div>
-<div data-service="Penelitian (Instansi / Lembaga Lainnya)" class="service-card cursor-pointer bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-4 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
+<div data-service="Penelitian (Instansi / Lembaga Lainnya)" class="service-card cursor-pointer bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-3 sm:gap-4 flex-shrink-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
 <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-2">
 <span class="material-symbols-outlined">business</span>
 </div>
@@ -1360,7 +1423,7 @@
 <button onclick="openModal('penelitian_instansi')" class="mt-4 w-full py-3 bg-surface-container-low text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors font-medium">Lihat Persyaratan</button>
 @endif
 </div>
-<div data-service="KKL / PKL / Magang (Mahasiswa)" class="service-card cursor-pointer bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-4 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
+<div data-service="KKL / PKL / Magang (Mahasiswa)" class="service-card cursor-pointer bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-3 sm:gap-4 flex-shrink-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
 <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-2">
 <span class="material-symbols-outlined">work</span>
 </div>
@@ -1372,7 +1435,7 @@
 <button onclick="openModal('kkl_mahasiswa')" class="mt-4 w-full py-3 bg-surface-container-low text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors font-medium">Lihat Persyaratan</button>
 @endif
 </div>
-<div data-service="KKN Mahasiswa" class="service-card cursor-pointer bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-4 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
+<div data-service="KKN Mahasiswa" class="service-card cursor-pointer bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-3 sm:gap-4 flex-shrink-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
 <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-2">
 <span class="material-symbols-outlined">groups</span>
 </div>
@@ -1384,7 +1447,7 @@
 <button onclick="openModal('kkn_mahasiswa')" class="mt-4 w-full py-3 bg-surface-container-low text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors font-medium">Lihat Persyaratan</button>
 @endif
 </div>
-<div data-service="KKL / PKL / Magang (Siswa Sekolah)" class="service-card cursor-pointer bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-4 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
+<div data-service="KKL / PKL / Magang (Siswa Sekolah)" class="service-card cursor-pointer bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-3 sm:gap-4 flex-shrink-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
 <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-2">
 <span class="material-symbols-outlined">backpack</span>
 </div>
@@ -1396,7 +1459,7 @@
 <button onclick="openModal('kkl_siswa')" class="mt-4 w-full py-3 bg-surface-container-low text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors font-medium">Lihat Persyaratan</button>
 @endif
 </div>
-<div data-service="Pelaksanaan Kegiatan" class="service-card cursor-pointer bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-4 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
+<div data-service="Pelaksanaan Kegiatan" class="service-card cursor-pointer bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-3 sm:gap-4 flex-shrink-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
 <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-2">
 <span class="material-symbols-outlined">event</span>
 </div>
@@ -1408,7 +1471,7 @@
 <button onclick="openModal('pelaksanaan_kegiatan')" class="mt-4 w-full py-3 bg-surface-container-low text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors font-medium">Lihat Persyaratan</button>
 @endif
 </div>
-<div data-service="Perpanjangan Izin Rekomendasi" class="service-card cursor-pointer bg-surface-container-lowest p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-4 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
+<div data-service="Perpanjangan Izin Rekomendasi" class="service-card cursor-pointer bg-surface-container-lowest p-5 sm:p-6 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] border border-outline-variant/30 reveal-element hover-card-trigger flex flex-col gap-3 sm:gap-4 flex-shrink-0 w-[82vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style="scroll-snap-align: start;">
 <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-2">
 <span class="material-symbols-outlined">update</span>
 </div>
@@ -1424,68 +1487,86 @@
 </section>
 
 <!-- Statistics Section (SMART Setjen DPR RI Style) -->
-<section id="statistics-section" class="max-w-container-max mx-auto px-margin-desktop pt-8 pb-12 relative z-20 w-full">
-<div class="flex flex-col gap-2 mb-10 pb-6 border-b border-outline-variant/30">
-    <h2 class="font-headline-lg text-headline-lg text-on-surface">
+<section id="statistics-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop pt-6 sm:pt-8 pb-8 sm:pb-12 relative z-20 w-full">
+<div class="flex flex-col gap-2 mb-8 sm:mb-10 pb-4 sm:pb-6 border-b border-outline-variant/30">
+    <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface">
         Rekap Statistik
     </h2>
-    <p class="font-body-md text-body-md text-on-surface-variant">Statistik real-time pendaftaran & status kelulusan.</p>
+    <p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant">Statistik real-time pendaftaran & status kelulusan.</p>
 </div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-stack-md stagger-container">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-stack-md stagger-container">
 <!-- Stat Card 1: Instansi Tersedia -->
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
-<div class="flex items-center gap-2 text-on-surface-variant">
-<span class="material-symbols-outlined text-tertiary-fixed-dim">account_balance</span>
-<span class="font-label-md text-label-md uppercase">Instansi Tersedia</span>
+<div class="bg-surface-container-lowest rounded-xl p-4 sm:p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-1.5 sm:gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
+<div class="flex items-center gap-1.5 sm:gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[18px] sm:text-[24px]">account_balance</span>
+<span class="font-label-md text-[11px] sm:text-label-md uppercase">Instansi Tersedia</span>
 </div>
-<span class="font-headline-lg text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['dinas_tersedia'], 0, ',', '.') }}</span>
+<span class="font-headline-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['dinas_tersedia'], 0, ',', '.') }}</span>
 </div>
 <!-- Stat Card 2: Total Peserta Terdaftar -->
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
-<div class="flex items-center gap-2 text-on-surface-variant">
-<span class="material-symbols-outlined text-secondary">groups</span>
-<span class="font-label-md text-label-md uppercase">Total Peserta Terdaftar</span>
+<div class="bg-surface-container-lowest rounded-xl p-4 sm:p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-1.5 sm:gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
+<div class="flex items-center gap-1.5 sm:gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px] sm:text-[24px]">groups</span>
+<span class="font-label-md text-[11px] sm:text-label-md uppercase">Total Terdaftar</span>
 </div>
-<span class="font-headline-lg text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['total_pendaftar'], 0, ',', '.') }}</span>
+<span class="font-headline-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['total_pendaftar'], 0, ',', '.') }}</span>
 </div>
 <!-- Stat Card 3: Peserta Diterima -->
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
-<div class="flex items-center gap-2 text-on-surface-variant">
-<span class="material-symbols-outlined text-secondary-container">how_to_reg</span>
-<span class="font-label-md text-label-md uppercase">Peserta Diterima</span>
+<div class="bg-surface-container-lowest rounded-xl p-4 sm:p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-1.5 sm:gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
+<div class="flex items-center gap-1.5 sm:gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary-container text-[18px] sm:text-[24px]">how_to_reg</span>
+<span class="font-label-md text-[11px] sm:text-label-md uppercase">Diterima</span>
 </div>
-<span class="font-headline-lg text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['diterima'], 0, ',', '.') }}</span>
+<span class="font-headline-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['diterima'], 0, ',', '.') }}</span>
 </div>
 <!-- Stat Card 4: Peserta Aktif -->
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
-<div class="flex items-center gap-2 text-on-surface-variant">
-<span class="material-symbols-outlined text-on-surface hover:text-primary transition-colors duration-300 cursor-default-fixed-dim">school</span>
-<span class="font-label-md text-label-md uppercase">Peserta Aktif</span>
+<div class="bg-surface-container-lowest rounded-xl p-4 sm:p-6 shadow-ambient border-t-4 border-outline-variant hover:border-secondary flex flex-col gap-1.5 sm:gap-2 hover:shadow-hover transition-all duration-300 reveal-scale hover-card-trigger">
+<div class="flex items-center gap-1.5 sm:gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-on-surface hover:text-primary transition-colors duration-300 cursor-default-fixed-dim text-[18px] sm:text-[24px]">school</span>
+<span class="font-label-md text-[11px] sm:text-label-md uppercase">Peserta Aktif</span>
 </div>
-<span class="font-headline-lg text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['aktif'], 0, ',', '.') }}</span>
+<span class="font-headline-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface hover:text-primary transition-colors duration-300 cursor-default">{{ number_format($stats['aktif'], 0, ',', '.') }}</span>
 </div>
 </div>
 </section>
 
 <!-- Interactive Analytics Section -->
-<section id="analytics-section" class="max-w-container-max mx-auto px-margin-desktop pb-16 relative z-20 reveal-scale w-full">
-    <div class="bg-surface-container-lowest rounded-xl shadow-ambient border border-outline-variant/30 p-8 flex flex-col gap-8">
+<section id="analytics-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop pb-10 sm:pb-16 relative z-20 reveal-scale w-full">
+    <div class="bg-surface-container-lowest rounded-xl shadow-ambient border border-outline-variant/30 p-4 sm:p-6 md:p-8 flex flex-col gap-6 sm:gap-8">
         <!-- Section Header: Service Filter Bar -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant/20 pb-6">
             <div class="max-w-md w-full">
                 <!-- Service Selector -->
                 <div class="flex flex-col gap-1.5">
-                    <label for="service-selector" class="font-label-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <label for="custom-service-btn" class="font-label-md text-label-md text-on-surface-variant font-bold uppercase tracking-wider flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-[18px] text-secondary">category</span>
                         Pilih Jenis Layanan:
                     </label>
-                    <div class="relative">
-                        <select id="service-selector" class="w-full rounded-lg border-outline-variant/60 bg-surface-container-low text-on-surface font-label-md text-label-md p-3 pr-10 focus:border-secondary focus:ring focus:ring-secondary/20 transition-all appearance-none [background-image:none] cursor-pointer" style="background-image: none;">
+                    <div class="relative w-full" id="custom-service-dropdown">
+                        <!-- Native select kept hidden to preserve complete JS compatibility -->
+                        <select id="service-selector" class="hidden">
                             @foreach(array_keys($chartData) as $service)
                                 <option value="{{ $service }}">{{ $service }}</option>
                             @endforeach
                         </select>
-                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+
+                        <!-- Custom Trigger Button Strictly Confined to Container Margin -->
+                        <button id="custom-service-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full rounded-lg border border-outline-variant/60 dark:border-slate-700 bg-surface-container-low dark:bg-[#0f243d] text-on-surface dark:text-white font-label-md text-xs sm:text-label-md p-3 pr-10 focus:border-secondary focus:ring focus:ring-secondary/20 transition-all flex items-center justify-between cursor-pointer text-left shadow-xs relative">
+                            <span id="custom-service-label" class="truncate font-semibold text-on-surface dark:text-white">{{ array_keys($chartData)[0] ?? 'Semua Layanan' }}</span>
+                            <span id="custom-service-chevron" class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline dark:text-slate-400 pointer-events-none transition-transform duration-200">expand_more</span>
+                        </button>
+
+                        <!-- Custom Dropdown Menu: STRICTLY CLAMPED TO CONTAINER MARGIN & CONTROLLED BY CSS -->
+                        <div id="custom-service-menu" class="hidden absolute left-0 right-0 top-full mt-1.5 w-full max-w-full rounded-xl py-1 z-50 overflow-hidden">
+                            <div class="custom-service-listbox max-h-60 overflow-y-auto overscroll-contain" role="listbox">
+                                @foreach(array_keys($chartData) as $service)
+                                    <div class="custom-service-item px-3.5 py-2.5 text-xs sm:text-sm font-medium cursor-pointer flex items-center justify-between transition-colors truncate" data-value="{{ $service }}">
+                                        <span class="truncate">{{ $service }}</span>
+                                        <span class="material-symbols-outlined check-icon text-[18px] hidden shrink-0 ml-2">check</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1556,21 +1637,21 @@
 </section>
 
 <!-- Peserta Magang Diterima -->
-<section class="max-w-container-max mx-auto px-margin-desktop py-16 w-full">
-<div class="flex flex-col gap-8">
+<section class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop py-10 sm:py-16 w-full">
+<div class="flex flex-col gap-6 sm:gap-8">
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-stack-lg">
     <div class="flex flex-col gap-2">
-        <h2 class="font-headline-lg text-headline-lg text-on-surface">Peserta Diterima</h2>
-        <p class="font-body-md text-body-md text-on-surface-variant">Daftar peserta yang telah resmi diterima di lingkungan Pemerintah Kabupaten Bogor.</p>
+        <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface">Peserta Diterima</h2>
+        <p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant">Daftar peserta yang telah resmi diterima di lingkungan Pemerintah Kabupaten Bogor.</p>
     </div>
-    <a href="{{ route('landing.peserta') }}" class="group inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md font-semibold rounded-lg transition-all border border-outline-variant/30 hover:border-primary shadow-sm hover:shadow">
+    <a href="{{ route('landing.peserta') }}" class="group inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md font-semibold rounded-lg transition-all border border-outline-variant/30 hover:border-primary shadow-sm hover:shadow self-start sm:self-auto">
         <span>Lihat Selengkapnya</span>
         <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
     </a>
 </div>
 
 <div class="bg-surface-container-lowest rounded-xl shadow-ambient overflow-hidden border border-outline-variant/30">
-<div class="overflow-x-auto">
+<div class="overflow-x-auto" style="-webkit-overflow-scrolling: touch;">
 <table class="w-full text-left border-collapse min-w-[1000px]">
 <thead>
     <tr class="bg-surface-container-low text-on-surface-variant font-label-md text-xs uppercase tracking-wider border-b border-outline-variant/30">
@@ -1585,11 +1666,25 @@
 <tbody class="divide-y divide-outline-variant/20 font-body-md text-body-md text-on-surface">
     @forelse($pesertas as $peserta)
     @php
-        $rawDinas = $peserta->dinas->name ?? '-';
-        $dinasFormatted = $rawDinas !== '-' ? \App\Models\Dinas::formatTitleCaseKbbi($rawDinas) : '-';
+        $dinasObj = $peserta->dinas ?: ($peserta->rekrutmen?->dinas ?: ($peserta->permohonanLayanan?->dinas ?: ($peserta->user?->dinas ?? null)));
+        $rawDinas = $dinasObj?->name ?? ($dinasObj?->nama ?? null);
+        if (!$rawDinas && $peserta->dinas_id) {
+            $rawDinas = \App\Models\Dinas::find($peserta->dinas_id)?->name;
+        }
+        if (!$rawDinas) {
+            $rawDinas = $peserta->permohonanLayanan?->tempat_kegiatan ?? ($peserta->tempat_kegiatan ?? ($peserta->user?->instansi_tujuan ?? '-'));
+        }
+        $dinasFormatted = ($rawDinas && $rawDinas !== '-') ? \App\Models\Dinas::formatTitleCaseKbbi($rawDinas) : '-';
 
-        $rawBidang = $peserta->bidang->nama ?? ($peserta->rekrutmen?->bidang?->name ?? '-');
-        if ($rawBidang !== '-') {
+        $bidangObj = $peserta->bidang ?: ($peserta->rekrutmen?->bidang ?: ($peserta->user?->bidang ?? null));
+        $rawBidang = $bidangObj?->nama ?? ($bidangObj?->name ?? null);
+        if (!$rawBidang && $peserta->bidang_id) {
+            $rawBidang = \App\Models\Bidang::find($peserta->bidang_id)?->nama;
+        }
+        if (!$rawBidang) {
+            $rawBidang = $peserta->permohonanLayanan?->bidang_tujuan ?? ($peserta->user?->bidang_tujuan ?? '-');
+        }
+        if ($rawBidang && $rawBidang !== '-') {
             $teksBidang = preg_match('/^bidang\b/i', trim($rawBidang)) ? $rawBidang : 'Bidang ' . $rawBidang;
             $bidangFormatted = \App\Models\Dinas::formatTitleCaseKbbi($teksBidang);
         } else {
@@ -1623,12 +1718,12 @@
         </td>
         <td class="px-6 py-4 align-middle whitespace-nowrap">
             <div class="inline-flex items-center px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/30 text-xs font-semibold text-on-surface">
-                <span>{{ $peserta->tanggal_mulai ? $peserta->tanggal_mulai->format('d M Y') : '-' }}</span>
+                <span>{{ $peserta->tanggal_mulai ? \Carbon\Carbon::parse($peserta->tanggal_mulai)->format('d M Y') : '-' }}</span>
             </div>
         </td>
         <td class="px-6 py-4 align-middle whitespace-nowrap">
             <div class="inline-flex items-center px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant/30 text-xs font-semibold text-on-surface">
-                <span>{{ $peserta->tanggal_selesai ? $peserta->tanggal_selesai->format('d M Y') : '-' }}</span>
+                <span>{{ $peserta->tanggal_selesai ? \Carbon\Carbon::parse($peserta->tanggal_selesai)->format('d M Y') : '-' }}</span>
             </div>
         </td>
         <td class="px-6 py-4 align-middle whitespace-nowrap text-center">
@@ -1663,13 +1758,13 @@
 </section>
 
 <!-- Instansi Tujuan Magang -->
-<section id="instansi-section" class="max-w-container-max mx-auto px-margin-desktop py-16 w-full">
+<section id="instansi-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop py-10 sm:py-16 w-full">
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-stack-lg">
 <div class="flex flex-col gap-2">
-<h2 class="font-headline-lg text-headline-lg text-on-surface">Instansi Tujuan Magang</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Pilih instansi tujuan magang yang sesuai dengan minat Anda. Memprioritaskan instansi dengan kuota yang tersedia.</p>
+<h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface">Instansi Tujuan Magang</h2>
+<p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant">Pilih instansi tujuan magang yang sesuai dengan minat Anda. Memprioritaskan instansi dengan kuota yang tersedia.</p>
 </div>
-<a href="{{ route('landing.instansi') }}" class="group inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md font-semibold rounded-lg transition-all border border-outline-variant/30 hover:border-primary shadow-sm hover:shadow">
+<a href="{{ route('landing.instansi') }}" class="group inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md font-semibold rounded-lg transition-all border border-outline-variant/30 hover:border-primary shadow-sm hover:shadow self-start sm:self-auto">
     <span>Lihat Selengkapnya</span>
     <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
 </a>
@@ -1730,13 +1825,71 @@
 </div>
 
 </section>
+
+<!-- Section: Panduan Layanan Bangga Online -->
+<section id="panduan-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop py-10 sm:py-16 w-full">
+    <!-- Header: Title + Subtitle -->
+    <div class="flex flex-col items-center text-center mb-8 sm:mb-10">
+        <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface dark:text-white">
+            Panduan Layanan Bangga Online
+        </h2>
+        <p class="font-body-md text-xs sm:text-sm md:text-body-md text-on-surface-variant dark:text-slate-300 max-w-2xl mt-2">
+            Simak video panduan tata cara pengajuan permohonan layanan serta petunjuk teknis di Bangga Online Kabupaten Bogor.
+        </p>
+    </div>
+
+    <!-- Card Panduan Video Sesuai Desain Acuan -->
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-surface-container-lowest dark:bg-[#10243d] rounded-2xl md:rounded-3xl p-4 sm:p-8 md:p-10 border border-outline-variant/30 dark:border-slate-800 shadow-level-1 hover:shadow-level-2 transition-all duration-300 reveal-element">
+            
+            <!-- Card Header Details -->
+            <div class="flex flex-col gap-1.5 mb-4 sm:mb-6">
+                <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-primary dark:text-blue-400">
+                    VIDEO PANDUAN PENGGUNA
+                </span>
+                <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-on-surface dark:text-white">
+                    Tutorial Pengajuan Permohonan Layanan
+                </h3>
+                <p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-300">
+                    Panduan langkah demi langkah bagi pemohon dalam mengisi formulir, melengkapi berkas, hingga memantau status permohonan.
+                </p>
+            </div>
+
+            <!-- Video Player / Embed Container (16:9 Aspect Ratio) -->
+            <div class="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-slate-950 border border-outline-variant/20 shadow-md group">
+                <div id="tutorial-video-container" class="w-full h-full">
+                    <iframe class="w-full h-full" 
+                            src="https://www.youtube-nocookie.com/embed/c4fl_0ge0Ek?rel=0" 
+                            title="Tutorial Website Bangga Online Kabupaten Bogor" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen 
+                            loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Action Toolbar Bawah Video -->
+            <div class="mt-4 flex items-center justify-end gap-2 text-xs text-on-surface-variant dark:text-slate-300">
+                <button type="button" onclick="shareTutorialLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container-high transition-colors text-xs font-medium cursor-pointer" title="Bagikan Video">
+                    <span class="material-symbols-outlined text-[16px]">share</span>
+                    <span>Bagikan Tautan</span>
+                </button>
+                <a href="https://www.youtube.com/watch?v=c4fl_0ge0Ek" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors" title="Buka di YouTube">
+                    <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                    <span>Buka di YouTube</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
 @endguest
 @if(isset($userMagang) && $userMagang)
 <!-- Jadwal Masuk Anak Magang di Bidang (Untuk User Diterima) -->
-<section id="jadwal-magang-section" class="max-w-container-max mx-auto px-margin-desktop py-12 w-full">
+<section id="jadwal-magang-section" class="max-w-container-max mx-auto px-4 sm:px-6 md:px-margin-desktop py-8 sm:py-12 w-full">
     <div class="bg-surface-container-lowest rounded-2xl shadow-level-2 border border-outline-variant/30 overflow-hidden reveal-scale">
         <!-- Header Banner -->
-        <div class="bg-[#115cb9] p-8 text-white relative overflow-hidden">
+        <div class="bg-[#115cb9] p-5 sm:p-8 text-white relative overflow-hidden">
             <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
                 <span class="material-symbols-outlined text-[200px]">calendar_month</span>
             </div>
@@ -1747,10 +1900,10 @@
                         Status Peserta: Diterima & Aktif
                     </div>
                     <h2 class="text-2xl md:text-3xl font-extrabold text-white">
-                        Jadwal Masuk Anak Magang — {{ $userMagang->bidang->name ?? ($userMagang->rekrutmen->bidang->name ?? ($userMagang->dinas->name ?? 'Bidang Penempatan')) }}
+                        Jadwal Masuk Anak Magang — {{ $userMagang->bidang->name ?? ($userMagang->rekrutmen?->bidang?->name ?? ($userMagang->dinas->name ?? 'Bidang Penempatan')) }}
                     </h2>
                     <p class="text-white/80 text-sm md:text-base">
-                        {{ $userMagang->dinas->name ?? ($userMagang->rekrutmen->dinas->name ?? 'Pemerintah Kabupaten Bogor') }}
+                        {{ $userMagang->dinas->name ?? ($userMagang->rekrutmen?->dinas?->name ?? 'Pemerintah Kabupaten Bogor') }}
                     </p>
                 </div>
                 
@@ -1819,7 +1972,7 @@
                 <div class="flex flex-col">
                     <span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Periode Magang</span>
                     <span class="text-sm md:text-base font-bold text-on-surface mt-1 whitespace-nowrap">
-                        {{ $userMagang->tanggal_mulai ? $userMagang->tanggal_mulai->format('d M Y') : 'Mulai' }} s.d. {{ $userMagang->tanggal_selesai ? $userMagang->tanggal_selesai->format('d M Y') : 'Selesai' }}
+                        {{ $userMagang->tanggal_mulai ? \Carbon\Carbon::parse($userMagang->tanggal_mulai)->format('d M Y') : 'Mulai' }} s.d. {{ $userMagang->tanggal_selesai ? \Carbon\Carbon::parse($userMagang->tanggal_selesai)->format('d M Y') : 'Selesai' }}
                     </span>
                     <span class="text-xs text-on-surface-variant font-medium">
                         Masa Pelaksanaan Kegiatan
@@ -1835,7 +1988,7 @@
                 <div class="flex flex-col">
                     <span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Rekan Magang Se-Bidang</span>
                     @php
-                        $namaBidang = $userMagang->bidang->name ?? ($userMagang->rekrutmen->bidang->name ?? 'Terkait');
+                        $namaBidang = $userMagang->bidang->name ?? ($userMagang->rekrutmen?->bidang?->name ?? 'Terkait');
                         $teksBidang = preg_match('/^bidang\b/i', trim($namaBidang)) ? $namaBidang : 'Bidang ' . $namaBidang;
                     @endphp
                     <span class="text-xs text-on-surface-variant font-medium">{{ $teksBidang }}</span>
@@ -2715,6 +2868,7 @@
             if (activeServiceText) {
                 activeServiceText.textContent = service;
             }
+            updateCustomServiceCheckmark(service);
             highlightServiceCard(service);
 
             if (serviceStats && serviceStats[service]) {
@@ -2737,14 +2891,86 @@
             }
         }
 
+        // Custom Service Dropdown Handler (Confined strictly to Container Margin)
+        const customServiceDropdown = document.getElementById('custom-service-dropdown');
+        const customServiceBtn = document.getElementById('custom-service-btn');
+        const customServiceMenu = document.getElementById('custom-service-menu');
+        const customServiceLabel = document.getElementById('custom-service-label');
+        const customServiceChevron = document.getElementById('custom-service-chevron');
+        const customServiceItems = document.querySelectorAll('.custom-service-item');
 
+        function updateCustomServiceCheckmark(val) {
+            if (customServiceLabel) {
+                customServiceLabel.textContent = val;
+            }
+            if (customServiceItems) {
+                customServiceItems.forEach(item => {
+                    const check = item.querySelector('.check-icon');
+                    if (item.getAttribute('data-value') === val) {
+                        item.classList.add('is-selected');
+                        if (check) check.classList.remove('hidden');
+                    } else {
+                        item.classList.remove('is-selected');
+                        if (check) check.classList.add('hidden');
+                    }
+                });
+            }
+        }
+
+        if (customServiceBtn && customServiceMenu) {
+            customServiceBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isOpen = !customServiceMenu.classList.contains('hidden');
+                if (isOpen) {
+                    customServiceMenu.classList.add('hidden');
+                    customServiceBtn.setAttribute('aria-expanded', 'false');
+                    if (customServiceChevron) customServiceChevron.classList.remove('rotate-180');
+                } else {
+                    customServiceMenu.classList.remove('hidden');
+                    customServiceBtn.setAttribute('aria-expanded', 'true');
+                    if (customServiceChevron) customServiceChevron.classList.add('rotate-180');
+                }
+            });
+
+            customServiceItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const val = this.getAttribute('data-value');
+                    if (val && serviceSelector) {
+                        serviceSelector.value = val;
+                        serviceSelector.dispatchEvent(new Event('change'));
+                    }
+                    customServiceMenu.classList.add('hidden');
+                    customServiceBtn.setAttribute('aria-expanded', 'false');
+                    if (customServiceChevron) customServiceChevron.classList.remove('rotate-180');
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (customServiceDropdown && !customServiceDropdown.contains(e.target)) {
+                    customServiceMenu.classList.add('hidden');
+                    if (customServiceBtn) customServiceBtn.setAttribute('aria-expanded', 'false');
+                    if (customServiceChevron) customServiceChevron.classList.remove('rotate-180');
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    customServiceMenu.classList.add('hidden');
+                    if (customServiceBtn) customServiceBtn.setAttribute('aria-expanded', 'false');
+                    if (customServiceChevron) customServiceChevron.classList.remove('rotate-180');
+                }
+            });
+        }
 
         // Initialize Services Chart
         if (serviceSelector) {
             currentServiceData = serviceStats[serviceSelector.value];
+            updateCustomServiceCheckmark(serviceSelector.value);
             renderChartsWithData(serviceSelector.value, currentServiceData);
 
             serviceSelector.addEventListener('change', function() {
+                updateCustomServiceCheckmark(this.value);
                 applyServiceFilter(this.value);
             });
         }
@@ -2842,6 +3068,31 @@
         const target = document.getElementById('app-stepper-view-' + appId);
         if (target) {
             target.classList.remove('hidden');
+        }
+    };
+
+    // Video Panduan Handler (Pop-up dinonaktifkan sementara)
+    window.playTutorialVideo = function() {
+        // Notifikasi popup info dinonaktifkan sesuai arahan pengguna
+    };
+
+    window.shareTutorialLink = function() {
+        const url = 'https://www.youtube.com/watch?v=c4fl_0ge0Ek';
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(url).then(() => {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'Tautan video berhasil disalin!',
+                        showConfirmButton: false,
+                        timer: 2500
+                    });
+                } else {
+                    alert('Tautan video berhasil disalin: ' + url);
+                }
+            });
         }
     };
 </script>

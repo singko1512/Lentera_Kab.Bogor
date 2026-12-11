@@ -149,13 +149,16 @@
                 <div class="flex flex-col gap-4">
                     <div class="bg-surface-container-low p-4 rounded-lg flex flex-col gap-1 border border-outline-variant/20">
                         <span class="text-label-md font-label-md text-on-surface-variant">Dinas Tujuan</span>
-                        <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->rekrutmen->dinas->nama ?? '-' }}</span>
+                        <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->dinas?->name ?? ($application->rekrutmen?->dinas?->name ?? ($application->rekrutmen?->dinas?->nama ?? '-')) }}</span>
                     </div>
                     
-                    @if($application->rekrutmen->bidang)
+                    @php
+                        $bidangPlacement = $application->bidang?->name ?? ($application->rekrutmen?->bidang?->name ?? ($application->rekrutmen?->bidang?->nama ?? null));
+                    @endphp
+                    @if($bidangPlacement)
                     <div class="bg-surface-container-low p-4 rounded-lg flex flex-col gap-1 border border-outline-variant/20">
                         <span class="text-label-md font-label-md text-on-surface-variant">Bidang Magang</span>
-                        <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $application->rekrutmen->bidang->nama ?? '-' }}</span>
+                        <span class="text-body-md font-body-md text-on-surface font-semibold">{{ $bidangPlacement }}</span>
                     </div>
                     @endif
                     

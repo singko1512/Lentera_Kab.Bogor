@@ -4,18 +4,14 @@
 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6" x-data="{ previewModalOpen: false, previewUrl: '', previewTitle: '', previewExt: '' }">
     <div class="flex flex-col lg:flex-row gap-6">
         <!-- Kolom Data Pemohon -->
-        <div class="w-full lg:w-2/3">
+        <div class="w-full lg:w-2/3 flex flex-col gap-6">
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-6">
                 <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-2">
                     <h2 class="text-lg font-bold text-gray-800 m-0">Data Pemohon</h2>
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('kesbangpol.layanan.generate_pdf', $layanan->id) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold rounded-full transition-colors shadow-sm" title="Generate & Download Draf Surat Rekomendasi PDF">
-                            <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
-                            Draf Surat (PDF)
-                        </a>
                         <a href="{{ route('kesbangpol.layanan.generate_docx', $layanan->id) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold rounded-full transition-colors shadow-sm" title="Generate & Download Surat Rekomendasi (.docx)">
                             <span class="material-symbols-outlined text-[16px]">description</span>
-                            Generate Surat (.docx)
+                            Unduh Draf Word (.docx)
                         </a>
                         @php
                             $statusKode = strtolower($layanan->statusMaster->kode ?? '');
@@ -150,7 +146,7 @@
                         @endif
                         
                         <div class="font-semibold md:col-span-1">Tanggal Pelaksanaan</div>
-                        <div class="md:col-span-2">{{ \Carbon\Carbon::parse($layanan->tanggal_mulai)->format('d/m/Y') }} s/d {{ \Carbon\Carbon::parse($layanan->tanggal_selesai)->format('d/m/Y') }}</div>
+                        <div class="md:col-span-2">@if($layanan->tanggal_mulai && $layanan->tanggal_selesai){{ \Carbon\Carbon::parse($layanan->tanggal_mulai)->format('d/m/Y') }} s/d {{ \Carbon\Carbon::parse($layanan->tanggal_selesai)->format('d/m/Y') }}@elseif($layanan->tanggal_mulai)Mulai {{ \Carbon\Carbon::parse($layanan->tanggal_mulai)->format('d/m/Y') }}@else-@endif</div>
                         
                         @if($layanan->keterangan)
                             <div class="font-semibold md:col-span-1">Catatan Revisi Kesbangpol</div>
@@ -263,6 +259,7 @@
             </div>
         </div>
         
+        
         <!-- Kolom Aksi Verifikasi & Dokumen Final -->
         <div class="w-full lg:w-1/3 flex flex-col gap-6">
             <!-- Box 1: Draf Surat Rekomendasi Kesbangpol (DOCX & PDF Template) -->
@@ -280,14 +277,59 @@
                     Unduh draf rekomendasi untuk diedit nomor & pejabat, lalu ditandatangani / TTE sebelum diunggah ke Surat Final.
                 </p>
                 <div class="flex flex-col gap-2">
-                    <a href="{{ route('kesbangpol.layanan.generate_docx', $layanan->id) }}" target="_blank" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-blue-300 text-xs font-semibold text-blue-700 bg-white hover:bg-blue-50 transition-colors shadow-xs">
-                        <span class="material-symbols-outlined text-[16px]">description</span>
-                        Unduh Draf Word (.docx)
+                    <a href="{{ route('kesbangpol.layanan.generate_docx', $layanan->id) }}" target="_blank" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs">
+                        <span class="material-symbols-outlined text-[18px]">description</span>
+                        <span>Unduh Draf Word (.docx)</span>
                     </a>
-                    <a href="{{ route('kesbangpol.layanan.generate_pdf', $layanan->id) }}" target="_blank" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-blue-300 text-xs font-semibold text-blue-700 bg-white hover:bg-blue-50 transition-colors shadow-xs">
-                        <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
-                        Unduh Draf PDF (.pdf)
-                    </a>
+                </div>
+
+                <!-- Koreksi Data Memperhatikan, Penanggung Jawab & Tembusan -->
+                <div x-data="{ openMeta: false }" class="mt-3 pt-3 border-t border-blue-200/80">
+                    <button type="button" @click="openMeta = !openMeta" class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white border border-blue-200 hover:border-blue-400 text-xs font-bold text-blue-800 transition-colors">
+                        <span class="flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[16px]">edit_document</span>
+                            Sesuaikan Dasar Surat, Penanggung Jawab & Tembusan
+                        </span>
+                        <span class="material-symbols-outlined text-[18px] transition-transform" :class="openMeta ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+
+                    <form x-show="openMeta" x-cloak action="{{ route('kesbangpol.layanan.update_surat_meta', $layanan->id) }}" method="POST" class="mt-3 p-3.5 bg-white rounded-xl border border-blue-200 flex flex-col gap-2.5">
+                        @csrf
+                        @method('PUT')
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Jabatan Penandatangan Surat Pengajuan</label>
+                            <input type="text" name="penandatangan_jabatan" value="{{ $layanan->penandatangan_jabatan ?? '' }}" placeholder="Misal: Dekan Fakultas Ekonomi Univ. Pakuan / Kepala SMK..." class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs py-1.5 px-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Nama Penandatangan (Penanggung Jawab)</label>
+                            <input type="text" name="penandatangan_nama" value="{{ $layanan->penandatangan_nama ?? '' }}" placeholder="Misal: Dr. RETNO MARTANTI, SE., M.Si" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs py-1.5 px-2.5">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-700 mb-1">Nomor Surat Dasar</label>
+                                <input type="text" name="nomor_surat_pengantar" value="{{ $layanan->nomor_surat_pengantar ?? '' }}" placeholder="Misal: 824/WD.1/FEB-UP/VII/2026" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs py-1.5 px-2.5">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-700 mb-1">Tanggal Surat Dasar</label>
+                                <input type="date" name="tanggal_surat_pengantar" value="{{ $layanan->tanggal_surat_pengantar ? $layanan->tanggal_surat_pengantar->format('Y-m-d') : '' }}" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs py-1.5 px-2.5">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Perihal Surat Dasar</label>
+                            <input type="text" name="perihal_surat_pengantar" value="{{ $layanan->perihal_surat_pengantar ?? '' }}" placeholder="Misal: Permohonan Izin Penelitian / Magang" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs py-1.5 px-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Tembusan Instansi (poin 4 dst., 1 per baris)</label>
+                            <textarea name="tembusan_surat" rows="2" placeholder="Kosongkan untuk otomatis dari Jabatan Penandatangan, atau isi misal: Yth. Dekan Fakultas..." class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs py-1.5 px-2.5">{{ $layanan->tembusan_surat ?? '' }}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Dasar Surat Tambahan di Memperhatikan (Opsional, 1 per baris)</label>
+                            <textarea name="memperhatikan_tambahan" rows="2" placeholder="Misal surat Kemendagri / DPMPTSP Jabar (untuk Penelitian Instansi)..." class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs py-1.5 px-2.5">{{ $layanan->memperhatikan_tambahan ?? '' }}</textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2 px-3 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-xs font-bold transition-colors">
+                            Simpan Data Draf Surat
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -327,10 +369,16 @@
                                     <span class="text-gray-500">Waktu Unggah:</span>
                                     <span class="font-semibold text-gray-800">{{ $layanan->surat_final_diunggah_pada ? $layanan->surat_final_diunggah_pada->format('d M Y, H:i') . ' WIB' : '-' }}</span>
                                 </div>
-                                @if(!empty($layanan->suratRekomendasi->nomor_surat))
+                                @php
+                                    $displayNomorSurat = $layanan->suratRekomendasi->nomor_surat ?? '';
+                                    if ($displayNomorSurat && preg_match('/\b433\b/', $displayNomorSurat)) {
+                                        $displayNomorSurat = preg_replace('/\b433\b/', (string)\App\Services\SuratTemplateService::getSequentialNumber($layanan), $displayNomorSurat);
+                                    }
+                                @endphp
+                                @if(!empty($displayNomorSurat))
                                 <div class="flex justify-between items-center">
                                     <span class="text-gray-500">Nomor Surat:</span>
-                                    <span class="font-semibold text-gray-800">{{ $layanan->suratRekomendasi->nomor_surat }}</span>
+                                    <span class="font-semibold text-gray-800">{{ $displayNomorSurat }}</span>
                                 </div>
                                 @endif
                             </div>
@@ -351,7 +399,7 @@
                                     @csrf
                                     <div>
                                         <label class="block text-xs font-bold text-gray-700 mb-1">Nomor Surat Baru (Opsional)</label>
-                                        <input type="text" name="nomor_surat" value="{{ $layanan->suratRekomendasi->nomor_surat ?? '' }}" placeholder="Contoh: 000.1.5/123/Bakesbangpol/{{ date('Y') }}" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs shadow-sm py-1.5 px-3">
+                                        <input type="text" name="nomor_surat" value="{{ $layanan->suratRekomendasi->nomor_surat ?? '' }}" placeholder="Contoh: 000.9.2 / 1 - Wasnas" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs shadow-sm py-1.5 px-3">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-gray-700 mb-1">File PDF Surat Final Baru <span class="text-red-500">*</span></label>
@@ -381,7 +429,7 @@
                             @csrf
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 mb-1">Nomor Surat Resmi (Opsional)</label>
-                                <input type="text" name="nomor_surat" value="{{ $layanan->suratRekomendasi->nomor_surat ?? '' }}" placeholder="Contoh: 000.1.5/{{ $layanan->id }}/Bakesbangpol/{{ date('Y') }}" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs shadow-sm py-1.5 px-3">
+                                <input type="text" name="nomor_surat" value="{{ $layanan->suratRekomendasi->nomor_surat ?? '' }}" placeholder="Contoh: 000.9.2 / {{ \App\Services\SuratTemplateService::getSequentialNumber($layanan) }} - Wasnas" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary text-xs shadow-sm py-1.5 px-3">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 mb-1">Upload Surat Final (PDF Bertandatangan) <span class="text-red-500">*</span></label>
@@ -461,7 +509,7 @@
                         <div id="surat_field" class="{{ in_array($currentKode, ['disetujui', 'selesai', 'menunggu_verifikasi']) ? '' : 'hidden' }} flex flex-col gap-3">
                             <div>
                                 <label class="block text-sm font-bold text-gray-700 mb-2">Nomor Surat Rekomendasi (Opsional)</label>
-                                <input type="text" name="nomor_surat" value="{{ $layanan->suratRekomendasi->nomor_surat ?? '' }}" placeholder="Contoh: 000.1.5/{{ $layanan->id }}/Bakesbangpol/{{ date('Y') }}" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 shadow-sm text-sm">
+                                <input type="text" name="nomor_surat" value="{{ $layanan->suratRekomendasi->nomor_surat ?? '' }}" placeholder="Contoh: 000.9.2 / {{ \App\Services\SuratTemplateService::getSequentialNumber($layanan) }} - Wasnas" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 shadow-sm text-sm">
                                 <p class="mt-1 text-xs text-gray-500">Biarkan kosong untuk menggunakan format default, atau isi manual sesuai penomoran buku kendali Kesbangpol.</p>
                             </div>
 
@@ -492,6 +540,90 @@
             </div>
         </div>
     </div>
+
+
+    <!-- Kartu Verifikasi & Pembuatan Akun Peserta Kolektif (Full Width 100%) -->
+@if(!empty($layanan->file_daftar_peserta) || !empty($pesertaKolektif))
+            <!-- Kartu Verifikasi & Pembuatan Akun Peserta Kolektif -->
+            <div class="bg-white rounded-xl shadow-sm border border-emerald-300 overflow-hidden">
+                <div class="bg-emerald-50/90 px-6 py-4 border-b border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">groups</span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-emerald-950">Verifikasi Peserta Jalur Kolektif</h3>
+                            <p class="text-xs text-emerald-800">{{ count($pesertaKolektif ?? []) }} peserta terbaca dari berkas Excel pendaftaran.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="{{ route('berkas.preview', [$layanan->id, 'file_daftar_peserta']) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-emerald-300 text-emerald-800 rounded-lg text-xs font-bold hover:bg-emerald-50 transition-colors shadow-2xs">
+                            <span class="material-symbols-outlined text-[15px]">download</span>
+                            <span>Unduh Excel Asli</span>
+                        </a>
+                        <form action="{{ route('kesbangpol.layanan.generate_kolektif_accounts', $layanan->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin memverifikasi dan membuat/mensinkronkan akun seluruh peserta di dalam file Excel ini?');">
+                            @csrf
+                            <button type="submit" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold shadow-xs transition-colors">
+                                <span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+                                <span>Verifikasi & Buat Akun Peserta</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                                    <th class="py-2.5 px-3">No</th>
+                                    <th class="py-2.5 px-3">Nama Lengkap</th>
+                                    <th class="py-2.5 px-3">Email (Username)</th>
+                                    <th class="py-2.5 px-3">NIK</th>
+                                    <th class="py-2.5 px-3">No WhatsApp</th>
+                                    <th class="py-2.5 px-3">Asal Kampus / Sekolah</th>
+                                    <th class="py-2.5 px-3 text-center">Status Akun</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                @forelse($pesertaKolektif ?? [] as $idx => $p)
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="py-2.5 px-3 text-slate-500 font-semibold">{{ $idx + 1 }}</td>
+                                    <td class="py-2.5 px-3 font-bold text-slate-900">{{ $p['nama'] }}</td>
+                                    <td class="py-2.5 px-3 text-primary">{{ $p['email'] }}</td>
+                                    <td class="py-2.5 px-3 font-mono text-[11px]">{{ $p['nik'] ?: '-' }}</td>
+                                    <td class="py-2.5 px-3">{{ $p['no_hp'] ?: '-' }}</td>
+                                    <td class="py-2.5 px-3">{{ $p['asal_instansi'] ?: '-' }}</td>
+                                    <td class="py-2.5 px-3 text-center">
+                                        @if(!empty($p['is_account_created']))
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                                Aktif Terdaftar
+                                            </span>
+                                        @else
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                                Belum Digenerate
+                                            </span>
+                                        @endif
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="7" class="py-6 text-center text-slate-400">Belum ada baris peserta terbaca dari berkas Excel.</td>
+                                </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-4 p-3.5 bg-emerald-50/80 rounded-lg border border-emerald-200 flex items-start gap-2.5 text-[11px] text-emerald-950 leading-relaxed">
+                        <span class="material-symbols-outlined text-emerald-600 text-[18px] shrink-0 mt-0.5">verified_user</span>
+                        <div>
+                            <strong>Akun Langsung Aktif (Tanpa Perlu Kirim / Verifikasi Email):</strong> Seluruh peserta jalur kolektif yang dibuatkan akunnya langsung berstatus <strong>Aktif</strong> (`email_verified_at` terisi) dan dapat langsung login di portal Lentera menggunakan <strong>Email</strong> dan <strong>Kata Sandi</strong> mereka tanpa perlu menunggu email aktivasi. Peserta dapat memperbarui profil dan sandi masing-masing secara mandiri setelah login.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
 
     <!-- Smart Preview Modal -->
     <div x-show="previewModalOpen" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">

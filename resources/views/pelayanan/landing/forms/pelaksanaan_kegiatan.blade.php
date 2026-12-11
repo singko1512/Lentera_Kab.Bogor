@@ -238,15 +238,36 @@
 </div>
 <div class="flex flex-col gap-stack-sm md:col-span-2">
 <label class="font-label-md text-label-md text-on-surface">Jumlah Peserta <span class="text-error">*</span></label>
-<div class="flex gap-4 mt-1">
+<div class="flex flex-wrap items-center gap-4 mt-1">
     <label class="flex items-center gap-2 cursor-pointer">
         <input type="radio" name="jumlah_peserta" value="Individu (1 Orang)" class="text-secondary focus:ring-secondary" checked onchange="togglePeserta(this.value)">
         <span class="font-body-md text-body-md text-on-surface">Individu (1 Orang)</span>
     </label>
     <label class="flex items-center gap-2 cursor-pointer">
         <input type="radio" name="jumlah_peserta" value="Kelompok (> 1 Orang)" class="text-secondary focus:ring-secondary" onchange="togglePeserta(this.value)">
-        <span class="font-body-md text-body-md text-on-surface">Kelompok (Lebih dari 1 Orang)</span>
+        <span class="font-body-md text-body-md text-on-surface">Kelompok (2 - 20 Orang)</span>
     </label>
+    <label class="flex items-center gap-2 cursor-pointer">
+        <input type="radio" name="jumlah_peserta" value="Kolektif" class="text-secondary focus:ring-secondary" onchange="togglePeserta(this.value)">
+        <span class="font-body-md text-body-md text-on-surface">Kolektif (> 20 Orang)</span>
+    </label>
+</div>
+
+<!-- Info & Unduh Template Kolektif yang Ramping (Tidak Merusak Layout Form) -->
+<div id="container-info-kolektif" style="display: none;" class="mt-2.5 p-3.5 rounded-lg border border-primary/20 bg-primary/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+    <div class="flex items-start gap-2.5 text-on-surface">
+        <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+        <div>
+            <span class="font-semibold text-primary block text-xs">Catatan Pendaftaran Kolektif:</span>
+            <p class="text-on-surface-variant text-xs leading-relaxed mt-0.5">
+                Pilihan ini digunakan jika jumlah peserta <strong>lebih dari 20 orang</strong>. Anda cukup mengunduh format Excel di samping, mengisi data seluruh peserta, lalu mengunggahnya pada <strong>Langkah 3 (Dokumen Persyaratan)</strong> tanpa perlu menginput satu per satu di website.
+            </p>
+        </div>
+    </div>
+    <a href="{{ route('layanan.download_template_kolektif') }}?v={{ time() }}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary font-semibold text-xs hover:opacity-90 transition-opacity shadow-xs shrink-0 self-start sm:self-center">
+        <span class="material-symbols-outlined text-[15px]">download</span>
+        <span>Unduh Format Excel</span>
+    </a>
 </div>
 </div>
 
@@ -257,7 +278,7 @@
             <span class="material-symbols-outlined text-secondary text-[20px]">group</span>
             Jumlah Pendaftar (Termasuk Perwakilan) <span class="text-error">*</span>
         </label>
-        <p class="font-caption text-caption text-on-surface-variant mt-0.5">Tentukan total pendaftar dalam kelompok (minimal 2 orang)</p>
+        <p class="font-caption text-caption text-on-surface-variant mt-0.5">Tentukan total pendaftar dalam kelompok (2 s.d. 20 orang. Jika lebih dari 20 orang, gunakan opsi Kolektif)</p>
     </div>
     <div class="flex items-center gap-3">
         <div class="inline-flex items-center bg-surface-bright border-2 border-outline-variant rounded-xl overflow-hidden shadow-sm">
@@ -324,7 +345,12 @@
         <option value="" disabled>Saat ini belum ada instansi yang membuka kuota penerimaan</option>
     @endforelse
 </select>
+@include('pelayanan.landing.forms.partials.instansi_vertikal_toggle')
 <div id="dinas-quota-warning" class="hidden"></div>
+<p class="text-xs text-primary mt-1.5 flex items-start gap-1.5 bg-primary/5 p-2 rounded-lg border border-primary/20">
+    <span class="material-symbols-outlined text-[16px] shrink-0 text-primary mt-0.5">help</span>
+    <span><strong>Catatan Pemilihan Instansi:</strong> Untuk lokasi di desa/kelurahan, pilih <strong>Kecamatan</strong> wilayah tersebut. Untuk lokasi di <strong>Rumah Sakit / RSUD, Puskesmas, atau Posyandu</strong>, silakan pilih <strong>DINAS KESEHATAN</strong>. Nama spesifik Rumah Sakit / Puskesmas / Desa dicantumkan pada kolom <strong>Keterangan Tambahan</strong>.</span>
+</p>
 <p class="text-xs text-on-surface-variant mt-1.5 flex items-center gap-1.5 text-secondary">
     <span class="material-symbols-outlined text-[15px]">info</span>
     <span>Hanya menampilkan instansi yang aktif membuka kuota. Kuota instansi yang Anda pilih akan langsung terpotong otomatis saat permohonan dikirim.</span>
@@ -355,24 +381,46 @@
 <input type="file" name="file_surat_permohonan" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required>
 <span class="material-symbols-outlined text-4xl text-secondary mx-auto">draft</span>
 <span class="font-label-md text-label-md text-primary mt-2">Surat Permohonan yang Ditujukan kepada Kepala Badan Kesbangpol</span>
-<span class="font-caption text-caption text-outline">Format file: PDF. Wajib *</span>
+<span class="font-caption text-caption text-outline">Format file: PDF. Maks 10 MB. Wajib *</span>
 </label>
 <label class="flex flex-col gap-stack-sm p-4 border-2 border-dashed border-outline-variant rounded-xl bg-surface-bright hover:bg-surface-container-low transition-colors text-center cursor-pointer relative overflow-hidden">
 <input type="file" name="file_surat_lokasi" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required>
 <span class="material-symbols-outlined text-4xl text-secondary mx-auto">assignment</span>
 <span class="font-label-md text-label-md text-primary mt-2">Surat dari Lokasi Kegiatan</span>
-<span class="font-caption text-caption text-outline">Surat harus memiliki bukti tanda terima koordinasi berupa paraf atau tanda tangan yang dibubuhi cap/stempel. Format file: PDF. Wajib *</span>
+<span class="font-caption text-caption text-outline">Surat harus memiliki bukti tanda terima koordinasi berupa paraf atau tanda tangan yang dibubuhi cap/stempel. Format file: PDF. Maks 10 MB. Wajib *</span>
 </label>
 <label class="flex flex-col gap-stack-sm p-4 border-2 border-dashed border-outline-variant rounded-xl bg-surface-bright hover:bg-surface-container-low transition-colors text-center cursor-pointer relative overflow-hidden md:col-span-2">
 <input type="file" name="file_proposal" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required>
 <span class="material-symbols-outlined text-4xl text-secondary mx-auto">menu_book</span>
 <span class="font-label-md text-label-md text-primary mt-2">Proposal / Lampiran Pelaksanaan Kegiatan</span>
-<span class="font-caption text-caption text-outline">Format file: PDF. Wajib *</span>
+<span class="font-caption text-caption text-outline">Format file: PDF. Maks 10 MB. Wajib *</span>
 </label>
+<!-- Upload Berkas Excel Kolektif (Hanya muncul jika memilih Kolektif) -->
+<div id="container-upload-kolektif" style="display: none;" class="flex flex-col gap-stack-sm md:col-span-2">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <label class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+            <span>Berkas Rekapitulasi Peserta Kolektif (.xlsx / .xls) <span class="text-error">*</span></span>
+        </label>
+        <a href="{{ route('layanan.download_template_kolektif') }}?v={{ time() }}" class="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[15px]">download</span>
+            <span>Unduh Format Excel</span>
+        </a>
+    </div>
+    <p class="font-caption text-caption text-on-surface-variant">
+        Khusus pendaftaran peserta lebih dari 20 orang. Lampirkan berkas Excel yang telah diisi lengkap dengan data seluruh anggota.
+    </p>
+    <label class="flex flex-col gap-stack-sm p-6 border-2 border-dashed border-outline-variant rounded-xl bg-surface-bright hover:bg-surface-container-low transition-colors text-center cursor-pointer relative overflow-hidden">
+        <input type="file" id="file_daftar_peserta" name="file_daftar_peserta" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+        <span class="material-symbols-outlined text-4xl text-primary mx-auto">upload_file</span>
+        <span class="font-label-md text-label-md text-primary mt-2 file-name-display" id="label-file-kolektif">Pilih atau Seret Berkas Excel (.xlsx, .xls)</span>
+        <span class="font-caption text-caption text-outline">Format file: XLSX, XLS, CSV. Maksimal 2 MB. Wajib untuk Pendaftaran Kolektif *</span>
+    </label>
+</div>
+@include('pelayanan.landing.forms.partials.surat_pengantar_meta')
 <div class="flex flex-col gap-stack-sm md:col-span-2 mt-4">
-<label class="font-label-md text-label-md text-on-surface">Keterangan</label>
+<label class="font-label-md text-label-md text-on-surface">Keterangan Tambahan (Termasuk Lokasi Desa / Kelurahan)</label>
 <p class="font-caption text-caption text-on-surface-variant">Diisi apabila terdapat informasi tambahan yang perlu disampaikan.</p>
-<textarea name="keterangan" class="rounded-lg border-outline-variant bg-surface-bright focus:border-secondary focus:ring focus:ring-secondary/20 font-body-md text-body-md p-3 text-on-surface min-h-[100px]" placeholder="Tambahkan keterangan lain jika diperlukan"></textarea>
+<textarea name="keterangan" class="rounded-lg border-outline-variant bg-surface-bright focus:border-secondary focus:ring focus:ring-secondary/20 font-body-md text-body-md p-3 text-on-surface min-h-[100px]" placeholder="Contoh: Lokasi kegiatan bertempat di Desa Bojonggede RT 01/RW 04, atau catatan penting lainnya..."></textarea>
 </div>
 </div>
 </div>
@@ -746,6 +794,15 @@
     // Handle Form Submit
     form.addEventListener('submit', function(e) {
         e.preventDefault();
+
+        const checkedPeserta = document.querySelector('input[name="jumlah_peserta"]:checked');
+        const isKolektif = checkedPeserta && checkedPeserta.value.includes('Kolektif');
+        const fileDaftarPeserta = document.getElementById('file_daftar_peserta');
+        if (isKolektif && (!fileDaftarPeserta || !fileDaftarPeserta.files || !fileDaftarPeserta.files.length)) {
+            alert('Pendaftaran jalur Kolektif wajib mengunggah berkas formulir Excel yang telah diisi pada Dokumen Persyaratan.');
+            if (fileDaftarPeserta) fileDaftarPeserta.focus();
+            return;
+        }
         
         const btnSubmit = document.getElementById('btn-submit');
         const originalText = btnSubmit.innerHTML;
@@ -890,45 +947,72 @@
         }
     }
 
-    function togglePeserta(value) {
+            function togglePeserta(value) {
         const containerJumlahKelompok = document.getElementById('container-jumlah-kelompok');
         const containerDynamicAnggota = document.getElementById('container-dynamic-anggota');
-        const atasNamaInput = document.querySelector('input[name="atas_nama"]');
-        const labelAtasNama = document.getElementById('label-atas-nama') || (atasNamaInput ? atasNamaInput.parentElement.querySelector('label') : null);
+        const containerInfoKolektif = document.getElementById('container-info-kolektif');
+        const containerUploadKolektif = document.getElementById('container-upload-kolektif');
+        const fileDaftarPeserta = document.getElementById('file_daftar_peserta');
+        const inputJumlah = document.getElementById('input-jumlah-anggota');
 
-        if (value && value.includes('Kelompok')) {
+        if (value && value.includes('Kolektif')) {
+            // Sembunyikan kelompok (agar form tidak bertambah kolom anggota)
+            if (containerJumlahKelompok) containerJumlahKelompok.style.display = 'none';
+            if (containerDynamicAnggota) {
+                containerDynamicAnggota.style.display = 'none';
+                containerDynamicAnggota.innerHTML = '';
+            }
+            // Tampilkan tombol unduh template & upload pada langkah 3
+            if (containerInfoKolektif) containerInfoKolektif.style.display = 'flex';
+            if (containerUploadKolektif) containerUploadKolektif.style.display = 'flex';
+            if (fileDaftarPeserta) fileDaftarPeserta.required = true;
+        } else if (value && value.includes('Kelompok')) {
+            if (containerInfoKolektif) containerInfoKolektif.style.display = 'none';
+            if (containerUploadKolektif) containerUploadKolektif.style.display = 'none';
+            if (fileDaftarPeserta) fileDaftarPeserta.required = false;
+
             if (containerJumlahKelompok) {
                 containerJumlahKelompok.style.display = 'flex';
             }
             if (containerDynamicAnggota) {
                 containerDynamicAnggota.style.display = 'flex';
             }
-            if (labelAtasNama) {
-                labelAtasNama.innerHTML = 'Nama Perwakilan / Ketua Kelompok <span class="text-error">*</span>';
-            }
-            if (atasNamaInput) {
-                atasNamaInput.placeholder = 'Masukkan nama perwakilan / ketua kelompok';
-            }
-            const inputJumlah = document.getElementById('input-jumlah-anggota');
-            const count = inputJumlah ? (parseInt(inputJumlah.value) || 2) : 2;
+
+            let count = inputJumlah ? (parseInt(inputJumlah.value) || 2) : 2;
+            if (count < 2) count = 2;
+            if (inputJumlah) inputJumlah.value = count;
             if (typeof renderDynamicAnggota === 'function') {
                 renderDynamicAnggota(count);
             }
         } else {
+            // Individu: Form bersih, tetap standar
+            if (containerInfoKolektif) containerInfoKolektif.style.display = 'none';
+            if (containerUploadKolektif) containerUploadKolektif.style.display = 'none';
+            if (fileDaftarPeserta) fileDaftarPeserta.required = false;
+
             if (containerJumlahKelompok) {
                 containerJumlahKelompok.style.display = 'none';
             }
             if (containerDynamicAnggota) {
                 containerDynamicAnggota.style.display = 'none';
-            }
-            if (labelAtasNama) {
-                labelAtasNama.innerHTML = 'Atas Nama <span class="text-error">*</span>';
-            }
-            if (atasNamaInput) {
-                atasNamaInput.placeholder = 'Masukkan atas nama';
+                containerDynamicAnggota.innerHTML = '';
             }
         }
-        updateRealtimeDinasKuota();
+        if (typeof updateRealtimeDinasKuota === 'function') {
+            updateRealtimeDinasKuota();
+        }
+    }
+
+    const inputKolektif = document.getElementById('file_daftar_peserta');
+    if (inputKolektif) {
+        inputKolektif.addEventListener('change', function() {
+            const display = document.getElementById('label-file-kolektif');
+            if (display && this.files && this.files.length) {
+                display.textContent = 'Berkas dipilih: ' + this.files[0].name;
+                display.classList.remove('text-primary');
+                display.classList.add('text-secondary', 'font-bold');
+            }
+        });
     }
 </script>
 

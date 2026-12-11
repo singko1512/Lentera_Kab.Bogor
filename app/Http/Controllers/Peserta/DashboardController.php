@@ -87,7 +87,12 @@ class DashboardController extends Controller
         ->get();
 
         $userApplications = \App\Models\PermohonanLayanan::with(['jenisLayanan', 'statusMaster', 'dinas', 'magangApplication.bidang', 'magangApplication.rekrutmen.bidang'])
-            ->where('user_id', $user->id)
+            ->where(function($q) use ($user) {
+                $q->where('user_id', $user->id)
+                  ->orWhereHas('magangApplications', function($mq) use ($user) {
+                      $mq->where('user_id', $user->id);
+                  });
+            })
             ->orderBy('created_at', 'desc')
             ->get();
 

@@ -168,11 +168,11 @@
 
     <!-- Navbar -->
     <nav class="site-nav">
-        <div class="container-fluid d-flex justify-content-between align-items-center" style="max-width: 1280px; padding-left: 40px; padding-right: 40px; margin: 0 auto;">
-            <a href="{{ route('home') }}" class="nav-brand">
-                <img src="{{ asset('assets/images/logo_bakesbangpol_2026.png') }}" alt="Logo Bakesbangpol Kabupaten Bogor" style="height: 54px; width: auto; object-fit: contain; margin-right: 0.65rem;">
-                <div class="nav-brand-text">
-                    <strong>Bangga Online Kab Bogor</strong>
+        <div class="container-fluid d-flex flex-nowrap justify-content-between align-items-center px-2.5 px-sm-4 px-md-5" style="max-width: 1280px; margin: 0 auto;">
+            <a href="{{ route('home') }}" class="nav-brand" style="min-width: 0; flex-shrink: 1;">
+                <img src="{{ asset('assets/images/logo_bakesbangpol_2026.png') }}" alt="Logo Bakesbangpol Kabupaten Bogor" style="height: 50px; width: auto; object-fit: contain; margin-right: 0.5rem; flex-shrink: 0;">
+                <div class="nav-brand-text" style="min-width: 0; overflow: hidden;">
+                    <strong class="text-truncate">Bangga Online<span class="d-none d-md-inline"> Kab Bogor</span></strong>
                     <span>Layanan Integrasi Izin Riset, Magang & Rekomendasi Kabupaten Bogor</span>
                 </div>
             </a>
@@ -203,16 +203,22 @@
                         <span>Instansi Tujuan</span>
                     </a>
                 </li>
+                <li><span class="nav-divider">|</span></li>
+                <li>
+                    <a href="{{ route('home') }}#panduan-section" class="nav-center-link" data-nav-target="panduan-section">
+                        <span>Panduan</span>
+                    </a>
+                </li>
             </ul>
             @endguest
 
-            <ul class="nav-links d-flex align-items-center gap-2.5">
+            <ul class="nav-links d-flex align-items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
 
 
                 <!-- Light / Dark Mode Toggle Button (Outside, round button) -->
                 <li>
-                    <button id="theme-toggle" class="nav-blue-glow-btn p-0 d-flex align-items-center justify-content-center border-0" type="button" aria-label="Toggle theme" style="width: 38px; height: 38px; border-radius: 50% !important; background: var(--border); color: var(--text-muted); outline: none; box-shadow: none; text-decoration: none !important;">
-                        <span id="theme-toggle-icon" class="material-symbols-outlined" style="font-size: 20px; text-decoration: none !important; border-bottom: 0 !important;">dark_mode</span>
+                    <button id="theme-toggle" class="nav-blue-glow-btn btn-nav-icon p-0 d-flex align-items-center justify-content-center border-0" type="button" aria-label="Toggle theme" style="border-radius: 50% !important; background: var(--border); color: var(--text-muted); outline: none; box-shadow: none; text-decoration: none !important;">
+                        <span id="theme-toggle-icon" class="material-symbols-outlined" style="font-size: 18px; text-decoration: none !important; border-bottom: 0 !important;">dark_mode</span>
                     </button>
                     <script>
                         (function() {
@@ -231,17 +237,23 @@
                 @if(auth()->check())
                     <!-- Burger Toggle Button (For Sidebar Menu, only shown when logged in) -->
                     <li>
-                        <button class="nav-blue-glow-btn p-0 d-flex align-items-center justify-content-center border-0 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#userMenu" aria-label="Toggle menu" style="width: 38px; height: 38px; border-radius: 50% !important; color: var(--text); outline: none; box-shadow: none; text-decoration: none !important;">
-                            <i class="fa-solid fa-bars fs-5" style="text-decoration: none !important;"></i>
+                        <button class="nav-blue-glow-btn btn-nav-icon p-0 d-flex align-items-center justify-content-center border-0 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#userMenu" aria-label="Toggle menu" style="border-radius: 50% !important; color: var(--text); outline: none; box-shadow: none; text-decoration: none !important;">
+                            <i class="fa-solid fa-bars fs-6 fs-sm-5" style="text-decoration: none !important;"></i>
                             <span id="burger-notif-dot" class="position-absolute bg-danger border border-white dark:border-slate-900 rounded-circle {{ $unreadNotifCount > 0 ? '' : 'd-none' }}" style="top: 2px; right: 2px; width: 10px; height: 10px; animation: pulse-red 2s infinite;"></span>
                         </button>
                     </li>
                 @else
                     <!-- Login Button (For Guest, shown outside on navbar) -->
                     <li>
-                        <a href="{{ route('login.form') }}" class="nav-center-link nav-blue-glow-btn px-3 py-1.5" style="font-size: 0.88rem;">
-                            <i class="fa-solid fa-lock"></i> Login
+                        <a href="{{ route('login.form') }}" class="nav-center-link nav-blue-glow-btn px-2.5 py-1 sm:px-3 sm:py-1.5" style="font-size: 0.82rem;">
+                            <i class="fa-solid fa-lock"></i> <span>Login</span>
                         </a>
+                    </li>
+                    <!-- Mobile Hamburger Menu Button for Guest -->
+                    <li class="d-md-none">
+                        <button class="nav-blue-glow-btn btn-nav-icon p-0 d-flex align-items-center justify-content-center border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#guestMenu" aria-label="Buka menu navigasi mobile" style="border-radius: 50% !important; color: var(--text); outline: none; box-shadow: none;">
+                            <i class="fa-solid fa-bars fs-6 fs-sm-5"></i>
+                        </button>
                     </li>
                 @endif
             </ul>
@@ -287,7 +299,7 @@
                     <i class="fa-solid fa-chevron-right text-muted" style="font-size: 0.8rem;"></i>
                 </button>
 
-                @if(auth()->user()->role === 'user')
+                @if(in_array(auth()->user()->role, ['user', 'peserta']))
                     @php
                         $isPesertaAccepted = \App\Models\MagangApplication::where('user_id', auth()->id())
                             ->whereIn('status', ['diterima', 'aktif'])
@@ -356,7 +368,65 @@
             </div>
         </div>
     </div>
+    @endif
 
+    @guest
+    <!-- Sidebar Drawer (Off-canvas for Guest Mobile Navigation) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="guestMenu" style="max-width: 320px; background-color: var(--bg);">
+        <div class="offcanvas-header border-0 pb-2">
+            <div class="d-flex align-items-center gap-2">
+                <img src="{{ asset('assets/images/logo_bakesbangpol_2026.png') }}" alt="Logo Bakesbangpol" style="height: 38px; width: auto; object-fit: contain;">
+                <strong style="color: var(--dark); font-size: 0.95rem;">Bangga Online</strong>
+            </div>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-4 pt-2">
+            <p class="text-muted small mb-3">Layanan Integrasi Izin Riset, Magang & Rekomendasi Kabupaten Bogor</p>
+            
+            <div class="d-flex flex-column gap-2 mb-4">
+                <a href="{{ route('home') }}" class="d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none" style="color: var(--text); background: var(--bg); border: 1px solid var(--border);">
+                    <span class="d-flex align-items-center gap-2.5 font-semibold text-sm">
+                        <i class="fa-solid fa-house text-primary"></i> Beranda
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-muted small"></i>
+                </a>
+
+                <a href="{{ route('landing.instansi') }}" class="d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none" style="color: var(--text); background: var(--bg); border: 1px solid var(--border);">
+                    <span class="d-flex align-items-center gap-2.5 font-semibold text-sm">
+                        <i class="fa-solid fa-building text-primary"></i> Instansi Tujuan
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-muted small"></i>
+                </a>
+
+                <a href="{{ route('landing.peserta') }}" class="d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none" style="color: var(--text); background: var(--bg); border: 1px solid var(--border);">
+                    <span class="d-flex align-items-center gap-2.5 font-semibold text-sm">
+                        <i class="fa-solid fa-users text-primary"></i> Daftar Peserta
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-muted small"></i>
+                </a>
+
+                <a href="{{ route('landing.statistik_instansi') }}" class="d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none" style="color: var(--text); background: var(--bg); border: 1px solid var(--border);">
+                    <span class="d-flex align-items-center gap-2.5 font-semibold text-sm">
+                        <i class="fa-solid fa-chart-pie text-primary"></i> Rekap Statistik
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-muted small"></i>
+                </a>
+            </div>
+
+            <!-- Login / Register Buttons -->
+            <div class="mt-auto pt-3 border-top d-flex flex-column gap-2">
+                <a href="{{ route('login.form') }}" class="btn btn-primary w-100 py-2.5 rounded-3 d-flex align-items-center justify-content-center gap-2 fw-semibold" style="font-size: 0.92rem;">
+                    <i class="fa-solid fa-lock"></i> Masuk / Login
+                </a>
+                <a href="{{ route('register') }}" class="btn btn-outline-secondary w-100 py-2.5 rounded-3 d-flex align-items-center justify-content-center gap-2 fw-semibold" style="font-size: 0.92rem; border-color: var(--border); color: var(--text);">
+                    <i class="fa-solid fa-user-plus"></i> Buat Akun Baru
+                </a>
+            </div>
+        </div>
+    </div>
+    @endguest
+
+    @if(auth()->check())
     <!-- Notification Modal -->
     <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">

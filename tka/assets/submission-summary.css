@@ -1,0 +1,198 @@
+.user-portal .submit-confirm-dialog {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 760px);
+    max-height: min(90vh, 760px);
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.user-portal .submission-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--user-line);
+}
+
+.user-portal .submission-summary-icon {
+    display: grid;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--user-blue-soft);
+    color: var(--user-blue);
+}
+
+.user-portal .submission-summary-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.user-portal .submission-summary-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.user-portal .submit-confirm-dialog .submission-summary-heading h3 {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+}
+
+.user-portal .submit-confirm-dialog .submission-summary-heading p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.user-portal .submission-summary-close {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #64748b;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.user-portal .submission-summary-close:hover {
+    background: var(--user-blue-soft);
+    color: var(--user-blue-dark);
+}
+
+.user-portal .submission-summary-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: 0;
+    padding: 8px 28px;
+    overflow-y: auto;
+}
+
+.user-portal .submission-summary-row {
+    min-width: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid #e8eef5;
+}
+
+.user-portal .submission-summary-person {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 8px 0;
+    padding: 0 16px;
+    border: 1px solid #e2eaf3;
+    border-radius: 12px;
+    background: #fbfdff;
+}
+
+.user-portal .submission-summary-person-title {
+    margin: 0;
+    padding: 14px 0 10px;
+    border-bottom: 1px solid #e8eef5;
+    color: var(--user-blue-dark);
+    font-size: 15px;
+}
+
+.user-portal .submission-summary-person-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+}
+
+.user-portal .submission-summary-row dt {
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-portal .submission-summary-row dd {
+    margin: 0;
+    color: var(--user-ink);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user-portal .submission-summary-empty {
+    grid-column: 1 / -1;
+    padding: 20px 0;
+    color: #64748b;
+}
+
+.user-portal .submission-summary-empty dt {
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-portal .submission-summary-empty dd {
+    margin: 0;
+}
+
+.user-portal .submit-confirm-actions {
+    flex: 0 0 auto;
+    padding: 18px 28px 24px;
+    border-top: 1px solid var(--user-line);
+}
+
+.user-portal .submit-confirm-actions .button {
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.user-portal .submit-confirm-actions .button-primary {
+    min-width: 180px;
+}
+
+@media (max-width: 600px) {
+    .user-portal .submit-confirm-dialog {
+        max-height: 94vh;
+        border-radius: 16px;
+    }
+
+    .user-portal .submission-summary-header {
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .user-portal .submission-summary-icon {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .user-portal .submit-confirm-dialog .submission-summary-heading h3 {
+        font-size: 1.15rem;
+    }
+
+    .user-portal .submit-confirm-dialog .submission-summary-heading p {
+        font-size: 12px;
+    }
+
+    .user-portal .submission-summary-list {
+        grid-template-columns: 1fr;
+        padding: 4px 18px;
+    }
+
+    .user-portal .submission-summary-person-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .user-portal .submit-confirm-actions {
+        flex-direction: column;
+        padding: 14px 18px 18px;
+    }
+
+    .user-portal .submit-confirm-actions .button,
+    .user-portal .submit-confirm-actions .button-primary {
+        width: 100%;
+    }
+}
