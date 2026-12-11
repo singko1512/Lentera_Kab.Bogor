@@ -104,13 +104,52 @@ class LayananController extends Controller
         ));
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $layanans = PermohonanLayanan::with(['jenisLayanan', 'statusMaster'])
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
-            
-        return view('pelayanan.kesbangpol.layanan.index', compact('layanans'));
+        $statusFilter = $request->query('status', 'all');
+        $search = trim((string) $request->query('q', ''));
+
+        $query = PermohonanLayanan::with(['jenisLayanan', 'statusMaster']);
+
+        if ($statusFilter === 'diproses') {
+            $query->whereHas('statusMaster', function ($q) {
+                $q->whereIn('kode', ['menunggu_verifikasi', 'menunggu', 'proses', 'perlu_revisi']);
+            });
+        } elseif ($statusFilter === 'disetujui') {
+            $query->whereHas('statusMaster', function ($q) {
+                $q->whereIn('kode', ['disetujui', 'diterima']);
+            });
+        } elseif ($statusFilter === 'selesai') {
+            $query->whereHas('statusMaster', function ($q) {
+                $q->where('kode', 'selesai');
+            });
+        } elseif ($statusFilter === 'ditolak') {
+            $query->whereHas('statusMaster', function ($q) {
+                $q->where('kode', 'ditolak');
+            });
+        } elseif ($statusFilter === 'perlu_revisi') {
+            $query->whereHas('statusMaster', function ($q) {
+                $q->where('kode', 'perlu_revisi');
+            });
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('atas_nama', 'like', '%' . $search . '%')
+                  ->orWhere('asal_instansi', 'like', '%' . $search . '%')
+                  ->orWhere('tempat_kegiatan', 'like', '%' . $search . '%');
+                if (is_numeric($search)) {
+                    $q->orWhere('id', (int) $search);
+                }
+            });
+        }
+
+        $layanans = $query->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('pelayanan.kesbangpol.layanan.index', compact('layanans', 'statusFilter', 'search'));
     }
 
     public function show($id)

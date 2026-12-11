@@ -132,9 +132,9 @@
 <div x-data="{ 
     open: (() => {
         try {
-            return (localStorage.getItem('sidebar_kesbangpol_master') !== null ? localStorage.getItem('sidebar_kesbangpol_master') === 'true' : {{ Route::is('kesbangpol.dinas*', 'admin.surat*', 'superadmin.reviews*') ? 'true' : 'false' }}) || {{ Route::is('kesbangpol.dinas*', 'admin.surat*', 'superadmin.reviews*') ? 'true' : 'false' }};
+            return (localStorage.getItem('sidebar_kesbangpol_master') !== null ? localStorage.getItem('sidebar_kesbangpol_master') === 'true' : true) || {{ Route::is('kesbangpol.dinas*', 'admin.surat*', 'superadmin.reviews*') ? 'true' : 'false' }};
         } catch (e) {
-            return {{ Route::is('kesbangpol.dinas*', 'admin.surat*', 'superadmin.reviews*') ? 'true' : 'false' }};
+            return true;
         }
     })() 
 }" class="mt-3">

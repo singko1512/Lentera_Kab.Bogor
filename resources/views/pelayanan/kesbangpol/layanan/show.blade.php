@@ -514,7 +514,9 @@
                             </div>
 
                             <div>
-                                <label class="block text-sm font-bold text-gray-700 mb-2">Dinas Tujuan Layanan <span class="text-red-500">*</span></label>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">
+                                    Dinas Tujuan Layanan <span class="text-red-500">*</span>
+                                </label>
                                 <select name="dinas_id" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 shadow-sm text-sm">
                                     <option value="">-- Pilih Dinas Tujuan --</option>
                                     @foreach($allDinas ?? [] as $d)

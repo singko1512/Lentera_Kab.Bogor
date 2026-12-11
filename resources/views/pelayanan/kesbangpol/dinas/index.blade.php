@@ -231,11 +231,11 @@
                         </td>
 
                         <!-- Action Buttons -->
-                        <td class="p-4 pr-6 text-center align-top">
+                        <td class="p-4 pr-6 text-center align-top whitespace-nowrap">
                             <div class="flex flex-col items-center justify-center gap-2">
                                 @foreach($accountsToShow as $item)
                                     @php $acc = $item['account']; @endphp
-                                    <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-xl border border-outline-variant/30" title="{{ $item['title'] }}">
+                                    <div class="inline-flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-xl border border-outline-variant/30 whitespace-nowrap" title="{{ $item['title'] }}">
                                         @if($isKesbangpolDinas)
                                             <span class="text-[10px] font-bold text-on-surface-variant mr-1">{{ $item['role'] === 'kesbangpol' ? 'Layanan' : 'Dinas' }}:</span>
                                         @endif
@@ -255,19 +255,19 @@
                                                 <span class="material-symbols-outlined text-[18px]">lock_reset</span>
                                             </button>
                                         </form>
+
+                                        @if(!$isKesbangpolDinas)
+                                        <!-- Hapus Button (Hanya untuk dinas selain Kesbangpol) -->
+                                        <form action="{{ route('kesbangpol.dinas.destroy', $dinas->id) }}" method="POST" onsubmit="return confirm('Hapus instansi {{ $dinas->name }} beserta seluruh akun login & data bidang terkait?');" class="inline-block">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="p-1.5 text-error hover:bg-error/10 rounded-lg transition-colors cursor-pointer" title="Hapus Akun Dinas">
+                                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                            </button>
+                                        </form>
+                                        @endif
                                     </div>
                                 @endforeach
-
-                                @if(!$isKesbangpolDinas)
-                                <!-- Hapus Button (Hanya untuk dinas selain Kesbangpol) -->
-                                <form action="{{ route('kesbangpol.dinas.destroy', $dinas->id) }}" method="POST" onsubmit="return confirm('Hapus instansi {{ $dinas->name }} beserta seluruh akun login & data bidang terkait?');" class="inline-block mt-1">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="p-1.5 text-error hover:bg-error/10 rounded-lg transition-colors cursor-pointer" title="Hapus Akun Dinas">
-                                        <span class="material-symbols-outlined text-[18px]">delete</span>
-                                    </button>
-                                </form>
-                                @endif
                             </div>
                         </td>
                     </tr>
@@ -293,7 +293,7 @@
 
     <!-- Modal Tambah Akun Dinas -->
     <div x-show="showCreateModal" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" x-cloak>
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-outline-variant/30 space-y-6" @click.away="showCreateModal = false">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-outline-variant/30 space-y-5" @click.away="showCreateModal = false">
             <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
                 <h3 class="text-title-lg font-bold text-on-surface flex items-center gap-2">
                     <span class="material-symbols-outlined text-primary">add_business</span>
@@ -306,62 +306,64 @@
 
             <form action="{{ route('kesbangpol.dinas.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Instansi / Perangkat Daerah <span class="text-error">*</span></label>
-                    <input type="text" name="name" required placeholder="Contoh: DINAS PENDIDIKAN" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
-
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Username Login Akun <span class="text-error">*</span></label>
-                    <input type="text" name="username" required placeholder="Contoh: DISDIK / RSUDCIAWI" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium uppercase">
-                </div>
-
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Email Login (@dinas.com) <span class="text-error">*</span></label>
-                    <input type="email" name="email" required placeholder="Contoh: disdik@dinas.com" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
-
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Password Login <span class="text-error">*</span></label>
-                    <div class="flex items-center gap-2">
-                        <input type="text" name="password" x-model="createPassword" required class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-mono font-bold text-primary">
-                        <button type="button" @click="generateNewPassword()" class="px-3 py-2.5 rounded-xl bg-surface-container hover:bg-primary hover:text-white transition-colors text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer" title="Generate Password Unik Baru">
-                            <span class="material-symbols-outlined text-[18px]">cached</span>
-                            <span>Acak</span>
-                        </button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Instansi / Perangkat Daerah <span class="text-error">*</span></label>
+                        <input type="text" name="name" required placeholder="Contoh: DINAS PENDIDIKAN" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
                     </div>
-                    <span class="text-[11px] text-on-surface-variant mt-1 block">Password di-generate acak secara unik untuk keamanan akun dinas.</span>
-                </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">No Telepon / Kontak (Opsional)</label>
-                    <input type="text" name="telepon" placeholder="021-xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Username Login Akun <span class="text-error">*</span></label>
+                        <input type="text" name="username" required placeholder="Contoh: DISDIK / RSUDCIAWI" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium uppercase">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Kepala Dinas (Opsional)</label>
-                    <input type="text" name="nama_kepala" placeholder="Contoh: Dr. H. Fulan, M.Si" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Email Login (@dinas.com) <span class="text-error">*</span></label>
+                        <input type="email" name="email" required placeholder="Contoh: disdik@dinas.com" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">NIP Kepala Dinas (Opsional)</label>
-                    <input type="text" name="nip_kepala" placeholder="Contoh: 19800101 200501 1 001" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Password Login <span class="text-error">*</span></label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" name="password" x-model="createPassword" required class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-mono font-bold text-primary">
+                            <button type="button" @click="generateNewPassword()" class="px-3 py-2.5 rounded-xl bg-surface-container hover:bg-primary hover:text-white transition-colors text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer" title="Generate Password Unik Baru">
+                                <span class="material-symbols-outlined text-[18px]">cached</span>
+                                <span>Acak</span>
+                            </button>
+                        </div>
+                        <span class="text-[11px] text-on-surface-variant mt-1 block">Password di-generate acak secara unik untuk keamanan akun dinas.</span>
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Kop Surat (Gambar JPG/PNG) (Opsional)</label>
-                    <input type="file" name="kop_surat" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                    <span class="text-[11px] text-on-surface-variant mt-1 block">Digunakan untuk kop surat penerimaan magang otomatis.</span>
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">No Telepon / Kontak (Opsional)</label>
+                        <input type="text" name="telepon" placeholder="021-xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Alamat Kantor (Opsional)</label>
-                    <textarea name="alamat" rows="2" placeholder="Alamat lengkap instansi dinas..." class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Kepala Dinas (Opsional)</label>
+                        <input type="text" name="nama_kepala" placeholder="Contoh: Dr. H. Fulan, M.Si" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Deskripsi Singkat (Opsional)</label>
-                    <textarea name="deskripsi" rows="2" placeholder="Deskripsi instansi atau layanan (otomatis diformat sesuai KBBI)..." class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">NIP Kepala Dinas (Opsional)</label>
+                        <input type="text" name="nip_kepala" placeholder="Contoh: 19800101 200501 1 001" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Kop Surat (JPG/PNG) (Opsional)</label>
+                        <input type="file" name="kop_surat" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-xs font-medium">
+                        <span class="text-[11px] text-on-surface-variant mt-1 block">Digunakan untuk kop surat penerimaan magang otomatis.</span>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Alamat Kantor (Opsional)</label>
+                        <textarea name="alamat" rows="2" placeholder="Alamat lengkap instansi dinas..." class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Deskripsi Singkat (Opsional)</label>
+                        <textarea name="deskripsi" rows="2" placeholder="Deskripsi instansi atau layanan (otomatis diformat sesuai KBBI)..." class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
+                    </div>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/30">
@@ -377,14 +379,14 @@
     </div>
 
     <!-- Modal Edit Akun Dinas -->
-    <div x-show="showEditModal" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" x-cloak>
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-outline-variant/30 space-y-6" @click.away="showEditModal = false">
+    <div x-show="showEditModal" class="fixed inset-0 z-[60] overflow-y-auto flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" x-cloak>
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-outline-variant/30 space-y-5 my-auto" @click.away="showEditModal = false">
             <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
                 <h3 class="text-title-lg font-bold text-on-surface flex items-center gap-2">
                     <span class="material-symbols-outlined text-primary">edit</span>
                     Edit Akun & Data Dinas
                 </h3>
-                <button type="button" @click="showEditModal = false" class="text-on-surface-variant hover:text-on-surface">
+                <button type="button" @click="showEditModal = false" class="text-on-surface-variant hover:text-on-surface cursor-pointer">
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
@@ -393,61 +395,64 @@
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="admin_id" x-model="editData.admin_id">
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Instansi / Perangkat Daerah <span class="text-error">*</span></label>
-                    <input type="text" name="name" x-model="editData.name" required class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Username Login Akun <span class="text-error">*</span></label>
-                    <input type="text" name="username" x-model="editData.username" required placeholder="Contoh: DISDIK / RSUDCIAWI" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium uppercase">
-                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Instansi / Perangkat Daerah <span class="text-error">*</span></label>
+                        <input type="text" name="name" x-model="editData.name" required class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Email Login (@dinas.com) <span class="text-error">*</span></label>
-                    <input type="email" name="email" x-model="editData.email" required class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Username Login Akun <span class="text-error">*</span></label>
+                        <input type="text" name="username" x-model="editData.username" required placeholder="Contoh: DISDIK / RSUDCIAWI" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium uppercase">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Ubah Password Baru (Kosongkan jika tidak diubah)</label>
-                    <input type="text" name="password" placeholder="Isi hanya jika ingin ganti password baru" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-mono">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Email Login (@dinas.com) <span class="text-error">*</span></label>
+                        <input type="email" name="email" x-model="editData.email" required class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">No Telepon / Kontak</label>
-                    <input type="text" name="telepon" x-model="editData.telepon" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Ubah Password Baru (Opsional)</label>
+                        <input type="text" name="password" placeholder="Kosongkan jika tidak diubah" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-mono">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Kepala Dinas</label>
-                    <input type="text" name="nama_kepala" x-model="editData.nama_kepala" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">No Telepon / Kontak</label>
+                        <input type="text" name="telepon" x-model="editData.telepon" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">NIP Kepala Dinas</label>
-                    <input type="text" name="nip_kepala" x-model="editData.nip_kepala" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Nama Kepala Dinas</label>
+                        <input type="text" name="nama_kepala" x-model="editData.nama_kepala" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Upload Kop Surat Baru (Abaikan jika tidak ingin mengubah)</label>
-                    <input type="file" name="kop_surat" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
-                </div>
+                    <div>
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">NIP Kepala Dinas</label>
+                        <input type="text" name="nip_kepala" x-model="editData.nip_kepala" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Alamat Kantor</label>
-                    <textarea name="alamat" x-model="editData.alamat" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
-                </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Upload Kop Surat Baru (Abaikan jika tidak ingin mengubah)</label>
+                        <input type="file" name="kop_surat" accept="image/*" class="w-full px-4 py-2 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium">
+                    </div>
 
-                <div>
-                    <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Deskripsi Singkat (Opsional)</label>
-                    <textarea name="deskripsi" x-model="editData.deskripsi" rows="2" placeholder="Deskripsi instansi atau layanan (otomatis diformat sesuai KBBI)..." class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Alamat Kantor</label>
+                        <textarea name="alamat" x-model="editData.alamat" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-caption font-bold text-on-surface-variant uppercase mb-1">Deskripsi Singkat (Opsional)</label>
+                        <textarea name="deskripsi" x-model="editData.deskripsi" rows="2" placeholder="Deskripsi instansi atau layanan (otomatis diformat sesuai KBBI)..." class="w-full px-4 py-2.5 rounded-xl border border-outline-variant/60 focus:border-primary focus:ring focus:ring-primary/20 text-sm font-medium"></textarea>
+                    </div>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/30">
-                    <button type="button" @click="showEditModal = false" class="px-5 py-2.5 rounded-xl border border-outline-variant/60 text-on-surface-variant text-sm font-bold hover:bg-surface-container-low transition-colors">
+                    <button type="button" @click="showEditModal = false" class="px-5 py-2.5 rounded-xl border border-outline-variant/60 text-on-surface-variant text-sm font-bold hover:bg-surface-container-low transition-colors cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-secondary transition-all shadow-md">
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-secondary transition-all shadow-md cursor-pointer">
                         Simpan Perubahan
                     </button>
                 </div>

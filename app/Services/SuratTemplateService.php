@@ -512,7 +512,7 @@ class SuratTemplateService
         $configs = [
             'penelitian_pt' => [
                 0 => ['field' => 'tanggal_surat', 'prefix' => 'Cibinong, '],
-                1 => ['field' => 'nomor_surat', 'prefix' => '000.9.2 / '],
+                1 => ['empty' => true],
                 2 => ['field' => 'tujuan_surat', 'prefix' => 'Yth.  '],
                 4 => ['field' => 'tempat_tujuan'],
                 5 => ['field' => 'memperhatikan'],
@@ -545,7 +545,7 @@ class SuratTemplateService
             ],
             'kkn_mahasiswa' => [
                 0 => ['field' => 'tanggal_surat', 'prefix' => 'Cibinong,  '],
-                1 => ['field' => 'nomor_surat', 'prefix' => '000.9.2 / '],
+                1 => ['empty' => true],
                 2 => ['field' => 'tujuan_surat', 'prefix' => 'Yth. '],
                 4 => ['field' => 'tempat_tujuan'],
                 5 => ['field' => 'memperhatikan'],
@@ -559,7 +559,7 @@ class SuratTemplateService
             ],
             'kkl_siswa' => [
                 0 => ['field' => 'tanggal_surat', 'prefix' => 'Cibinong,   '],
-                1 => ['field' => 'nomor_surat', 'prefix' => '400.14.5.4 / '],
+                1 => ['empty' => true],
                 2 => ['field' => 'tujuan_surat', 'prefix' => 'Yth. '],
                 4 => ['field' => 'tempat_tujuan'],
                 5 => ['field' => 'memperhatikan'],
@@ -574,7 +574,7 @@ class SuratTemplateService
             ],
             'kkl_mahasiswa' => [
                 0 => ['field' => 'tanggal_surat', 'prefix' => 'Cibinong,  '],
-                1 => ['field' => 'nomor_surat', 'prefix' => '400.14.5.4 /  '],
+                1 => ['empty' => true],
                 2 => ['field' => 'tujuan_surat', 'prefix' => 'Yth.  '],
                 6 => ['field' => 'tempat_tujuan'],
                 9 => ['field' => 'memperhatikan'],
@@ -588,7 +588,7 @@ class SuratTemplateService
             ],
             'pelaksanaan_kegiatan' => [
                 0 => ['field' => 'tanggal_surat', 'prefix' => 'Cibinong, '],
-                1 => ['field' => 'nomor_surat', 'prefix' => '000.6.9.3 / '],
+                1 => ['empty' => true],
                 2 => ['field' => 'tujuan_surat', 'prefix' => 'Yth. '],
                 4 => ['field' => 'tempat_tujuan'],
                 5 => ['field' => 'memperhatikan'],
@@ -629,10 +629,9 @@ class SuratTemplateService
             $xml = str_replace($oldP, $newP, $xml);
         }
 
-        // Penyesuaian khusus nomor surat jika template tidak menandai nomor surat dalam merah
+        // Kosongkan nomor surat pada template penelitian_instansi agar diisi manual oleh admin
         if ($slug === 'penelitian_instansi') {
-            $nomorLengkap = '000.9.2 / ' . ($data['nomor_surat'] ?? 'Wasnas');
-            $xml = str_replace('000.9.2 / 591 - Wasnas', $nomorLengkap, $xml);
+            $xml = str_replace('000.9.2 / 591 - Wasnas', '', $xml);
         }
 
         return $xml;

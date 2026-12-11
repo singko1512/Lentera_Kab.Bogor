@@ -3,9 +3,39 @@
 @section('content')
 <div class="max-w-container-max mx-auto space-y-6 pb-12">
     <!-- Header -->
-    <div class="mb-6">
+    <div class="mb-4">
         <h2 class="text-headline-lg font-headline-lg text-on-surface mb-2 tracking-tight">Daftar Permohonan Layanan (Bakesbangpol)</h2>
         <p class="text-body-md font-body-md text-on-surface-variant">Verifikasi dan kelola pengajuan rekomendasi layanan permohonan magang / izin penelitian.</p>
+    </div>
+
+    <!-- Filter Status & Pencarian -->
+    <div class="bg-surface-container-lowest rounded-2xl shadow-soft border border-outline-variant/30 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+            @php
+                $currentStatus = $statusFilter ?? 'all';
+                $filterTabs = [
+                    'all' => 'Semua',
+                    'diproses' => 'Sedang Diproses',
+                    'perlu_revisi' => 'Perlu Revisi',
+                    'disetujui' => 'Disetujui',
+                    'selesai' => 'Selesai',
+                    'ditolak' => 'Ditolak',
+                ];
+            @endphp
+            @foreach($filterTabs as $key => $label)
+                <a href="{{ route('kesbangpol.layanan.index', array_filter(['status' => $key === 'all' ? null : $key, 'q' => $search ?? null])) }}"
+                   class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors {{ $currentStatus === $key ? 'bg-primary text-white shadow-xs' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container' }}">
+                    {{ $label }}
+                </a>
+            @endforeach
+        </div>
+        <form method="GET" action="{{ route('kesbangpol.layanan.index') }}" class="flex items-center gap-2 w-full lg:w-auto">
+            @if(($statusFilter ?? 'all') !== 'all')
+                <input type="hidden" name="status" value="{{ $statusFilter }}">
+            @endif
+            <input type="text" name="q" value="{{ $search ?? '' }}" placeholder="Cari nama / instansi / ID..." class="w-full lg:w-64 rounded-xl border border-outline-variant/50 bg-surface-bright px-3 py-1.5 text-xs text-on-surface focus:border-primary focus:ring-primary/20">
+            <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:opacity-90 transition-opacity shrink-0">Cari</button>
+        </form>
     </div>
     
     <!-- Table Card -->
